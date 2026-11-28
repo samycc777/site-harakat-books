@@ -10,14 +10,16 @@
   function arN(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[d]; }); }
 
   // ---- Font size controls ----
-  var STEPS = [0.8, 0.9, 1, 1.12, 1.25, 1.38, 1.5];
+  var DEFAULT_FS = 1.5;
+  var STEPS = [0.8, 0.9, 1, 1.12, 1.25, 1.38, 1.5, 1.65, 1.85, 2.05, 2.25];
+  var DEFAULT_IDX = STEPS.indexOf(DEFAULT_FS);
   var root = document.documentElement;
   function curScale() {
     var v = parseFloat(root.style.getPropertyValue('--fs'));
-    return (v >= STEPS[0] && v <= STEPS[STEPS.length - 1]) ? v : 1;
+    return (v >= STEPS[0] && v <= STEPS[STEPS.length - 1]) ? v : DEFAULT_FS;
   }
   function stepIndex(v) {
-    var best = 2, diff = 9;
+    var best = DEFAULT_IDX, diff = 9;
     for (var i = 0; i < STEPS.length; i++) {
       var d = Math.abs(STEPS[i] - v);
       if (d < diff) { diff = d; best = i; }
@@ -44,7 +46,7 @@
     var anc = anchorPara();
     idx = newIdx;
     var v = STEPS[idx];
-    if (v === 1) {
+    if (v === DEFAULT_FS) {
       root.style.removeProperty('--fs');
       try { localStorage.removeItem('fs'); } catch (e) {}
     } else {

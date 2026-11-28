@@ -118,7 +118,7 @@ main.read{max-width:none;padding:1.5rem clamp(1rem,2vw,2rem) 4rem}
 .read .sub{text-align:center;color:var(--muted);margin:0 0 1.2rem}
 .actions{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;align-items:center;margin:0 0 1.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--line)}
 .actions .meta{width:100%;text-align:center}
-.text{font-size:calc(1.35rem * var(--fs,1));line-height:2.25;overflow-wrap:break-word}
+.text{font-size:calc(1.35rem * var(--fs,1.5));line-height:2.25;overflow-wrap:break-word}
 .text p{margin:.55em 0;text-align:justify}
 .text h2{font-size:1.25em;margin:1.45em 0 .55em;border-bottom-width:1px}
 .text h2.basmala{text-align:center;border:0}
@@ -151,12 +151,12 @@ main.read{max-width:none;padding:1.5rem clamp(1rem,2vw,2rem) 4rem}
 h2 a{color:inherit;text-decoration:none}
 h2 a:hover,h2 a:focus{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.35em}
 @media(min-width:700px){
- .text{font-size:calc(2rem * var(--fs,1))}
+ .text{font-size:calc(2rem * var(--fs,1.5))}
  .read h1{font-size:2.6rem}
- :root[data-font=amiri] .text{font-size:calc(1.8rem * var(--fs,1))}
+ :root[data-font=amiri] .text{font-size:calc(1.8rem * var(--fs,1.5))}
 }
-:root[data-font=amiri] .text{font-size:calc(1.3rem * var(--fs,1));line-height:2.2}
-@media(min-width:700px){:root[data-font=amiri] .text{font-size:calc(1.8rem * var(--fs,1))}:root[data-font=amiri] .note-pop{font-size:calc(1.65rem * var(--fs,1))}}
+:root[data-font=amiri] .text{font-size:calc(1.3rem * var(--fs,1.5));line-height:2.2}
+@media(min-width:700px){:root[data-font=amiri] .text{font-size:calc(1.8rem * var(--fs,1.5))}:root[data-font=amiri] .note-pop{font-size:calc(1.65rem * var(--fs,1.5))}}
 
 /* Kind groups & Coming soon */
 .group{scroll-margin-top:4.5rem}
@@ -184,8 +184,8 @@ section.recent details:not([open]) summary h2::after{transform:rotate(90deg)}
 /* Footnote pop-ups (notes.js) */
 .nref{display:inline-grid;place-items:center;min-width:1.7em;height:1.7em;padding:0 .3em;margin:0 .15em;border-radius:1em;border:1px solid var(--edge);background:var(--hover);color:var(--brown);font:700 .68em/1 var(--font);vertical-align:.55em;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
 .nref:hover,.nref:focus-visible,.nref[aria-expanded=true]{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
-.note-pop{position:absolute;z-index:10;width:min(24em,calc(100vw - 16px));background:var(--card);color:var(--ink);border:1px solid var(--edge);border-radius:.85rem;box-shadow:var(--shadow-lg);padding:.7em 1em .8em max(2.4rem,1.7em);font-size:calc(1.2rem * var(--fs,1));line-height:2}
-@media(min-width:700px){.note-pop{font-size:calc(1.65rem * var(--fs,1))}}
+.note-pop{position:absolute;z-index:10;width:min(24em,calc(100vw - 16px));background:var(--card);color:var(--ink);border:1px solid var(--edge);border-radius:.85rem;box-shadow:var(--shadow-lg);padding:.7em 1em .8em max(2.4rem,1.7em);font-size:calc(1.2rem * var(--fs,1.5));line-height:2}
+@media(min-width:700px){.note-pop{font-size:calc(1.65rem * var(--fs,1.5))}}
 .note-pop::before{content:"";position:absolute;top:-7px;left:calc(var(--ax,50%) - 7px);width:12px;height:12px;background:var(--card);border-left:1px solid var(--edge);border-top:1px solid var(--edge);transform:rotate(45deg)}
 .note-pop.up::before{top:auto;bottom:-7px;transform:rotate(225deg)}
 .note-pop .x{position:absolute;top:.35rem;left:.4rem;width:max(1.9rem,1.25em);height:max(1.9rem,1.25em);border:0;border-radius:50%;background:none;color:var(--muted);font-size:max(1.5rem,1.05em);line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
@@ -683,7 +683,7 @@ nav.authors.kinds{display:flex;flex-wrap:wrap;justify-content:center;overflow:vi
  .actions{gap:.45rem}
  .actions .btn{padding:.38rem .9rem;font-size:.92rem}
  .read-tools .tool-btn{padding:.3rem .65rem;font-size:.9rem;min-width:2.35rem}
- .note-pop{font-size:calc(1.12rem * var(--fs,1));line-height:1.95;padding:.65rem .85rem .75rem max(2.3rem,1.7em)}
+ .note-pop{font-size:calc(1.12rem * var(--fs,1.5));line-height:1.95;padding:.65rem .85rem .75rem max(2.3rem,1.7em)}
  #fab{bottom:.85rem;left:.85rem}
  #fab button{width:2.6rem;height:2.6rem;margin-left:.4rem}
  #toc{bottom:4.1rem;left:.85rem;width:calc(100vw - 1.7rem);max-height:65vh}

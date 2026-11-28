@@ -27,7 +27,7 @@
   // Saved reading font scale (reader.js) and secondary font (Amiri): applied before paint so there is no layout jump.
   try {
     var fs = parseFloat(localStorage.getItem('fs'));
-    if (fs >= 0.8 && fs <= 1.5) root.style.setProperty('--fs', String(fs));
+    if (fs >= 0.8 && fs <= 2.25) root.style.setProperty('--fs', String(fs));
     if (localStorage.getItem('font') === 'amiri') root.dataset.font = 'amiri';
   } catch (e) {}
   // Colours: the moon button opens a row of colour circles. "light"/"dark" are the first two looks;
