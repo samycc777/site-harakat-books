@@ -13,12 +13,12 @@
 <meta property="og:url" content="https://mashkula.com/muallimi/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_AR">
-<script src="/theme.js?v=e056c76e"></script>
-<script src="/i18n.js?v=935f4db5" defer></script>
-<script src="/account.js?v=74fc58a8" defer></script>
+<script src="/theme.js?v=d8a9f2c4"></script>
+<script src="/i18n.js?v=46f26da4" defer></script>
+<script src="/account.js?v=d62c0440" defer></script>
 <link rel="icon" href="data:,">
 <link rel="preload" href="/fonts/DroidNaskh-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css?v=31182f8d">
+<link rel="stylesheet" href="/site.css?v=b84da49c">
 </head>
 <body>
 <main>
@@ -27,10 +27,10 @@
   <div class="top-actions"><button id="theme" type="button" aria-label="الوضع الليلي" title="الوضع الليلي"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button><button id="font" type="button" aria-label="الخط الأميري" title="الخط الأميري" aria-pressed="false">خط</button><button id="lang" type="button" aria-label="تغيير لغة الواجهة (AR / EN / FR)" title="تغيير لغة الواجهة (AR / EN / FR)" aria-pressed="false">ع</button><button id="acct" type="button" hidden aria-label="تسجيل الدخول" title="تسجيل الدخول"></button></div>
   </header>
   <h1>الشيخ عبد الرحمن بن يحيى المعلمي اليماني</h1>
-  
+  <div class="controls"><div class="views" role="group"><button type="button" data-aview="kind">حسب النوع</button><button type="button" data-aview="science">حسب العلم</button></div></div>
   <div class="bar"><div class="search-field"><svg class="q-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="ابحث عن كتاب" aria-label="ابحث عن كتاب" autocomplete="off"><button id="q-clear" type="button" hidden aria-label="مسح" title="مسح">×</button></div></div>
-  
-  <section>
+  <nav class="authors kinds va-science"><a data-s="sc-1" href="#sc-1">العقيدة <span>(١٤)</span></a><a data-s="sc-2" href="#sc-2">المنهج <span>(١)</span></a><a data-s="sc-4" href="#sc-4">الخطب <span>(١)</span></a><a data-s="sc-5" href="#sc-5">طلب العلم <span>(٣)</span></a><a data-s="sc-6" href="#sc-6">الأدب <span>(٢)</span></a><a data-s="sc-7" href="#sc-7">الحديث <span>(٤)</span></a><a data-s="sc-8" href="#sc-8">علوم الحديث وأصوله <span>(١٤)</span></a><a data-s="sc-9" href="#sc-9">الفقه <span>(٣٨)</span></a><a data-s="sc-10" href="#sc-10">أصول الفقه وقواعده <span>(٥)</span></a><a data-s="sc-11" href="#sc-11">التفسير <span>(١٨)</span></a><a data-s="sc-13" href="#sc-13">الأديان والفرق <span>(١)</span></a><a data-s="sc-14" href="#sc-14">الردود <span>(٦)</span></a><a data-s="sc-18" href="#sc-18">علوم العربية <span>(١٥)</span></a></nav>
+  <section class="va-kind">
 <div class="group top" id="k-book">
 <h3 class="kind">كتب <span>(١٢٢)</span></h3>
 <ul>
@@ -159,8 +159,10 @@
 </ul>
 </div>
   </section>
+  <section class="va-science" id="author-sci"></section>
   <p id="none" hidden>لا توجد نتائج</p>
 </main>
+<script id="author-sci-data" type="application/json">[["sc-1","العقيدة",["muallimi-taalluq-al-aqaid-bi-az-zaman-wa-al-makan","muallimi-at-tafdil-bayn-al-khulafa","muallimi-al-hanifiyyah-wa-al-arab","muallimi-sad-ad-dujunnah","muallimi-ash-shafaah","muallimi-al-fawaid-al-aqadiyyah","muallimi-aqidat-al-arab-fi-wathaniyyatihim","muallimi-haqiqat-al-bidah","muallimi-haqiqat-at-tawil","muallimi-yusr-al-aqidah-al-islamiyyah","muallimi-imarat-al-qubur-fi-al-islam","muallimi-al-qaid-ila-tashih-al-aqaid","muallimi-tahqiq-al-kalam-fi-al-masail-ath-thalath","muallimi-raf-al-ishtibah-an-mana-al-ibadah"]],["sc-2","المنهج",["muallimi-at-taassub-al-madhhabi"]],["sc-4","الخطب",["muallimi-al-khutab-wa-al-wasaya"]],["sc-5","طلب العلم",["muallimi-nawadir-makhtutat-maktabat-al-haram","muallimi-sifat-al-irtibat-bayn-al-ulama","muallimi-usul-at-tashih-al-ilmi"]],["sc-6","الأدب",["muallimi-tanbihat-ala-mujam-al-udaba","muallimi-munazarah-adabiyyah-maa-as-sanusi"]],["sc-7","الحديث",["muallimi-sharh-hadith-ayat-al-munafiq","muallimi-tashihat-ala-subul-as-salam","muallimi-at-taliq-ala-al-arbain-fi-at-tasawwuf","muallimi-takhrij-ahadith-shawahid-at-tawdih"]],["sc-8","علوم الحديث وأصوله",["muallimi-ishkalat-fi-al-jarh-wa-at-tadil","muallimi-al-hajah-ila-marifat-ilm-al-jarh","muallimi-fawaid-fi-kitab-al-ilal","muallimi-as-siyagh-al-muhtamalah-lit-tadlis","muallimi-al-ahadith-allati-istashhada-biha-muslim","muallimi-mulakhkhas-tabaqat-al-mudallisin","muallimi-fi-ahkam-al-jarh-wa-at-tadil","muallimi-muhadarah-fi-ilm-ar-rijal","muallimi-al-istibsar-fi-naqd-al-akhbar","muallimi-ahkam-al-hadith-ad-daif","muallimi-al-fawaid-al-hadithiyyah","muallimi-tarajim-muntakhabah","muallimi-al-wuhdan","muallimi-muqaddimat-al-muallimi"]],["sc-9","الفقه",["muallimi-faidah-fi-as-siwak","muallimi-al-faskh-bil-isar","muallimi-sukut-al-mudda-a-alayh","muallimi-kashf-al-khafa-an-bay-al-wafa","muallimi-salat-al-khawf","muallimi-zawaj-as-saghirah-bi-wilayat-ummiha","muallimi-masalat-sabiyyayn-muslimayn","muallimi-iadat-al-imam-as-salah","muallimi-an-nazar-fi-waraqat-iqrar","muallimi-al-waqf-fi-marad-al-mawt","muallimi-al-islam-wa-at-tasir","muallimi-ad-daman-wa-al-iltizam","muallimi-munaqashat-hukm-bad-al-qudah","muallimi-wadi-muhassir","muallimi-hadith-qays-ibn-amr","muallimi-tawsiat-al-masa","muallimi-ishtirat-as-sawm-fi-al-itikaf","muallimi-hadith-muadh-fi-salatihi-bi-qawmihi","muallimi-al-fawda-ad-diniyyah-wa-taaddud-az-zawjat","muallimi-asilah-wa-ajwibah-fi-al-muamalat","muallimi-butlan-as-salah-bi-taghyir-al-ayat","muallimi-falsafat-al-ayad","muallimi-fardiyyat-al-jumuah","muallimi-man-bay-al-ahrar","muallimi-idrak-ar-rakah-bi-idrak-ar-ruku","muallimi-sunnat-al-jumuah-al-qabliyyah","muallimi-qiyam-ramadan","muallimi-tawkil-al-wali-ghayr-al-mujbir","muallimi-siyam-sittat-ayyam-min-shawwal","muallimi-haqiqat-al-witr","muallimi-al-fawaid-al-fiqhiyyah","muallimi-maqam-ibrahim","muallimi-al-qiblah-wa-qada-al-hajah","muallimi-iadat-as-salah","muallimi-al-hukm-al-mashru-fi-at-talaq-al-majmu","muallimi-risalah-fi-al-mawarith","muallimi-masail-al-qiraah-fi-as-salah","muallimi-jawab-al-istifta-an-haqiqat-ar-riba"]],["sc-10","أصول الفقه وقواعده",["muallimi-risalah-fi-usul-al-fiqh","muallimi-al-fawaid-al-usuliyyah","muallimi-ahkam-khabar-al-wahid","muallimi-irshad-al-amih","muallimi-fardiyyat-ittiba-as-sunnah"]],["sc-11","التفسير",["muallimi-irtibat-hafizu-ala-as-salawat","muallimi-irab-al-haqqah","muallimi-tafsir-awwal-al-baqarah","muallimi-fawaid-min-tafsir-ar-razi","muallimi-tafsir-awwal-al-maidah","muallimi-irab-an-kana-dha-malin","muallimi-tafsir-kulu-min-thamarihi","muallimi-mana-aghna-anhu","muallimi-irab-wa-an-laysa-lil-insan","muallimi-tafsir-ayat-khalq-al-ard-wa-as-samawat","muallimi-tafsir-wa-laqad-fatanna-sulayman","muallimi-tafsir-wa-ma-atakum-ar-rasul","muallimi-tafsir-wa-atu-al-yatama","muallimi-hawl-tafsir-al-fakhr-ar-razi","muallimi-irtibat-al-ayat-fi-surat-al-baqarah","muallimi-tafsir-surat-al-fatihah","muallimi-tafsir-al-basmalah","muallimi-al-fawaid-at-tafsiriyyah"]],["sc-13","الأديان والفرق",["muallimi-ar-riyadah-as-sufiyyah"]],["sc-14","الردود",["muallimi-tanzih-al-imam-ash-shafii","muallimi-ar-radd-ala-hasan-ad-dalii","muallimi-at-taqib-ala-tafsir-surat-al-fil","muallimi-taliat-at-tankil","muallimi-al-anwar-al-kashifah","muallimi-at-tankil"]],["sc-18","علوم العربية",["muallimi-sharh-bayt-wa-manahu","muallimi-ishkal-sarfi-wa-jawabuh","muallimi-anzam-lughawiyyah","muallimi-tasrif-dhu","muallimi-tanbihat-ala-al-kamil","muallimi-nazm-qawaid-al-irab","muallimi-dabt-filayn-fi-matn-al-azhar","muallimi-taraif-fi-al-arabiyyah","muallimi-mukhtasar-sharh-ibn-jamaah","muallimi-fawaid-min-al-kanz-al-madfun","muallimi-al-latifah-al-bakriyyah","muallimi-haqaiq-fi-an-nahw","muallimi-ikhtisar-durrat-al-ghawwas","muallimi-mukhtasar-al-kafi-fi-al-arud","muallimi-al-fawaid-al-lughawiyyah"]]]</script>
 <script>
 const norm = t => t.replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').toLowerCase();
 const arN = n => '(' + String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]) + ')';
@@ -211,6 +213,36 @@ function buildScience() {
   }
   if (window.KM && window.KM.render) window.KM.render(); else apply();
 }
+// Lazy-build the author page's «حسب العلم» view from .va-kind books so author pages don't duplicate DOM subtrees.
+let aSciBuilt = false;
+function buildAuthorScience() {
+  if (aSciBuilt) return;
+  const el = document.getElementById('author-sci-data');
+  const sec = document.getElementById('author-sci');
+  if (!el || !sec) { aSciBuilt = true; return; }
+  aSciBuilt = true;
+  const map = new Map();
+  for (const li of document.querySelectorAll('section.va-kind li.book')) {
+    const a = li.querySelector('.info h3 a'), m = a && a.getAttribute('href').match(/([a-z0-9-]+)\/$/);
+    if (m) map.set(m[1], li);
+  }
+  const frag = document.createDocumentFragment();
+  for (const [sid, sci, slugs] of JSON.parse(el.textContent)) {
+    const div = document.createElement('div'); div.className = 'group top'; div.id = sid;
+    const h3 = document.createElement('h3'); h3.className = 'kind';
+    h3.append(sci + ' ');
+    const sp = document.createElement('span'); sp.textContent = arN(slugs.length);
+    h3.appendChild(sp);
+    const ul = document.createElement('ul');
+    for (const s of slugs) {
+      const src = map.get(s);
+      if (src) { const c = src.cloneNode(true); c.hidden = false; ul.appendChild(c); }
+    }
+    if (ul.children.length) { div.append(h3, ul); frag.appendChild(div); }
+  }
+  sec.appendChild(frag);
+  if (window.KM && window.KM.render) window.KM.render(); else apply();
+}
 const q = document.getElementById('q'), clr = document.getElementById('q-clear'), hb = [...document.querySelectorAll('.harakat button')];
 // harakat filter («الكل» / «مشكولة» / «غير مشكولة»), remembered in this browser; li.nh = book without harakat
 let hv = 'all';
@@ -228,19 +260,31 @@ function apply() {
   }
   let any = false;
   const sciMode = document.documentElement.dataset.view === 'science';
+  const aSciMode = document.documentElement.dataset.aview === 'science';
+  const hasView = !!document.querySelector('.views [data-view]');
+  const hasAView = !!document.querySelector('.views [data-aview]');
   for (const sec of document.querySelectorAll('section')) {
-    if (sec.id === 'soon' || (!sec.classList.contains('v-science') && !sec.querySelector('.book'))) {
+    if (sec.id === 'soon' || (!sec.classList.contains('v-science') && !sec.classList.contains('va-science') && !sec.querySelector('.book'))) {
       sec.hidden = searching || hv !== 'all'; continue;
     }
     if (sec.classList.contains('v-science') && !sciBuilt) continue;
+    if (sec.classList.contains('va-science') && !aSciBuilt) continue;
     const shown = sec.querySelector('.book:not([hidden])');
     sec.hidden = !shown;
-    if (shown && !sec.classList.contains('recent') && (sciMode ? !sec.classList.contains('v-author') : !sec.classList.contains('v-science'))) any = true;
-    else if (shown && !document.querySelector('.views [data-view]')) any = true;
+    if (shown && !sec.classList.contains('recent')) {
+      if (hasView) {
+        if (sciMode ? !sec.classList.contains('v-author') : !sec.classList.contains('v-science')) any = true;
+      } else if (hasAView) {
+        if (aSciMode ? !sec.classList.contains('va-kind') : !sec.classList.contains('va-science')) any = true;
+      } else {
+        any = true;
+      }
+    }
     if (sec.classList.contains('recent')) count(sec.querySelector('h2'), sec.querySelectorAll('.book:not([hidden])').length);
   }
   for (const a of document.querySelectorAll('nav.authors a[data-s]')) {
     if (a.classList.contains('v-science') && !sciBuilt) continue;
+    if (a.closest('.va-science') && !aSciBuilt) continue;
     const target = document.getElementById(a.dataset.s);
     const n = target ? target.querySelectorAll('.book:not([hidden])').length : 0;
     a.hidden = !n; count(a, n);
@@ -274,8 +318,10 @@ for (const b of hb) b.addEventListener('click', () => {
   try { if (hv === 'all') localStorage.removeItem('harakat'); else localStorage.setItem('harakat', hv); } catch (e) {}
   apply();
 });
-document.addEventListener('km:view', e => { if (e.detail === 'science') buildScience(); else apply(); });
+document.addEventListener('km:view', e => { if (e.detail === 'science') { if (!sciBuilt) buildScience(); else apply(); } else apply(); });
+document.addEventListener('km:aview', e => { if (e.detail === 'science') { if (!aSciBuilt) buildAuthorScience(); else apply(); } else apply(); });
 if (document.documentElement.dataset.view === 'science') buildScience();
+if (document.documentElement.dataset.aview === 'science') buildAuthorScience();
 if (hb.length) apply();
 window.applyFilter = apply;
 // sections far from the screen are laid out lazily (site.css content-visibility), so a jump to #id lands short: repeat it for a few frames unless the user scrolls
@@ -298,7 +344,14 @@ document.addEventListener('click', e => {
   if (!document.getElementById(id)) return;
   e.preventDefault(); history.pushState(null, '', '#' + id); settle(id);
 });
-if (location.hash) addEventListener('load', () => settle(decodeURIComponent(location.hash.slice(1))));
+if (location.hash) addEventListener('load', () => {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (/^sc-\d+$/.test(id) && document.getElementById('author-sci-data')) {
+    const b = document.querySelector('.views button[data-aview="science"]');
+    if (b && document.documentElement.dataset.aview !== 'science') b.click();
+  }
+  settle(id);
+});
 </script>
 </body>
 </html>

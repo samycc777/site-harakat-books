@@ -309,6 +309,36 @@ function buildScience() {
   }
   if (window.KM && window.KM.render) window.KM.render(); else apply();
 }
+// Lazy-build the author page's «حسب العلم» view from .va-kind books so author pages don't duplicate DOM subtrees.
+let aSciBuilt = false;
+function buildAuthorScience() {
+  if (aSciBuilt) return;
+  const el = document.getElementById('author-sci-data');
+  const sec = document.getElementById('author-sci');
+  if (!el || !sec) { aSciBuilt = true; return; }
+  aSciBuilt = true;
+  const map = new Map();
+  for (const li of document.querySelectorAll('section.va-kind li.book')) {
+    const a = li.querySelector('.info h3 a'), m = a && a.getAttribute('href').match(/([a-z0-9-]+)\\/$/);
+    if (m) map.set(m[1], li);
+  }
+  const frag = document.createDocumentFragment();
+  for (const [sid, sci, slugs] of JSON.parse(el.textContent)) {
+    const div = document.createElement('div'); div.className = 'group top'; div.id = sid;
+    const h3 = document.createElement('h3'); h3.className = 'kind';
+    h3.append(sci + ' ');
+    const sp = document.createElement('span'); sp.textContent = arN(slugs.length);
+    h3.appendChild(sp);
+    const ul = document.createElement('ul');
+    for (const s of slugs) {
+      const src = map.get(s);
+      if (src) { const c = src.cloneNode(true); c.hidden = false; ul.appendChild(c); }
+    }
+    if (ul.children.length) { div.append(h3, ul); frag.appendChild(div); }
+  }
+  sec.appendChild(frag);
+  if (window.KM && window.KM.render) window.KM.render(); else apply();
+}
 const q = document.getElementById('q'), clr = document.getElementById('q-clear'), hb = [...document.querySelectorAll('.harakat button')];
 // harakat filter («الكل» / «مشكولة» / «غير مشكولة»), remembered in this browser; li.nh = book without harakat
 let hv = 'all';
@@ -326,19 +356,31 @@ function apply() {
   }
   let any = false;
   const sciMode = document.documentElement.dataset.view === 'science';
+  const aSciMode = document.documentElement.dataset.aview === 'science';
+  const hasView = !!document.querySelector('.views [data-view]');
+  const hasAView = !!document.querySelector('.views [data-aview]');
   for (const sec of document.querySelectorAll('section')) {
-    if (sec.id === 'soon' || (!sec.classList.contains('v-science') && !sec.querySelector('.book'))) {
+    if (sec.id === 'soon' || (!sec.classList.contains('v-science') && !sec.classList.contains('va-science') && !sec.querySelector('.book'))) {
       sec.hidden = searching || hv !== 'all'; continue;
     }
     if (sec.classList.contains('v-science') && !sciBuilt) continue;
+    if (sec.classList.contains('va-science') && !aSciBuilt) continue;
     const shown = sec.querySelector('.book:not([hidden])');
     sec.hidden = !shown;
-    if (shown && !sec.classList.contains('recent') && (sciMode ? !sec.classList.contains('v-author') : !sec.classList.contains('v-science'))) any = true;
-    else if (shown && !document.querySelector('.views [data-view]')) any = true;
+    if (shown && !sec.classList.contains('recent')) {
+      if (hasView) {
+        if (sciMode ? !sec.classList.contains('v-author') : !sec.classList.contains('v-science')) any = true;
+      } else if (hasAView) {
+        if (aSciMode ? !sec.classList.contains('va-kind') : !sec.classList.contains('va-science')) any = true;
+      } else {
+        any = true;
+      }
+    }
     if (sec.classList.contains('recent')) count(sec.querySelector('h2'), sec.querySelectorAll('.book:not([hidden])').length);
   }
   for (const a of document.querySelectorAll('nav.authors a[data-s]')) {
     if (a.classList.contains('v-science') && !sciBuilt) continue;
+    if (a.closest('.va-science') && !aSciBuilt) continue;
     const target = document.getElementById(a.dataset.s);
     const n = target ? target.querySelectorAll('.book:not([hidden])').length : 0;
     a.hidden = !n; count(a, n);
@@ -372,8 +414,10 @@ for (const b of hb) b.addEventListener('click', () => {
   try { if (hv === 'all') localStorage.removeItem('harakat'); else localStorage.setItem('harakat', hv); } catch (e) {}
   apply();
 });
-document.addEventListener('km:view', e => { if (e.detail === 'science') buildScience(); else apply(); });
+document.addEventListener('km:view', e => { if (e.detail === 'science') { if (!sciBuilt) buildScience(); else apply(); } else apply(); });
+document.addEventListener('km:aview', e => { if (e.detail === 'science') { if (!aSciBuilt) buildAuthorScience(); else apply(); } else apply(); });
 if (document.documentElement.dataset.view === 'science') buildScience();
+if (document.documentElement.dataset.aview === 'science') buildAuthorScience();
 if (hb.length) apply();
 window.applyFilter = apply;
 // sections far from the screen are laid out lazily (site.css content-visibility), so a jump to #id lands short: repeat it for a few frames unless the user scrolls
@@ -396,7 +440,14 @@ document.addEventListener('click', e => {
   if (!document.getElementById(id)) return;
   e.preventDefault(); history.pushState(null, '', '#' + id); settle(id);
 });
-if (location.hash) addEventListener('load', () => settle(decodeURIComponent(location.hash.slice(1))));
+if (location.hash) addEventListener('load', () => {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (/^sc-\\d+$/.test(id) && document.getElementById('author-sci-data')) {
+    const b = document.querySelector('.views button[data-aview="science"]');
+    if (b && document.documentElement.dataset.aview !== 'science') b.click();
+  }
+  settle(id);
+});
 </script>"""
 FILTER = '<div class="views harakat" role="group"><button type="button" data-h="all">الكل</button><button type="button" data-h="1">مشكولة</button><button type="button" data-h="0">غير مشكولة</button></div>'
 BAR = f'<div class="bar"><div class="search-field">{SEARCH_ICO}<input id="q" type="search" placeholder="ابحث عن كتاب أو مؤلف" aria-label="ابحث عن كتاب أو مؤلف" autocomplete="off"><button id="q-clear" type="button" hidden aria-label="مسح" title="مسح">×</button></div></div>'
@@ -419,9 +470,11 @@ sections, nav = [], []
 INFO = {}  # slug → (pages, PDF file name, source links), for the «بماذا يبدأ طالب العلم؟» page
 by_sci = {}  # subject → [(author, slug)]
 recent = {'a': [], 'v': []}  # (time, li) for «أُضيفت حديثًا» / «شُكِّلت حديثًا»
+AUTHOR_VIEWS = '<div class="views" role="group"><button type="button" data-aview="kind">حسب النوع</button><button type="button" data-aview="science">حسب العلم</button></div>'
 for i, author in enumerate(data['authors']):
     aslug = author_slug(i, author)
     items, sub_items = [], []
+    author_by_sci = {}
     mine_b = []
     for b in data['books']:
         if b['author'] != author: continue
@@ -449,12 +502,28 @@ for i, author in enumerate(data['authors']):
         if sci not in SCI['order']:
             print(f"warning: {b['slug']} has no subject in sciences.json: listed under «{OTHER}»"); sci = OTHER
         by_sci.setdefault(sci, []).append((author, b['slug']))
+        author_by_sci.setdefault(sci, []).append(b['slug'])
     if items:
         sid = f'a{i + 1}'
         nav.append(f'<a class="v-author" data-s="{sid}" href="{aslug}/">{esc(author)} <span>({ar(len(items))})</span></a>')
         sections.append(f'  <section class="v-author" id="{sid}" style="--n:{len(items)}">\n    <h2><a href="{aslug}/">{esc(author)}</a></h2>\n' + grouped(items, 'sub') + '\n  </section>')
         kinds = [k for k in LABELS if LABELS[k] and any(kk == k for kk, _ in sub_items)]
-        jump = '<nav class="authors kinds">' + ''.join(f'<a data-s="k-{k}" href="#k-{k}">{esc(LABELS[k])} <span>({ar(sum(1 for kk, _ in sub_items if kk == k))})</span></a>' for k in kinds) + '</nav>' if len(kinds) > 1 else ''
+        author_scis = [(f'sc-{j + 1}', sci, author_by_sci[sci]) for j, sci in enumerate(SCI['order'] + [OTHER]) if sci in author_by_sci]
+        has_sci_view = len(author_scis) > 1
+        has_hfilter = len({b.get('harakat') is False for b in data['books'] if b['author'] == author}) > 1
+        if has_sci_view:
+            acontrols = f'<div class="controls">{AUTHOR_VIEWS}{FILTER if has_hfilter else ""}</div>'
+            jump_kind = '<nav class="authors kinds va-kind">' + ''.join(f'<a data-s="k-{k}" href="#k-{k}">{esc(LABELS[k])} <span>({ar(sum(1 for kk, _ in sub_items if kk == k))})</span></a>' for k in kinds) + '</nav>' if len(kinds) > 1 else ''
+            jump_sci = '<nav class="authors kinds va-science">' + ''.join(f'<a data-s="{scid}" href="#{scid}">{esc(sci)} <span>({ar(len(slugs))})</span></a>' for scid, sci, slugs in author_scis) + '</nav>'
+            jump = (jump_kind + '\n  ' if jump_kind else '') + jump_sci
+            asecs = '  <section class="va-kind">\n' + grouped(sub_items, 'top') + '\n  </section>\n  <section class="va-science" id="author-sci"></section>'
+            _asci_dump = json.dumps([[scid, sci, slugs] for scid, sci, slugs in author_scis], ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+            asci_json = f'<script id="author-sci-data" type="application/json">{_asci_dump}</script>\n'
+        else:
+            acontrols = FILTER if has_hfilter else ''
+            jump = '<nav class="authors kinds">' + ''.join(f'<a data-s="k-{k}" href="#k-{k}">{esc(LABELS[k])} <span>({ar(sum(1 for kk, _ in sub_items if kk == k))})</span></a>' for k in kinds) + '</nav>' if len(kinds) > 1 else ''
+            asecs = '  <section>\n' + grouped(sub_items, 'top') + '\n  </section>'
+            asci_json = ''
         apage = head(f'{author} | {NAME}', '../', aslug, f"{NAME}: {author}") + f'''<body>
 <main>
   <header class="topbar">
@@ -462,15 +531,13 @@ for i, author in enumerate(data['authors']):
   {THEME_BTN}
   </header>
   <h1>{esc(author)}</h1>
-  {FILTER if len({b.get('harakat') is False for b in data['books'] if b['author'] == author}) > 1 else ''}
+  {acontrols}
   {BAR_AUTHOR}
   {jump}
-  <section>
-''' + grouped(sub_items, 'top') + f'''
-  </section>
+{asecs}
   <p id="none" hidden>لا توجد نتائج</p>
 </main>
-{SEARCH}
+{asci_json}{SEARCH}
 </body>
 </html>
 '''

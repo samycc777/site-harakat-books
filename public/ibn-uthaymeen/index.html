@@ -13,12 +13,12 @@
 <meta property="og:url" content="https://mashkula.com/ibn-uthaymeen/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_AR">
-<script src="/theme.js?v=e056c76e"></script>
-<script src="/i18n.js?v=935f4db5" defer></script>
-<script src="/account.js?v=74fc58a8" defer></script>
+<script src="/theme.js?v=d8a9f2c4"></script>
+<script src="/i18n.js?v=46f26da4" defer></script>
+<script src="/account.js?v=d62c0440" defer></script>
 <link rel="icon" href="data:,">
 <link rel="preload" href="/fonts/DroidNaskh-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css?v=31182f8d">
+<link rel="stylesheet" href="/site.css?v=b84da49c">
 </head>
 <body>
 <main>
@@ -27,10 +27,11 @@
   <div class="top-actions"><button id="theme" type="button" aria-label="الوضع الليلي" title="الوضع الليلي"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button><button id="font" type="button" aria-label="الخط الأميري" title="الخط الأميري" aria-pressed="false">خط</button><button id="lang" type="button" aria-label="تغيير لغة الواجهة (AR / EN / FR)" title="تغيير لغة الواجهة (AR / EN / FR)" aria-pressed="false">ع</button><button id="acct" type="button" hidden aria-label="تسجيل الدخول" title="تسجيل الدخول"></button></div>
   </header>
   <h1>الشيخ محمد بن صالح العثيمين</h1>
-  <div class="views harakat" role="group"><button type="button" data-h="all">الكل</button><button type="button" data-h="1">مشكولة</button><button type="button" data-h="0">غير مشكولة</button></div>
+  <div class="controls"><div class="views" role="group"><button type="button" data-aview="kind">حسب النوع</button><button type="button" data-aview="science">حسب العلم</button></div><div class="views harakat" role="group"><button type="button" data-h="all">الكل</button><button type="button" data-h="1">مشكولة</button><button type="button" data-h="0">غير مشكولة</button></div></div>
   <div class="bar"><div class="search-field"><svg class="q-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="ابحث عن كتاب" aria-label="ابحث عن كتاب" autocomplete="off"><button id="q-clear" type="button" hidden aria-label="مسح" title="مسح">×</button></div></div>
-  <nav class="authors kinds"><a data-s="k-book" href="#k-book">كتب <span>(١٢٠)</span></a><a data-s="k-fatwa" href="#k-fatwa">فتاوى وفوائد <span>(٢٩)</span></a></nav>
-  <section>
+  <nav class="authors kinds va-kind"><a data-s="k-book" href="#k-book">كتب <span>(١٢٠)</span></a><a data-s="k-fatwa" href="#k-fatwa">فتاوى وفوائد <span>(٢٩)</span></a></nav>
+  <nav class="authors kinds va-science"><a data-s="sc-1" href="#sc-1">العقيدة <span>(٢٦)</span></a><a data-s="sc-2" href="#sc-2">المنهج <span>(٢)</span></a><a data-s="sc-3" href="#sc-3">النصائح <span>(١)</span></a><a data-s="sc-4" href="#sc-4">الخطب <span>(١)</span></a><a data-s="sc-5" href="#sc-5">طلب العلم <span>(١)</span></a><a data-s="sc-6" href="#sc-6">الأدب <span>(١)</span></a><a data-s="sc-7" href="#sc-7">الحديث <span>(١٣)</span></a><a data-s="sc-8" href="#sc-8">علوم الحديث وأصوله <span>(٢)</span></a><a data-s="sc-9" href="#sc-9">الفقه <span>(٦٢)</span></a><a data-s="sc-10" href="#sc-10">أصول الفقه وقواعده <span>(٣)</span></a><a data-s="sc-11" href="#sc-11">التفسير <span>(٣٠)</span></a><a data-s="sc-12" href="#sc-12">أصول التفسير وقواعده <span>(٢)</span></a><a data-s="sc-15" href="#sc-15">الدعوة <span>(٣)</span></a><a data-s="sc-17" href="#sc-17">الدعاء والذكر <span>(١)</span></a><a data-s="sc-18" href="#sc-18">علوم العربية <span>(١)</span></a></nav>
+  <section class="va-kind">
 <div class="group top" id="k-book">
 <h3 class="kind">كتب <span>(١٢٠)</span></h3>
 <ul>
@@ -191,8 +192,10 @@
 </ul>
 </div>
   </section>
+  <section class="va-science" id="author-sci"></section>
   <p id="none" hidden>لا توجد نتائج</p>
 </main>
+<script id="author-sci-data" type="application/json">[["sc-1","العقيدة",["ibn-uthaymeen-risalah-fil-qada-wal-qadar","ibn-uthaymeen-hukm-tarik-as-salah","ibn-uthaymeen-huquq-daat-ilayha-al-fitrah","ibn-uthaymeen-aqidat-ahl-as-sunnah","ibn-uthaymeen-minhaj-ahl-as-sunnah","ibn-uthaymeen-nubdhah-fil-aqidah","ibn-uthaymeen-mudhakkirah-alal-aqidah-al-wasitiyyah","ibn-uthaymeen-al-manahi-al-lafziyyah","ibn-uthaymeen-fath-rabb-al-bariyyah","ibn-uthaymeen-al-qawaid-al-muthla","ibn-uthaymeen-sharh-kashf-ash-shubuhat","ibn-uthaymeen-taqrib-at-tadmuriyyah","ibn-uthaymeen-sharh-thalathat-al-usul","ibn-uthaymeen-majmu-fatawa-wa-rasail-6","ibn-uthaymeen-majmu-fatawa-wa-rasail-4","ibn-uthaymeen-majmu-fatawa-wa-rasail-1","ibn-uthaymeen-majmu-fatawa-wa-rasail-5","ibn-uthaymeen-majmu-fatawa-wa-rasail-7","ibn-uthaymeen-majmu-fatawa-wa-rasail-2","ibn-uthaymeen-majmu-fatawa-wa-rasail-3","ibn-uthaymeen-majmu-fatawa-wa-rasail-10","ibn-uthaymeen-majmu-fatawa-wa-rasail-9","ibn-uthaymeen-sharh-al-aqidah-al-wasitiyyah","ibn-uthaymeen-majmu-fatawa-wa-rasail-8","ibn-uthaymeen-sharh-al-aqidah-as-saffariniyyah","ibn-uthaymeen-al-qawl-al-mufid"]],["sc-2","المنهج",["ibn-uthaymeen-al-ibda-fi-kamal-ash-shar","ibn-uthaymeen-as-sahwah-al-islamiyyah"]],["sc-3","النصائح",["ibn-uthaymeen-min-mushkilat-ash-shabab"]],["sc-4","الخطب",["ibn-uthaymeen-ad-diya-al-lami"]],["sc-5","طلب العلم",["ibn-uthaymeen-kitab-al-ilm"]],["sc-6","الأدب",["ibn-uthaymeen-makarim-al-akhlaq"]],["sc-7","الحديث",["ibn-uthaymeen-sharh-riyad-as-salihin-5","ibn-uthaymeen-sharh-riyad-as-salihin-4","ibn-uthaymeen-sharh-al-arbain-an-nawawiyyah","ibn-uthaymeen-sharh-riyad-as-salihin-1","ibn-uthaymeen-sharh-riyad-as-salihin-2","ibn-uthaymeen-sharh-riyad-as-salihin-6","ibn-uthaymeen-sharh-riyad-as-salihin-3","ibn-uthaymeen-fath-dhil-jalal-wal-ikram-6","ibn-uthaymeen-fath-dhil-jalal-wal-ikram-5","ibn-uthaymeen-fath-dhil-jalal-wal-ikram-1","ibn-uthaymeen-fath-dhil-jalal-wal-ikram-3","ibn-uthaymeen-fath-dhil-jalal-wal-ikram-2","ibn-uthaymeen-fath-dhil-jalal-wal-ikram-4"]],["sc-8","علوم الحديث وأصوله",["ibn-uthaymeen-mustalah-al-hadith","ibn-uthaymeen-sharh-al-manzumah-al-bayquniyyah"]],["sc-9","الفقه",["ibn-uthaymeen-taharat-al-marid-wa-salatuh","ibn-uthaymeen-nubadh-fis-siyam","ibn-uthaymeen-sujud-as-sahw","ibn-uthaymeen-risalah-fil-wudu-wal-ghusl-was-salah","ibn-uthaymeen-zakat-al-huliyy","ibn-uthaymeen-al-mudayanah","ibn-uthaymeen-sifat-salat-an-nabi","ibn-uthaymeen-risalat-al-hijab","ibn-uthaymeen-akhta-yartakibuha-bad-al-hujjaj","ibn-uthaymeen-fusul-fis-siyam-wat-tarawih-waz-zakah","ibn-uthaymeen-az-zawaj","ibn-uthaymeen-buhuth-wa-fatawa-fil-mash-alal-khuffayn","ibn-uthaymeen-60-sualan-fil-hayd","ibn-uthaymeen-mukhtasar-ahkam-al-udhiyah","ibn-uthaymeen-talkhis-fiqh-al-faraid","ibn-uthaymeen-min-al-ahkam-al-fiqhiyyah","ibn-uthaymeen-risalah-fil-bay","ibn-uthaymeen-48-sualan-fis-siyam","ibn-uthaymeen-ad-dima-at-tabiiyyah","ibn-uthaymeen-al-manhaj-li-murid-al-umrah","ibn-uthaymeen-asilah-tuhimm-al-usrah","ibn-uthaymeen-ahkam-al-udhiyah","ibn-uthaymeen-fatawa-al-hajj","ibn-uthaymeen-sharh-hadith-jabir","ibn-uthaymeen-manasik-al-hajj-wal-umrah","ibn-uthaymeen-tashil-al-faraid","ibn-uthaymeen-majalis-shahr-ramadan","ibn-uthaymeen-ash-sharh-al-mumti-2","ibn-uthaymeen-al-muntaqa-min-faraid-al-fawaid","ibn-uthaymeen-majmu-fatawa-wa-rasail-16","ibn-uthaymeen-at-taliq-ala-haqiqat-as-siyam","ibn-uthaymeen-majmu-fatawa-wa-rasail-14","ibn-uthaymeen-ash-sharh-al-mumti-11","ibn-uthaymeen-majmu-fatawa-wa-rasail-11","ibn-uthaymeen-majmu-fatawa-wa-rasail-20","ibn-uthaymeen-majmu-fatawa-wa-rasail-13","ibn-uthaymeen-ash-sharh-al-mumti-3","ibn-uthaymeen-majmu-fatawa-wa-rasail-19","ibn-uthaymeen-ash-sharh-al-mumti-5","ibn-uthaymeen-ash-sharh-al-mumti-10","ibn-uthaymeen-ash-sharh-al-mumti-4","ibn-uthaymeen-majmu-fatawa-wa-rasail-15","ibn-uthaymeen-majmu-fatawa-wa-rasail-26","ibn-uthaymeen-majmu-fatawa-wa-rasail-17","ibn-uthaymeen-majmu-fatawa-wa-rasail-21","ibn-uthaymeen-fiqh-al-ibadat","ibn-uthaymeen-ash-sharh-al-mumti-8","ibn-uthaymeen-majmu-fatawa-wa-rasail-25","ibn-uthaymeen-ash-sharh-al-mumti-14","ibn-uthaymeen-ash-sharh-al-mumti-9","ibn-uthaymeen-majmu-fatawa-wa-rasail-23","ibn-uthaymeen-ash-sharh-al-mumti-1","ibn-uthaymeen-ash-sharh-al-mumti-7","ibn-uthaymeen-ash-sharh-al-mumti-12","ibn-uthaymeen-majmu-fatawa-wa-rasail-12","ibn-uthaymeen-ash-sharh-al-mumti-6","ibn-uthaymeen-ash-sharh-al-mumti-15","ibn-uthaymeen-majmu-fatawa-wa-rasail-22","ibn-uthaymeen-majmu-fatawa-wa-rasail-18","ibn-uthaymeen-majmu-fatawa-wa-rasail-24","ibn-uthaymeen-ash-sharh-al-mumti-13","ibn-uthaymeen-fatawa-arkan-al-islam"]],["sc-10","أصول الفقه وقواعده",["ibn-uthaymeen-manzumat-usul-al-fiqh","ibn-uthaymeen-al-khilaf-bayn-al-ulama","ibn-uthaymeen-al-usul-min-ilm-al-usul"]],["sc-11","التفسير",["ibn-uthaymeen-tafsir-min-surat-muhammad","ibn-uthaymeen-tafsir-min-qad-sami-wa-tabarak","ibn-uthaymeen-tafsir-as-sajdah","ibn-uthaymeen-tafsir-al-kahf","ibn-uthaymeen-tafsir-az-zukhruf","ibn-uthaymeen-tafsir-luqman","ibn-uthaymeen-tafsir-sad","ibn-uthaymeen-tafsir-al-anam","ibn-uthaymeen-tafsir-ash-shuara","ibn-uthaymeen-tafsir-yasin","ibn-uthaymeen-tafsir-fatir","ibn-uthaymeen-tafsir-ar-rum","ibn-uthaymeen-tafsir-saba","ibn-uthaymeen-tafsir-al-furqan","ibn-uthaymeen-tafsir-fussilat","ibn-uthaymeen-tafsir-juz-amma","ibn-uthaymeen-tafsir-ash-shura","ibn-uthaymeen-tafsir-as-saffat","ibn-uthaymeen-tafsir-al-qasas","ibn-uthaymeen-tafsir-al-hujurat-ilal-hadid","ibn-uthaymeen-tafsir-al-ankabut","ibn-uthaymeen-tafsir-an-nur","ibn-uthaymeen-tafsir-az-zumar","ibn-uthaymeen-tafsir-al-ahzab","ibn-uthaymeen-tafsir-ghafir","ibn-uthaymeen-tafsir-an-naml","ibn-uthaymeen-tafsir-al-maidah","ibn-uthaymeen-tafsir-an-nisa","ibn-uthaymeen-tafsir-al-imran","ibn-uthaymeen-tafsir-al-fatihah-wal-baqarah"]],["sc-12","أصول التفسير وقواعده",["ibn-uthaymeen-usul-fit-tafsir","ibn-uthaymeen-sharh-muqaddimat-at-tafsir"]],["sc-15","الدعوة",["ibn-uthaymeen-al-itidal-fid-dawah","ibn-uthaymeen-zad-ad-daiyah","ibn-uthaymeen-taawun-ad-duat"]],["sc-17","الدعاء والذكر",["ibn-uthaymeen-sharh-dua-qunut-al-witr"]],["sc-18","علوم العربية",["ibn-uthaymeen-mukhtasar-mughni-al-labib"]]]</script>
 <script>
 const norm = t => t.replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').toLowerCase();
 const arN = n => '(' + String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]) + ')';
@@ -243,6 +246,36 @@ function buildScience() {
   }
   if (window.KM && window.KM.render) window.KM.render(); else apply();
 }
+// Lazy-build the author page's «حسب العلم» view from .va-kind books so author pages don't duplicate DOM subtrees.
+let aSciBuilt = false;
+function buildAuthorScience() {
+  if (aSciBuilt) return;
+  const el = document.getElementById('author-sci-data');
+  const sec = document.getElementById('author-sci');
+  if (!el || !sec) { aSciBuilt = true; return; }
+  aSciBuilt = true;
+  const map = new Map();
+  for (const li of document.querySelectorAll('section.va-kind li.book')) {
+    const a = li.querySelector('.info h3 a'), m = a && a.getAttribute('href').match(/([a-z0-9-]+)\/$/);
+    if (m) map.set(m[1], li);
+  }
+  const frag = document.createDocumentFragment();
+  for (const [sid, sci, slugs] of JSON.parse(el.textContent)) {
+    const div = document.createElement('div'); div.className = 'group top'; div.id = sid;
+    const h3 = document.createElement('h3'); h3.className = 'kind';
+    h3.append(sci + ' ');
+    const sp = document.createElement('span'); sp.textContent = arN(slugs.length);
+    h3.appendChild(sp);
+    const ul = document.createElement('ul');
+    for (const s of slugs) {
+      const src = map.get(s);
+      if (src) { const c = src.cloneNode(true); c.hidden = false; ul.appendChild(c); }
+    }
+    if (ul.children.length) { div.append(h3, ul); frag.appendChild(div); }
+  }
+  sec.appendChild(frag);
+  if (window.KM && window.KM.render) window.KM.render(); else apply();
+}
 const q = document.getElementById('q'), clr = document.getElementById('q-clear'), hb = [...document.querySelectorAll('.harakat button')];
 // harakat filter («الكل» / «مشكولة» / «غير مشكولة»), remembered in this browser; li.nh = book without harakat
 let hv = 'all';
@@ -260,19 +293,31 @@ function apply() {
   }
   let any = false;
   const sciMode = document.documentElement.dataset.view === 'science';
+  const aSciMode = document.documentElement.dataset.aview === 'science';
+  const hasView = !!document.querySelector('.views [data-view]');
+  const hasAView = !!document.querySelector('.views [data-aview]');
   for (const sec of document.querySelectorAll('section')) {
-    if (sec.id === 'soon' || (!sec.classList.contains('v-science') && !sec.querySelector('.book'))) {
+    if (sec.id === 'soon' || (!sec.classList.contains('v-science') && !sec.classList.contains('va-science') && !sec.querySelector('.book'))) {
       sec.hidden = searching || hv !== 'all'; continue;
     }
     if (sec.classList.contains('v-science') && !sciBuilt) continue;
+    if (sec.classList.contains('va-science') && !aSciBuilt) continue;
     const shown = sec.querySelector('.book:not([hidden])');
     sec.hidden = !shown;
-    if (shown && !sec.classList.contains('recent') && (sciMode ? !sec.classList.contains('v-author') : !sec.classList.contains('v-science'))) any = true;
-    else if (shown && !document.querySelector('.views [data-view]')) any = true;
+    if (shown && !sec.classList.contains('recent')) {
+      if (hasView) {
+        if (sciMode ? !sec.classList.contains('v-author') : !sec.classList.contains('v-science')) any = true;
+      } else if (hasAView) {
+        if (aSciMode ? !sec.classList.contains('va-kind') : !sec.classList.contains('va-science')) any = true;
+      } else {
+        any = true;
+      }
+    }
     if (sec.classList.contains('recent')) count(sec.querySelector('h2'), sec.querySelectorAll('.book:not([hidden])').length);
   }
   for (const a of document.querySelectorAll('nav.authors a[data-s]')) {
     if (a.classList.contains('v-science') && !sciBuilt) continue;
+    if (a.closest('.va-science') && !aSciBuilt) continue;
     const target = document.getElementById(a.dataset.s);
     const n = target ? target.querySelectorAll('.book:not([hidden])').length : 0;
     a.hidden = !n; count(a, n);
@@ -306,8 +351,10 @@ for (const b of hb) b.addEventListener('click', () => {
   try { if (hv === 'all') localStorage.removeItem('harakat'); else localStorage.setItem('harakat', hv); } catch (e) {}
   apply();
 });
-document.addEventListener('km:view', e => { if (e.detail === 'science') buildScience(); else apply(); });
+document.addEventListener('km:view', e => { if (e.detail === 'science') { if (!sciBuilt) buildScience(); else apply(); } else apply(); });
+document.addEventListener('km:aview', e => { if (e.detail === 'science') { if (!aSciBuilt) buildAuthorScience(); else apply(); } else apply(); });
 if (document.documentElement.dataset.view === 'science') buildScience();
+if (document.documentElement.dataset.aview === 'science') buildAuthorScience();
 if (hb.length) apply();
 window.applyFilter = apply;
 // sections far from the screen are laid out lazily (site.css content-visibility), so a jump to #id lands short: repeat it for a few frames unless the user scrolls
@@ -330,7 +377,14 @@ document.addEventListener('click', e => {
   if (!document.getElementById(id)) return;
   e.preventDefault(); history.pushState(null, '', '#' + id); settle(id);
 });
-if (location.hash) addEventListener('load', () => settle(decodeURIComponent(location.hash.slice(1))));
+if (location.hash) addEventListener('load', () => {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (/^sc-\d+$/.test(id) && document.getElementById('author-sci-data')) {
+    const b = document.querySelector('.views button[data-aview="science"]');
+    if (b && document.documentElement.dataset.aview !== 'science') b.click();
+  }
+  settle(id);
+});
 </script>
 </body>
 </html>

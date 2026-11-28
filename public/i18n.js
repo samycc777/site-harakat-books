@@ -51,6 +51,7 @@
       dev_pill: 'Dev Hub',
       back_home: 'Back to Library',
       by_author: 'By Author',
+      by_kind: 'By Type',
       by_science: 'By Science',
       h_all: 'All',
       h_yes: 'With Harakat',
@@ -84,6 +85,7 @@
       dev_pill: 'Espace Dev',
       back_home: 'Retour à la bibliothèque',
       by_author: 'Par auteur',
+      by_kind: 'Par type',
       by_science: 'Par science',
       h_all: 'Tous',
       h_yes: 'Avec harakat',
@@ -160,6 +162,8 @@
     var mapSel = [
       ['.views button[data-view="author"]', 'by_author'],
       ['.views button[data-view="science"]', 'by_science'],
+      ['.views button[data-aview="kind"]', 'by_kind'],
+      ['.views button[data-aview="science"]', 'by_science'],
       ['.harakat button[data-h="all"]', 'h_all'],
       ['.harakat button[data-h="1"]', 'h_yes'],
       ['.harakat button[data-h="0"]', 'h_no'],
@@ -173,7 +177,7 @@
 
     var q = document.getElementById('q');
     if (q) {
-      var isHome = !!document.querySelector('.views [data-view]');
+      var isHome = !!document.querySelector('main.home-page');
       var ph = t(isHome ? 'search_home' : 'search_author');
       q.placeholder = ph;
       q.setAttribute('aria-label', ph);
