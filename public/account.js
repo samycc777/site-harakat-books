@@ -127,7 +127,7 @@
   function readingSection(first) {
     var nav = document.querySelector('nav.authors');
     var sec = document.getElementById('reading');
-    if (!nav || !document.querySelector('.views [data-view]')) return;  // home page only
+    if (!nav || !document.querySelector('main.home-page')) return;  // home page only
     var list = Object.keys(store).filter(function (s) {
       var e = store[s]; return first[s] && started(e) && !(e.p >= 0.99) && !(e.d && !(e.p > 0));
     }).sort(function (a, b) { return store[b].t - store[a].t; }).slice(0, 6);

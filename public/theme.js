@@ -43,6 +43,8 @@
   apply(saved());
   // Home page: books by author (default) or by subject («حسب العلم»), remembered in this browser.
   try { if (localStorage.getItem('view') === 'science') root.dataset.view = 'science'; } catch (e) {}
+  // Author pages: books by kind/group (default) or by subject («حسب العلم»), remembered in this browser.
+  try { if (localStorage.getItem('aview') === 'science') root.dataset.aview = 'science'; } catch (e) {}
   document.addEventListener('DOMContentLoaded', function () {
     var views = document.querySelectorAll('.views button[data-view]');
     var mark = function () {
@@ -57,6 +59,19 @@
       document.dispatchEvent(new CustomEvent('km:view', { detail: v }));
     });
     if (views.length) mark();
+    var aviews = document.querySelectorAll('.views button[data-aview]');
+    var markA = function () {
+      var v = root.dataset.aview || 'kind';
+      for (var i = 0; i < aviews.length; i++) aviews[i].setAttribute('aria-pressed', aviews[i].dataset.aview === v);
+    };
+    for (var i = 0; i < aviews.length; i++) aviews[i].addEventListener('click', function () {
+      var v = this.dataset.aview;
+      if (v === 'science') root.dataset.aview = 'science'; else delete root.dataset.aview;
+      try { if (v === 'science') localStorage.setItem('aview', 'science'); else localStorage.removeItem('aview'); } catch (e) {}
+      markA();
+      document.dispatchEvent(new CustomEvent('km:aview', { detail: v }));
+    });
+    if (aviews.length) markA();
     var fbtn = document.getElementById('font');
     if (fbtn) {
       var syncFont = function () {
