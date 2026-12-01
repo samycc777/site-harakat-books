@@ -256,7 +256,8 @@
       });
     }
     var pdfBtn = document.querySelector('main.read .actions a.btn[download]');
-    if (pdfBtn && !document.querySelector('main.read .actions [data-dev-act]')) {
+    var actionsEl = document.querySelector('main.read .actions');  // books without a PDF have no pdfBtn
+    if (actionsEl && !document.querySelector('main.read .actions [data-dev-act]')) {
       var slug = location.pathname.replace(/^\/|\/$/g, '');
       if (!slug || slug.indexOf('/') !== -1) return;
       fetch('/dev/meta.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (meta) {
@@ -277,7 +278,11 @@
         } else {
           return;
         }
-        pdfBtn.insertAdjacentElement('afterend', a);
+        if (pdfBtn) pdfBtn.insertAdjacentElement('afterend', a);
+        else {
+          var first = actionsEl.querySelector('a.btn');
+          if (first) first.insertAdjacentElement('beforebegin', a); else actionsEl.insertBefore(a, actionsEl.firstChild);
+        }
       }).catch(function () {});
     }
   }
