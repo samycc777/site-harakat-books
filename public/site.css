@@ -1,6 +1,16 @@
 /* Shared look for index.html and the book pages (hand-edited; sync.py only links it). */
 @font-face{font-family:"Droid Arabic Naskh";src:url(fonts/DroidNaskh-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Droid Arabic Naskh";src:url(fonts/DroidNaskh-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Noto Naskh Arabic";src:url(fonts/NotoNaskhArabic-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Noto Naskh Arabic";src:url(fonts/NotoNaskhArabic-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Kitab";src:url(fonts/Kitab-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Kitab";src:url(fonts/Kitab-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Scheherazade New";src:url(fonts/ScheherazadeNew-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Scheherazade New";src:url(fonts/ScheherazadeNew-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url(fonts/IBMPlexSansArabic-Regular.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url(fonts/IBMPlexSansArabic-Regular-latin.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url(fonts/IBMPlexSansArabic-Bold.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url(fonts/IBMPlexSansArabic-Bold-latin.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Amiri";src:url(fonts/Amiri-Regular.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-074F,U+0780-089F,U+08A1-08AB,U+08AD-08B5,U+08BE-FB4F,U+FBC2-FBD2,U+FD3E-FD4F,U+FD90-FD91,U+FDC8-10FFFF}
 @font-face{font-family:"Amiri";src:url(fonts/Amiri-Bold.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0000-074F,U+0780-089F,U+08A1-08AB,U+08AD-08B5,U+08BE-FB4F,U+FBC2-FBD2,U+FD3E-FD4F,U+FD90-FD91,U+FDC8-10FFFF}
 @font-face{font-family:"Thuluth";src:url(fonts/ThuluthDecorated.woff2) format("woff2");font-display:swap}
@@ -23,7 +33,11 @@
  --shadow-md:0 6px 20px rgba(15,23,42,.1);
  --shadow-lg:0 14px 38px rgba(15,23,42,.16)
 }
+:root[data-font=noto]{--font:"Noto Naskh Arabic","Droid Arabic Naskh",serif}
+:root[data-font=kitab]{--font:"Kitab","Droid Arabic Naskh",serif}
+:root[data-font=scheherazade]{--font:"Scheherazade New","Droid Arabic Naskh",serif}
 :root[data-font=amiri]{--font:"Amiri","Droid Arabic Naskh",serif}
+:root[data-font=plex]{--font:"IBM Plex Sans Arabic","Droid Arabic Naskh",sans-serif}
 :root[data-theme=dark]{
  color-scheme:dark;
  --bg:#1e1e1e;--page:#1e1e1e;--card:#252526;
@@ -42,6 +56,8 @@ html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:1.25rem;line-height:2.1;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 :root[data-font=amiri] body{line-height:2}
+:root[data-font=scheherazade] body{line-height:1.95}
+:root[data-font=plex] body{line-height:2}
 main{max-width:820px;margin:0 auto;padding:1.5rem 1rem 4rem}
 
 /* Header & top actions */
@@ -157,7 +173,18 @@ h2 a:hover,h2 a:focus{text-decoration:underline;text-decoration-thickness:1px;te
  :root[data-font=amiri] .text{font-size:calc(1.8rem * var(--fs,1.5))}
 }
 :root[data-font=amiri] .text{font-size:calc(1.3rem * var(--fs,1.5));line-height:2.2}
-@media(min-width:700px){:root[data-font=amiri] .text{font-size:calc(1.8rem * var(--fs,1.5))}:root[data-font=amiri] .note-pop{font-size:calc(1.65rem * var(--fs,1.5))}}
+:root[data-font=noto] .text{font-size:calc(1.32rem * var(--fs,1.5));line-height:2.2}
+:root[data-font=kitab] .text{font-size:calc(1.42rem * var(--fs,1.5));line-height:2.15}
+:root[data-font=scheherazade] .text{font-size:calc(1.48rem * var(--fs,1.5));line-height:2.05}
+:root[data-font=plex] .text{font-size:calc(1.22rem * var(--fs,1.5));line-height:2.15}
+@media(min-width:700px){
+ :root[data-font=amiri] .text{font-size:calc(1.8rem * var(--fs,1.5))}
+ :root[data-font=amiri] .note-pop{font-size:calc(1.65rem * var(--fs,1.5))}
+ :root[data-font=noto] .text{font-size:calc(1.92rem * var(--fs,1.5))}
+ :root[data-font=kitab] .text{font-size:calc(2.08rem * var(--fs,1.5))}
+ :root[data-font=scheherazade] .text{font-size:calc(2.18rem * var(--fs,1.5))}
+ :root[data-font=plex] .text{font-size:calc(1.76rem * var(--fs,1.5))}
+}
 
 /* Kind groups & Coming soon */
 .group{scroll-margin-top:4.5rem}
@@ -214,11 +241,27 @@ section.recent .book .btn{font-size:.78rem;padding:.15rem .58rem;line-height:1.4
 .report .msg{margin:.8rem 0 0;color:var(--muted)}
 .report .fail{color:#b3261e}
 
-/* Account pop-up */
+/* Account & font pop-ups */
 #acct-pop{position:absolute;top:calc(100% + .55rem);left:0;z-index:20;min-width:16rem;background:var(--card);border:1px solid var(--edge);border-radius:.95rem;box-shadow:var(--shadow-lg);padding:1rem;text-align:center}
 #acct-pop .who{margin:0 0 .65rem;font-weight:700;color:var(--heading)}
 #acct-pop button{font:inherit;font-weight:700;font-size:1rem;cursor:pointer}
 #acct-pop .gbtn{display:flex;justify-content:center;min-height:44px}
+#font-pop{position:absolute;top:calc(100% + .55rem);left:0;z-index:20;width:min(19.5rem,calc(100vw - 1.5rem));background:var(--card);border:1px solid var(--edge);border-radius:.95rem;box-shadow:var(--shadow-lg);padding:.5rem;text-align:start}
+#font-pop .fp-hdr{font-size:.86rem;font-weight:700;color:var(--muted);padding:.2rem .65rem .45rem;border-bottom:1px solid var(--line);margin-bottom:.35rem;line-height:1.5}
+#font-pop .fp-opt{display:block;width:100%;text-align:start;background:transparent;border:1px solid transparent;border-radius:.65rem;padding:.45rem .65rem;margin:.12rem 0;cursor:pointer;color:var(--ink);font-family:"Droid Arabic Naskh",serif;transition:background .12s,border-color .12s}
+#font-pop .fp-opt:hover,#font-pop .fp-opt:focus-visible{background:var(--hover);outline:none}
+#font-pop .fp-opt[aria-checked=true]{background:var(--tint);border-color:color-mix(in srgb,var(--accent) 40%,var(--edge))}
+#font-pop .fp-top{display:flex;align-items:baseline;justify-content:space-between;gap:.45rem;line-height:1.45}
+#font-pop .fp-name{font-size:.96rem;font-weight:700;color:var(--heading)}
+#font-pop .fp-opt[aria-checked=true] .fp-name{color:var(--accent)}
+#font-pop .fp-meta{display:inline-flex;align-items:center;gap:.3rem;font-size:.78rem;color:var(--muted);white-space:nowrap}
+#font-pop .fp-chk{color:var(--accent);font-weight:700;font-size:.9rem}
+#font-pop .fp-sample{display:block;font-size:1.08rem;line-height:1.95;color:var(--ink);margin-top:.12rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#font-pop .fp-opt[data-f=kitab] .fp-sample{font-family:"Kitab","Droid Arabic Naskh",serif;font-size:1.15rem}
+#font-pop .fp-opt[data-f=scheherazade] .fp-sample{font-family:"Scheherazade New","Droid Arabic Naskh",serif;font-size:1.22rem;line-height:1.85}
+#font-pop .fp-opt[data-f=noto] .fp-sample{font-family:"Noto Naskh Arabic","Droid Arabic Naskh",serif}
+#font-pop .fp-opt[data-f=amiri] .fp-sample{font-family:"Amiri","Droid Arabic Naskh",serif;font-size:1.15rem}
+#font-pop .fp-opt[data-f=plex] .fp-sample{font-family:"IBM Plex Sans Arabic","Droid Arabic Naskh",sans-serif;font-size:.98rem}
 
 /* Reading progress */
 .prog{display:flex;align-items:center;gap:.6rem;margin-top:.25rem;line-height:1}
@@ -642,6 +685,7 @@ nav.authors.kinds{display:flex;flex-wrap:wrap;justify-content:center;overflow:vi
  :root:not([data-look=classic]) section.recent .book .meta{font-size:.76rem}
  :root:not([data-look=classic]) section.recent .book .btn{padding:.14rem .52rem;font-size:.75rem}
  #acct-pop{left:0;min-width:15rem}
+ #font-pop{left:0;width:min(18.5rem,calc(100vw - 1.2rem))}
  .controls{gap:.45rem .55rem}
  :root:not([data-look=classic]) .views button,.views button{padding:.28rem .95rem;font-size:1.02rem}
  :root:not([data-look=classic]) .views.harakat button,.views.harakat button{padding:.26rem .85rem;font-size:.98rem}
@@ -666,7 +710,7 @@ nav.authors.kinds{display:flex;flex-wrap:wrap;justify-content:center;overflow:vi
 
 /* Clean print output for book pages and lists */
 @media print{
- #theme,#font,#acct,.top-actions,#acct-pop,#readbar,#fab,#toc,#toc-back,#findbar,.report,.read-tools,.actions .btn,.home,.bar,.controls,nav.authors,.prog,.ex-bar,.ex-qbar,.ex-ans-panel,#harakat-bar,a.start{display:none!important}
+ #theme,#font,#acct,.top-actions,#acct-pop,#font-pop,#readbar,#fab,#toc,#toc-back,#findbar,.report,.read-tools,.actions .btn,.home,.bar,.controls,nav.authors,.prog,.ex-bar,.ex-qbar,.ex-ans-panel,#harakat-bar,a.start{display:none!important}
  .ex-area,.ex-blank,.ex-cell{background:none!important;color:#000!important;border-color:#888!important;box-shadow:none!important}
  .ex-btn:not(.on){display:none!important}
  .ex-btn.on{background:none!important;color:#000!important;border-color:#000!important}

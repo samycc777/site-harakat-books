@@ -42,7 +42,21 @@
       report_open: 'إبلاغ عن خطأ',
       toc: 'الفهرس',
       find_book: 'بحث في الكتاب',
-      to_top: 'أعلى الصفحة'
+      to_top: 'أعلى الصفحة',
+      font_prefix: 'الْخَطُّ',
+      font_menu: 'اخْتَرْ خَطَّ الْقِرَاءَةِ',
+      font_droid: 'النَّسْخُ الرَّئِيسِيُّ',
+      font_droid_sub: 'افْتِرَاضِيٌّ وَاضِحٌ',
+      font_noto: 'نُوتُو نَسْخ',
+      font_noto_sub: 'نَسْخٌ عَصْرِيٌّ مُتَّزِنٌ',
+      font_kitab: 'خَطُّ كِتَاب',
+      font_kitab_sub: 'خَطُّ كُتُبٍ مَتِينٌ',
+      font_scheherazade: 'شَهْرَزَاد',
+      font_scheherazade_sub: 'تَقْلِيدِيٌّ وَاسِعٌ',
+      font_amiri: 'الْخَطُّ الْأَمِيرِيُّ',
+      font_amiri_sub: 'تُرَاثِيٌّ خَطَّاطِيٌّ',
+      font_plex: 'آيْ بِي إِمْ بْلِكْس',
+      font_plex_sub: 'حَدِيثٌ لِلشَّاشَاتِ'
     },
     en: {
       start_pill: 'Where to Start?',
@@ -76,7 +90,21 @@
       report_open: 'Report a Typo / Harakah',
       toc: 'Contents',
       find_book: 'Search in book',
-      to_top: 'Back to top'
+      to_top: 'Back to top',
+      font_prefix: 'Font',
+      font_menu: 'Reading Font',
+      font_droid: 'Droid Naskh',
+      font_droid_sub: 'Default · Clear',
+      font_noto: 'Noto Naskh',
+      font_noto_sub: 'Modern · Balanced',
+      font_kitab: 'Kitab',
+      font_kitab_sub: 'Book Naskh',
+      font_scheherazade: 'Scheherazade',
+      font_scheherazade_sub: 'Classic · Open',
+      font_amiri: 'Amiri',
+      font_amiri_sub: 'Traditional Print',
+      font_plex: 'IBM Plex Arabic',
+      font_plex_sub: 'Clean Sans'
     },
     fr: {
       start_pill: 'Par où commencer ?',
@@ -110,7 +138,21 @@
       report_open: 'Signaler une erreur',
       toc: 'Sommaire',
       find_book: 'Rechercher dans le livre',
-      to_top: 'Haut de page'
+      to_top: 'Haut de page',
+      font_prefix: 'Police',
+      font_menu: 'Police de lecture',
+      font_droid: 'Droid Naskh',
+      font_droid_sub: 'Par défaut · Clair',
+      font_noto: 'Noto Naskh',
+      font_noto_sub: 'Moderne · Équilibré',
+      font_kitab: 'Kitab',
+      font_kitab_sub: 'Naskh de livre',
+      font_scheherazade: 'Scheherazade',
+      font_scheherazade_sub: 'Classique · Aéré',
+      font_amiri: 'Amiri',
+      font_amiri_sub: 'Édition classique',
+      font_plex: 'IBM Plex Arabic',
+      font_plex_sub: 'Sans-serif lisible'
     }
   };
 

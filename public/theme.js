@@ -23,11 +23,13 @@
     }
     if (localStorage.getItem('dev') === '1') root.dataset.dev = '1';
   } catch (e) {}
-  // Saved reading font scale (reader.js) and secondary font (Amiri): applied before paint so there is no layout jump.
+  // Saved reading font scale (reader.js) and reading font: applied before paint so there is no layout jump.
+  var FONTS = { noto: 1, kitab: 1, scheherazade: 1, amiri: 1, plex: 1 };
   try {
     var fs = parseFloat(localStorage.getItem('fs'));
     if (fs >= 0.8 && fs <= 2.25) root.style.setProperty('--fs', String(fs));
-    if (localStorage.getItem('font') === 'amiri') root.dataset.font = 'amiri';
+    var sf = localStorage.getItem('font');
+    if (sf && FONTS[sf]) root.dataset.font = sf;
   } catch (e) {}
   // Single white (light) theme and single dark theme.
   var applyTheme = function (dark) {
@@ -71,10 +73,36 @@
     if (aviews.length) markA();
     var fbtn = document.getElementById('font');
     if (fbtn) {
+      var FONT_LIST = [
+        ['droid', 'النَّسْخُ الرَّئِيسِيُّ', 'افْتِرَاضِيٌّ وَاضِحٌ', 'font_droid', 'font_droid_sub'],
+        ['noto', 'نُوتُو نَسْخ', 'نَسْخٌ عَصْرِيٌّ مُتَّزِنٌ', 'font_noto', 'font_noto_sub'],
+        ['kitab', 'خَطُّ كِتَاب', 'خَطُّ كُتُبٍ مَتِينٌ', 'font_kitab', 'font_kitab_sub'],
+        ['scheherazade', 'شَهْرَزَاد', 'تَقْلِيدِيٌّ وَاسِعٌ', 'font_scheherazade', 'font_scheherazade_sub'],
+        ['amiri', 'الْخَطُّ الْأَمِيرِيُّ', 'تُرَاثِيٌّ خَطَّاطِيٌّ', 'font_amiri', 'font_amiri_sub'],
+        ['plex', 'آيْ بِي إِمْ بْلِكْس', 'حَدِيثٌ لِلشَّاشَاتِ', 'font_plex', 'font_plex_sub']
+      ];
+      var SAMPLE = 'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ';
+      var tr = function (k, fb) {
+        if (window.KM_I18N && window.KM_I18N.t) {
+          var v = window.KM_I18N.t(k);
+          if (v && v !== k) return v;
+        }
+        return fb;
+      };
+      var curFont = function () { return root.dataset.font || 'droid'; };
+      var fontInfo = function (id) {
+        for (var j = 0; j < FONT_LIST.length; j++) if (FONT_LIST[j][0] === id) return FONT_LIST[j];
+        return FONT_LIST[0];
+      };
+      var fpop = null;
       var syncFont = function () {
-        var amiri = root.dataset.font === 'amiri';
-        var lbl = amiri ? 'الخط الرئيسي (النسخ)' : 'الخط الأميري';
-        fbtn.setAttribute('aria-pressed', String(amiri));
+        var cur = curFont();
+        var info = fontInfo(cur);
+        var name = tr(info[3], info[1]);
+        var lbl = tr('font_prefix', 'الْخَطُّ') + ': ' + name;
+        fbtn.setAttribute('aria-pressed', String(cur !== 'droid'));
+        fbtn.setAttribute('aria-haspopup', 'menu');
+        fbtn.setAttribute('aria-expanded', String(!!fpop));
         fbtn.setAttribute('aria-label', lbl);
         fbtn.title = lbl;
       };
@@ -96,16 +124,94 @@
         var r = anc.el.getBoundingClientRect();
         window.scrollTo(0, window.scrollY + r.top + r.height * anc.f);
       };
-      syncFont();
-      fbtn.addEventListener('click', function () {
+      var closeFontPop = function (refocus) {
+        if (!fpop) return;
+        fpop.remove();
+        fpop = null;
+        fbtn.setAttribute('aria-expanded', 'false');
+        if (refocus) fbtn.focus();
+      };
+      var pickFont = function (id) {
         var anc = anchorPara();
-        var amiri = root.dataset.font !== 'amiri';
-        if (amiri) root.dataset.font = 'amiri'; else delete root.dataset.font;
-        try { if (amiri) localStorage.setItem('font', 'amiri'); else localStorage.removeItem('font'); } catch (e) {}
+        if (id && FONTS[id]) root.dataset.font = id; else delete root.dataset.font;
+        try {
+          if (id && FONTS[id]) localStorage.setItem('font', id);
+          else localStorage.removeItem('font');
+        } catch (e) {}
+        closeFontPop(true);
         syncFont();
+        document.dispatchEvent(new CustomEvent('km:font', { detail: curFont() }));
         restoreAnchor(anc);
         if (anc && document.fonts && document.fonts.ready) document.fonts.ready.then(function () { restoreAnchor(anc); });
+      };
+      var openFontPop = function () {
+        document.dispatchEvent(new CustomEvent('km:pop', { detail: 'font' }));
+        fpop = document.createElement('div');
+        fpop.id = 'font-pop';
+        fpop.setAttribute('role', 'menu');
+        fpop.setAttribute('aria-label', tr('font_menu', 'اخْتَرْ خَطَّ الْقِرَاءَةِ'));
+        var hdr = document.createElement('div');
+        hdr.className = 'fp-hdr';
+        hdr.textContent = tr('font_menu', 'اخْتَرْ خَطَّ الْقِرَاءَةِ');
+        fpop.appendChild(hdr);
+        var cur = curFont();
+        FONT_LIST.forEach(function (f) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'fp-opt';
+          b.dataset.f = f[0];
+          b.setAttribute('role', 'menuitemradio');
+          var active = f[0] === cur;
+          b.setAttribute('aria-checked', String(active));
+          var top = document.createElement('span');
+          top.className = 'fp-top';
+          var nm = document.createElement('span');
+          nm.className = 'fp-name';
+          nm.textContent = tr(f[3], f[1]);
+          var meta = document.createElement('span');
+          meta.className = 'fp-meta';
+          meta.textContent = tr(f[4], f[2]);
+          if (active) {
+            var chk = document.createElement('span');
+            chk.className = 'fp-chk';
+            chk.setAttribute('aria-hidden', 'true');
+            chk.textContent = '✓';
+            meta.appendChild(chk);
+          }
+          top.appendChild(nm);
+          top.appendChild(meta);
+          var samp = document.createElement('span');
+          samp.className = 'fp-sample';
+          samp.setAttribute('dir', 'rtl');
+          samp.textContent = SAMPLE;
+          b.appendChild(top);
+          b.appendChild(samp);
+          b.addEventListener('click', function () { pickFont(f[0]); });
+          fpop.appendChild(b);
+        });
+        fpop.addEventListener('keydown', function (e) {
+          var items = fpop.querySelectorAll('.fp-opt');
+          if (!items.length) return;
+          var idx = Array.prototype.indexOf.call(items, document.activeElement);
+          if (e.key === 'ArrowDown') { e.preventDefault(); items[(idx + 1) % items.length].focus(); }
+          else if (e.key === 'ArrowUp') { e.preventDefault(); items[(idx - 1 + items.length) % items.length].focus(); }
+          else if (e.key === 'Home') { e.preventDefault(); items[0].focus(); }
+          else if (e.key === 'End') { e.preventDefault(); items[items.length - 1].focus(); }
+        });
+        fbtn.parentNode.appendChild(fpop);
+        fbtn.setAttribute('aria-expanded', 'true');
+        var act = fpop.querySelector('[aria-checked=true]') || fpop.querySelector('.fp-opt');
+        if (act) act.focus();
+      };
+      syncFont();
+      fbtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (fpop) closeFontPop(false); else openFontPop();
       });
+      document.addEventListener('km:pop', function (e) { if (e.detail !== 'font') closeFontPop(false); });
+      document.addEventListener('km:lang', function () { syncFont(); if (fpop) { closeFontPop(false); openFontPop(); } });
+      document.addEventListener('click', function (e) { if (fpop && !fpop.contains(e.target) && e.target !== fbtn) closeFontPop(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && fpop) closeFontPop(true); });
     }
     var btn = document.getElementById('theme');
     if (!btn) return;

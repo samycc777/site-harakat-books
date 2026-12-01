@@ -84,8 +84,8 @@ ARROW_ICO = '<svg class="start-ico" aria-hidden="true" viewBox="0 0 24 24" fill=
 THEME_BTN = (
     '<div class="top-actions">'
     f'<button id="theme" type="button" aria-label="الوضع الليلي" title="الوضع الليلي">{MOON}{SUN}</button>'
-    # secondary font toggle (public/theme.js): switches between default Droid Arabic Naskh and Amiri
-    '<button id="font" type="button" aria-label="الخط الأميري" title="الخط الأميري" aria-pressed="false">خط</button>'
+    # reading font picker (public/theme.js): opens #font-pop menu of Arabic reading fonts
+    '<button id="font" type="button" aria-label="اخْتَرِ الْخَطَّ" title="اخْتَرِ الْخَطَّ" aria-haspopup="menu" aria-expanded="false" aria-pressed="false">خط</button>'
     # UI language toggle (public/i18n.js): switches interface chrome AR / EN / FR (book texts stay 100% Arabic)
     '<button id="lang" type="button" aria-label="تغيير لغة الواجهة (AR / EN / FR)" title="تغيير لغة الواجهة (AR / EN / FR)" aria-pressed="false">ع</button>'
     # reader account (public/account.js): round button next to the theme/font/lang buttons, shown once sign-in is set up on the server
