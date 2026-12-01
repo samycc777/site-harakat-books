@@ -72,7 +72,7 @@ def write_print_page(root, pub, support, books_data, info, head_fn, theme_btn):
                 raw = open(pdfp, 'rb').read()
                 p_counts[prof] = len(re.findall(rb'/Type\s*/Page(?![a-zA-Z])', raw))
 
-        kdp_p = p_counts.get('kdp') or info.get(slug, (0,))[0]
+        kdp_p = p_counts.get('kdp') or (info.get(slug, (0,))[0] or 0)
         study_p = p_counts.get('study') or kdp_p
         cov = ed.get('preview_cover', '')
         spr = ed.get('preview_spread', '')
@@ -217,7 +217,7 @@ def write_support_page(root, pub, support, books_data, reading_data, coming_data
     candidates = []
     for b in books_data['books']:
         if b.get('harakat') is False:
-            pg = info.get(b['slug'], (60,))[0]
+            pg = info.get(b['slug'], (60,))[0] or 60
             eur = tier_price(pg, tiers)
             prio = ibtida_order.get(b['slug'], 9999)
             candidates.append({

@@ -222,12 +222,16 @@ def write_book_page(b, pages, urls, fname, aslug):
     src_links = ' '.join(f'<a class="btn light" href="{esc(u.strip())}" target="_blank" rel="noopener">المصدر{"" if len(urls) == 1 else " " + ar(n)}</a>'
                          for n, u in enumerate(urls, 1))
     ld = {'@context': 'https://schema.org', '@type': 'Book', 'name': bare(b['title']), 'alternateName': b['title'], 'inLanguage': 'ar',
-          'author': {'@type': 'Person', 'name': b['author']}, 'url': f"{SITE}/{b['slug']}/",
-          'numberOfPages': pages, 'isAccessibleForFree': True,
-          'workExample': {'@type': 'Book', 'bookFormat': 'https://schema.org/EBook', 'encodingFormat': 'application/pdf',
-                          'url': f"{SITE}/pdf/{b['slug']}.pdf"}}
+          'author': {'@type': 'Person', 'name': b['author']}, 'url': f"{SITE}/{b['slug']}/"}
+    if pages: ld['numberOfPages'] = pages  # no "pdf" in books.json = no PDF, no page count
+    ld['isAccessibleForFree'] = True
+    if pages:
+        ld['workExample'] = {'@type': 'Book', 'bookFormat': 'https://schema.org/EBook', 'encodingFormat': 'application/pdf',
+                             'url': f"{SITE}/pdf/{b['slug']}.pdf"}
     desc = '، '.join(x for x in (b['title'], b['author'], plain(sub)) if x)
     ex_js = f'<script src="{asset("../", "exercises.js")}" defer></script>\n' if b.get('exercises') else ''
+    pdf_btn = f'    <a class="btn" href="../pdf/{b["slug"]}.pdf" download="{fname}">تحميل PDF</a>\n' if pages else ''
+    pg_txt = f'، {ar(pages)} صفحة' if pages else ''
     page = head(f"{b['title']} — {b['author']} | {NAME}", '../', b['slug'], desc, ld) + f'''<body>
 <main class="read">
   <header class="topbar">
@@ -237,9 +241,8 @@ def write_book_page(b, pages, urls, fname, aslug):
   <h1>{esc(b['title'])}</h1>
   <p class="sub">{sub}</p>
   <div class="actions">
-    <a class="btn" href="../pdf/{b['slug']}.pdf" download="{fname}">تحميل PDF</a>
-    {src_links}
-    <span class="meta"><a class="src" href="../{aslug}/">{esc(b['author'])}</a>، {ar(pages)} صفحة</span>
+{pdf_btn}    {src_links}
+    <span class="meta"><a class="src" href="../{aslug}/">{esc(b['author'])}</a>{pg_txt}</span>
   </div>
   <article class="text">
 {body}
@@ -463,11 +466,13 @@ def book_item(b, pages, fname, urls, up='', who=False):
     links = ' '.join(f'<a class="src" href="{esc(u.strip())}" target="_blank" rel="noopener">المصدر{"" if len(urls) == 1 else " " + ar(n)}</a>'
                      for n, u in enumerate(urls, 1))
     nh = ' nh' if b.get('harakat') is False else ''
-    return f'<li class="book{nh}"><div class="info"><h3><a href="{up}{b["slug"]}/">{esc(b["title"])}</a></h3><span class="meta">{esc(b["author"]) + " · " if who else ""}{ar(pages)} صفحة · {links}</span></div><a class="btn" href="{up}pdf/{b["slug"]}.pdf" download="{fname}">تحميل PDF</a></li>'
+    meta = ' · '.join(x for x in (esc(b["author"]) if who else '', f'{ar(pages)} صفحة' if pages else '', links) if x)
+    pdf_btn = f'<a class="btn" href="{up}pdf/{b["slug"]}.pdf" download="{fname}">تحميل PDF</a>' if pages else ''
+    return f'<li class="book{nh}"><div class="info"><h3><a href="{up}{b["slug"]}/">{esc(b["title"])}</a></h3><span class="meta">{meta}</span></div>{pdf_btn}</li>'
 
 
 sections, nav = [], []
-INFO = {}  # slug → (pages, PDF file name, source links), for the «بماذا يبدأ طالب العلم؟» page
+INFO = {}  # slug → (pages or None, PDF file name, source links), for the «بماذا يبدأ طالب العلم؟» page
 by_sci = {}  # subject → [(author, slug)]
 recent = {'a': [], 'v': []}  # (time, li) for «أُضيفت حديثًا» / «شُكِّلت حديثًا»
 AUTHOR_VIEWS = '<div class="views" role="group"><button type="button" data-aview="kind">حسب النوع</button><button type="button" data-aview="science">حسب العلم</button></div>'
@@ -478,6 +483,8 @@ for i, author in enumerate(data['authors']):
     mine_b = []
     for b in data['books']:
         if b['author'] != author: continue
+        if not b.get('pdf'):  # new books have no PDF (Bilal's order, 2 Dec 2026)
+            mine_b.append((None, b)); continue
         src_pdf = os.path.join(SRC, b['pdf'])
         dst = os.path.join(PUB, 'pdf', b['slug'] + '.pdf')
         if os.path.exists(src_pdf):
@@ -486,7 +493,7 @@ for i, author in enumerate(data['authors']):
         elif not os.path.exists(dst):
             raise FileNotFoundError(src_pdf)
         mine_b.append((pdf_page_count(dst), b))
-    mine_b.sort(key=lambda x: (FIRST_POS.get((author, x[1]['slug']), 1e9), x[0]))  # "first" groups in their order, the rest shortest to longest
+    mine_b.sort(key=lambda x: (FIRST_POS.get((author, x[1]['slug']), 1e9), x[0] or 1e9))  # "first" groups in their order, the rest shortest to longest
     for pages, b in mine_b:
         fname = esc(b['title'].replace('؟', '').replace('/', ' ') + '.pdf')
         urls = sources(b)
