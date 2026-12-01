@@ -590,7 +590,10 @@ for k, a in enumerate(_extra):
 _rec = []
 for key, sid, label in (('a', 'new', 'أُضيفت حديثًا'), ('v', 'vowelled', 'شُكِّلت حديثًا')):
     lis = [li for t, li in sorted(recent[key], key=lambda x: -x[0])]
-    if lis: _rec.append(f'  <section class="recent" id="{sid}">\n    <details open><summary><h2>{label} <span>({ar(len(lis))})</span></h2></summary>\n    <ul>\n' + '\n'.join(lis) + '\n    </ul>\n    </details>\n  </section>')
+    if lis:
+        _open = ' open' if len(lis) <= 3 else ''
+        _rec.append(f'  <section class="recent" id="{sid}">\n    <details{_open}><summary><h2>{label} <span>({ar(len(lis))})</span></h2></summary>\n    <ul>\n' + '\n'.join(lis) + '\n    </ul>\n    </details>\n  </section>')
+RECENTS_HTML = ('  <div class="recents">\n' + '\n'.join(_rec) + '\n  </div>\n') if _rec else ''
 # keeps only books done on the viewer's today (the page may be days old), before SEARCH counts;
 # restores and remembers each section's folded state
 RECENT = """<script>
@@ -602,20 +605,19 @@ for (const sec of document.querySelectorAll('section.recent')) {
   if (c) c.textContent = '(' + String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]) + ')';
   const d = sec.querySelector('details'), key = 'fold-' + sec.id;
   let f = null; try { f = localStorage.getItem(key); } catch (e) {}
-  if (f === '1' || (f === null && n > 6)) d.open = false;
+  if (f === '1' || (f === null && n > 3)) d.open = false;
+  else if (f === '0') d.open = true;
   d.addEventListener('toggle', () => { try { localStorage.setItem(key, d.open ? '0' : '1'); } catch (e) {} });
 }
+const rw = document.querySelector('.recents');
+if (rw && !rw.querySelector('section.recent')) rw.remove();
 </script>
 """
-# «بماذا يبدأ طالب العلم؟» (Bilal's order): the books each shaykh named for a beginner, in his order,
-# from reading.json (hand-edited): per shaykh "said" = his own words, unchanged, each with its "source",
-# and "steps" = science → books in his order ("slug" = the book on this site; "href" = an author page
-# for a work in several volumes; else title only).
+# «بماذا يبدأ طالب العلم؟» (Bilal's order): hidden from the homepage & sitemap for now;
+# reading.json and /ibtida/ generator stay intact so it can be restored anytime.
 READING = json.load(open(os.path.join(ROOT, 'reading.json'), encoding='utf8'))
 START, START_T = 'ibtida', 'بماذا يبدأ طالب العلم؟'
-START_LINK = f'''<div class="quick-links">
-    <a class="start" href="{START}/"><span data-i18n="start_pill">{START_T}</span>{ARROW_ICO}</a>
-  </div>'''
+START_LINK = '<div class="quick-links"></div>'
 def start_page():
     by_slug = {b['slug']: b for b in data['books']}
     nav, secs = [], []
@@ -640,7 +642,7 @@ def start_page():
 {quote}
     </details>
 ''' + '\n'.join(groups) + '\n  </section>')
-    page = head(f'{START_T} | {NAME}', '../', START, f"{NAME}: {START_T} " + '، '.join(s['name'] for s in READING['shaykhs'])) + f'''<body>
+    page = head(f'{START_T} | {NAME}', '../', START, f"{NAME}: {START_T} " + '، '.join(s['name'] for s in READING['shaykhs']), noindex=True) + f'''<body>
 <main>
   <header class="topbar">
   {HOME_LINK}
@@ -670,8 +672,7 @@ page = head(NAME, '', '', f"{NAME}: " + '، '.join(a for a in data['authors'] if
   </header>
   <div class="controls">{VIEWS}{FILTER}</div>
   {BAR}
-{chr(10).join(_rec)}
-  <nav class="authors">{''.join(nav)}</nav>
+{RECENTS_HTML}  <nav class="authors">{''.join(nav)}</nav>
 {chr(10).join(sections)}
   <p id="none" hidden>لا توجد نتائج</p>
 </main>

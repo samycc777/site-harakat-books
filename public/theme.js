@@ -1,7 +1,6 @@
-// Dark and other colours are opt-in through the moon button, remembered in this browser; the site opens light.
+// Dark theme is opt-in through the moon/sun button, remembered in this browser; the site opens light (white).
 // Loaded in <head> without defer so the saved look, theme, view and font scale apply before the page paints.
-// Two looks: "paper" (everyone: white page in a red frame, like the المقالات الواضحات videos) and
-// "classic" (Bilal only): opening any page with ?look=classic remembers it in this browser, ?look=paper undoes it.
+// Two looks: "paper" (everyone) and "classic" (Bilal only): ?look=classic remembers it, ?look=paper undoes it.
 (function () {
   var root = document.documentElement;
   try {
@@ -30,17 +29,15 @@
     if (fs >= 0.8 && fs <= 2.25) root.style.setProperty('--fs', String(fs));
     if (localStorage.getItem('font') === 'amiri') root.dataset.font = 'amiri';
   } catch (e) {}
-  // Colours: the moon button opens a row of colour circles. "light"/"dark" are the first two looks;
-  // the others set data-palette (CSS at the end of site.css), and the dark ones also data-theme=dark.
-  var DARK = { dark: 1, blue: 1, black: 1, darkgreen: 1, nextjs: 1, gruvbox: 1, charcoal: 1 };
-  var apply = function (t) {
-    if (DARK[t]) root.dataset.theme = 'dark'; else delete root.dataset.theme;
-    if (t === 'light' || t === 'dark') delete root.dataset.palette; else root.dataset.palette = t;
+  // Single white (light) theme and single dark theme.
+  var applyTheme = function (dark) {
+    if (dark) root.dataset.theme = 'dark'; else delete root.dataset.theme;
+    delete root.dataset.palette;
   };
-  var saved = function () {
-    try { return localStorage.getItem('palette') || (localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'); } catch (e) { return 'light'; }
-  };
-  apply(saved());
+  try {
+    localStorage.removeItem('palette');
+    applyTheme(localStorage.getItem('theme') === 'dark');
+  } catch (e) {}
   // Home page: books by author (default) or by subject («حسب العلم»), remembered in this browser.
   try { if (localStorage.getItem('view') === 'science') root.dataset.view = 'science'; } catch (e) {}
   // Author pages: books by kind/group (default) or by subject («حسب العلم»), remembered in this browser.
@@ -112,50 +109,19 @@
     }
     var btn = document.getElementById('theme');
     if (!btn) return;
-    var paper = root.dataset.look !== 'classic';
-    var T = [ // name, label, circle colours
-      ['light', 'نهاري', paper ? ['#f6f8fa', '#0f4c5c'] : ['#fbf8f1', '#8a6d3b']],
-      ['dark', 'ليلي', paper ? ['#0c1017', '#7dc4d4'] : ['#1e1e1e', '#b8955a']],
-      ['green', 'أخضر', ['#f3f7f4', '#216140']],
-      ['blue', 'أزرق ليلي', ['#0b1220', '#7fb5e6']],
-      ['black', 'أسود', ['#000', '#d6b36a']],
-      ['darkgreen', 'أخضر ليلي', ['#0d1410', '#8ec89b']],
-      ['nextjs', 'Next.js', ['#000', '#ededed']],
-      ['gruvbox', 'Gruvbox', ['#282828', '#fe8019']],
-      ['charcoal', 'فحمي ذهبي', ['#111217', '#d9b46d']]
-    ];
-    btn.setAttribute('aria-label', 'الألوان'); btn.title = 'الألوان';
-    btn.setAttribute('aria-expanded', 'false');
-    var pop = null;
-    var close = function () { if (pop) { pop.remove(); pop = null; btn.setAttribute('aria-expanded', 'false'); } };
-    document.addEventListener('km:pop', function (e) { if (e.detail !== 'theme') close(); });
-    btn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      if (pop) return close();
-      document.dispatchEvent(new CustomEvent('km:pop', { detail: 'theme' }));
-      pop = document.createElement('div'); pop.id = 'theme-pop'; pop.setAttribute('role', 'group'); pop.setAttribute('aria-label', 'الألوان');
-      var cur = saved();
-      T.forEach(function (t) {
-        var b = document.createElement('button');
-        b.type = 'button'; b.title = t[1]; b.setAttribute('aria-label', t[1]);
-        b.setAttribute('aria-pressed', t[0] === cur);
-        b.style.setProperty('--a', t[2][0]); b.style.setProperty('--b', t[2][1]);
-        b.addEventListener('click', function () {
-          apply(t[0]);
-          try {
-            localStorage.setItem('theme', DARK[t[0]] ? 'dark' : 'light');
-            if (t[0] === 'light' || t[0] === 'dark') localStorage.removeItem('palette'); else localStorage.setItem('palette', t[0]);
-          } catch (e) {}
-          close(); btn.focus();
-        });
-        pop.appendChild(b);
-      });
-      btn.parentNode.appendChild(pop);
-      btn.setAttribute('aria-expanded', 'true');
-      var active = pop.querySelector('[aria-pressed=true]') || pop.firstChild;
-      if (active) active.focus();
+    var syncTheme = function () {
+      var dark = root.dataset.theme === 'dark';
+      var lbl = dark ? 'الوضع النهاري' : 'الوضع الليلي';
+      btn.setAttribute('aria-pressed', String(dark));
+      btn.setAttribute('aria-label', lbl);
+      btn.title = lbl;
+    };
+    syncTheme();
+    btn.addEventListener('click', function () {
+      var dark = root.dataset.theme !== 'dark';
+      applyTheme(dark);
+      try { localStorage.setItem('theme', dark ? 'dark' : 'light'); localStorage.removeItem('palette'); } catch (e) {}
+      syncTheme();
     });
-    document.addEventListener('click', function (e) { if (pop && !pop.contains(e.target)) close(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && pop) { close(); btn.focus(); } });
   });
 })();

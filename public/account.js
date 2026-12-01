@@ -139,7 +139,7 @@
       var d = sec.querySelector('details');
       if (ls.get('fold-reading') === '1') d.open = false;
       d.addEventListener('toggle', function () { ls.set('fold-reading', d.open ? '0' : '1'); });
-      var before = document.querySelector('section.recent') || nav;
+      var before = document.querySelector('.recents') || document.querySelector('section.recent') || nav;
       before.parentNode.insertBefore(sec, before);
     }
     var ul = sec.querySelector('ul');

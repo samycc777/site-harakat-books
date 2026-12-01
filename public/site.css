@@ -169,12 +169,21 @@ h2 a:hover,h2 a:focus{text-decoration:underline;text-decoration-thickness:1px;te
 .soon-authors{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
 .soon-authors span{border:1px solid var(--edge);border-radius:2rem;padding:.15rem .9rem;font-size:1rem;background:var(--card)}
 
-/* Recent & collapsible sections */
-section.recent h2 span{font-size:.7em;opacity:.75;font-family:var(--font)}
+/* Recent & collapsible sections (compact) */
+.recents{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:.5rem;align-items:start;margin:0 0 .75rem}
+.recents:empty,.recents:not(:has(section:not([hidden]))){display:none}
+.recents section.recent{margin:0}
+section.recent h2{font-size:1.02rem;line-height:1.5;margin:.6rem 0 .35rem}
+section.recent h2 span{font-size:.82em;opacity:.75;font-family:var(--font)}
 section.recent summary{list-style:none;cursor:pointer}
 section.recent summary::-webkit-details-marker{display:none}
-section.recent summary h2::after{content:"▾";display:inline-block;margin-inline-start:.4em;font-size:.65em;opacity:.6;font-family:sans-serif;transition:transform .2s}
+section.recent summary h2::after{content:"▾";display:inline-block;margin-inline-start:.4em;font-size:.7em;opacity:.6;font-family:sans-serif;transition:transform .2s}
 section.recent details:not([open]) summary h2::after{transform:rotate(90deg)}
+section.recent details[open]>ul{max-height:13.5rem;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--edge) transparent}
+section.recent .book{padding:.36rem .4rem;gap:.55rem}
+section.recent .book h3{font-size:.96rem;line-height:1.55}
+section.recent .book .meta{font-size:.8rem;line-height:1.4;margin-top:0}
+section.recent .book .btn{font-size:.78rem;padding:.15rem .58rem;line-height:1.45;border-radius:7px}
 
 /* Weak hadith callout */
 .text p.weak{border-inline-start:3px solid #c0453c;padding-inline-start:.75em;color:var(--muted)}
@@ -205,15 +214,11 @@ section.recent details:not([open]) summary h2::after{transform:rotate(90deg)}
 .report .msg{margin:.8rem 0 0;color:var(--muted)}
 .report .fail{color:#b3261e}
 
-/* Account & Theme pop-ups */
+/* Account pop-up */
 #acct-pop{position:absolute;top:calc(100% + .55rem);left:0;z-index:20;min-width:16rem;background:var(--card);border:1px solid var(--edge);border-radius:.95rem;box-shadow:var(--shadow-lg);padding:1rem;text-align:center}
 #acct-pop .who{margin:0 0 .65rem;font-weight:700;color:var(--heading)}
 #acct-pop button{font:inherit;font-weight:700;font-size:1rem;cursor:pointer}
 #acct-pop .gbtn{display:flex;justify-content:center;min-height:44px}
-#theme-pop{position:absolute;top:calc(100% + .55rem);left:0;z-index:20;display:flex;gap:.55rem;background:var(--card);border:1px solid var(--edge);border-radius:999px;box-shadow:var(--shadow-lg);padding:.5rem .65rem}
-#theme-pop button{width:2.1rem;height:2.1rem;border-radius:50%;border:1px solid rgba(128,128,128,.45);padding:0;cursor:pointer;background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%);transition:transform .14s ease}
-#theme-pop button:hover{transform:scale(1.1)}
-#theme-pop button[aria-pressed=true]{outline:2.5px solid var(--accent);outline-offset:2px}
 
 /* Reading progress */
 .prog{display:flex;align-items:center;gap:.6rem;margin-top:.25rem;line-height:1}
@@ -236,6 +241,7 @@ section.recent details:not([open]) summary h2::after{transform:rotate(90deg)}
 
 /* «بماذا يبدأ طالب العلم؟» & quick links */
 .quick-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.55rem;margin:0 0 1.2rem}
+.quick-links:empty{display:none}
 .quick-links a.start{margin:0}
 a.start{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;width:fit-content;margin:0 auto 1.2rem;background:var(--btn);color:var(--btn-ink);text-decoration:none;font-weight:700;font-size:1.08rem;padding:.38rem 1.35rem;border-radius:999px;transition:background .15s,transform .15s,box-shadow .15s}
 a.start .start-ico{width:1.05rem;height:1.05rem;flex:none;transition:transform .15s}
@@ -297,15 +303,6 @@ section.v-author,section.v-science{content-visibility:auto;contain-intrinsic-siz
 /* Author page kind chips */
 nav.authors.kinds{display:flex;flex-wrap:wrap;justify-content:center;overflow:visible;margin:.7rem 0 .9rem;padding:0}
 
-/* Classic look extra palettes (?look=classic) */
-:root[data-look=classic][data-palette=green]{--bg:#f3f6ef;--page:#f3f6ef;--ink:#1c2a20;--heading:#1c2a20;--brown:#2c6b45;--brown2:#1d4a2f;--muted:#5d6b60;--line:#d6e2d3;--edge:#a9c4ad;--accent:#3d7d55;--hover:#e4eee2;--tint:#e4eee2;--track-bg:#e5efe3;--card:#fff;--btn:#2c6b45;--btn2:#1d4a2f;--btn-ink:#fff}
-:root[data-look=classic][data-palette=blue]{--bg:#0f1724;--page:#0f1724;--ink:#dfe6f0;--heading:#f1f5f9;--brown:#8cbbe6;--brown2:#b5d4f0;--muted:#8d9aad;--line:#22304a;--edge:#34466a;--accent:#6fa3d6;--hover:#18233a;--tint:#18233a;--track-bg:#141e30;--card:#141e30;--btn:#6fa3d6;--btn2:#8cbbe6;--btn-ink:#0f1724}
-:root[data-look=classic][data-palette=black]{--bg:#000;--page:#000;--ink:#d8d4cc;--heading:#eeeae2;--brown:#d4b06a;--brown2:#ecc97f;--muted:#8f8a80;--line:#222;--edge:#3a3a3a;--accent:#b8955a;--hover:#141414;--tint:#16130d;--track-bg:#111;--card:#0b0b0b;--btn:#b8955a;--btn2:#d4b06a;--btn-ink:#000}
-:root[data-look=classic][data-palette=darkgreen]{--bg:#141b16;--page:#141b16;--ink:#e2e8dd;--heading:#eef3ea;--brown:#9fd0a8;--brown2:#c2e6c8;--muted:#93a395;--line:#26332a;--edge:#3a4d3f;--accent:#7dbb8a;--hover:#1c2620;--tint:#1c2620;--track-bg:#19231d;--card:#18221b;--btn:#7dbb8a;--btn2:#9fd0a8;--btn-ink:#141b16}
-:root[data-look=classic][data-palette=nextjs]{--bg:#000;--page:#000;--card:#0a0a0a;--ink:#ededed;--heading:#fff;--brown:#fff;--brown2:#d4d4d4;--muted:#a1a1a1;--line:#1f1f1f;--edge:#333;--accent:#ededed;--hover:#1a1a1a;--tint:#181818;--track-bg:#111;--btn:#ededed;--btn2:#fff;--btn-ink:#000}
-:root[data-look=classic][data-palette=gruvbox]{--bg:#282828;--page:#282828;--card:#32302f;--ink:#ebdbb2;--heading:#fbf1c7;--brown:#fabd2f;--brown2:#fcd46b;--muted:#a89984;--line:#3c3836;--edge:#504945;--accent:#fe8019;--hover:#3c3836;--tint:#3c3836;--track-bg:#32302f;--btn:#b8bb26;--btn2:#cdd03a;--btn-ink:#282828;--quran:#8ec07c}
-:root[data-look=classic][data-palette=charcoal]{--bg:#15161b;--page:#15161b;--card:#1c1d24;--ink:#e6e6e6;--heading:#f5f5f5;--brown:#d9b46d;--brown2:#ebd096;--muted:#a4a4a6;--line:#252730;--edge:#383a46;--accent:#d9b46d;--hover:#20222b;--tint:#232224;--track-bg:#1c1d24;--btn:#d9b46d;--btn2:#ebd096;--btn-ink:#15161b}
-
 /* ===== Modern Clean Look (Default for everyone; ?look=classic keeps Bilal's classic look above) ===== */
 :root:not([data-look=classic]){
  --bg:#f6f8fa;--page:#ffffff;--card:#ffffff;
@@ -321,49 +318,6 @@ nav.authors.kinds{display:flex;flex-wrap:wrap;justify-content:center;overflow:vi
  --btn:#7dc4d4;--btn2:#9ad2df;--btn-ink:#0c1017;
  --quran:#7dd3a8;--ex-ok:#5fd08c;--ex-bad:#f07272
 }
-:root[data-palette=green]:not([data-look=classic]){
- --bg:#f3f7f4;--page:#ffffff;--card:#ffffff;
- --ink:#17251d;--heading:#102218;--brown:#216140;--brown2:#17472e;--muted:#5b6d62;
- --line:#dce7df;--edge:#bfd3c4;--accent:#216140;--hover:#edf4ef;--tint:#e5f2e9;--track-bg:#e3ede6;
- --btn:#216140;--btn2:#17472e;--btn-ink:#ffffff;--quran:#1c5c3a
-}
-:root[data-palette=blue]:not([data-look=classic]){
- --bg:#0b1220;--page:#0b1220;--card:#121b2e;
- --ink:#e2e8f2;--heading:#f4f8ff;--brown:#7fb5e6;--brown2:#a9cff0;--muted:#8f9eb3;
- --line:#1f2c45;--edge:#304366;--accent:#7fb5e6;--hover:#18243b;--tint:rgba(127,181,230,.12);--track-bg:#141f35;
- --btn:#7fb5e6;--btn2:#a9cff0;--btn-ink:#0b1220;--quran:#86d4a8
-}
-:root[data-palette=black]:not([data-look=classic]){
- --bg:#000000;--page:#000000;--card:#0c0c0e;
- --ink:#e2ddd4;--heading:#f5f1e8;--brown:#d6b36a;--brown2:#ead092;--muted:#908a7f;
- --line:#1e1c18;--edge:#343026;--accent:#d6b36a;--hover:#151411;--tint:rgba(214,179,106,.12);--track-bg:#12110f;
- --btn:#d6b36a;--btn2:#ead092;--btn-ink:#000000;--quran:#89ce9e
-}
-:root[data-palette=darkgreen]:not([data-look=classic]){
- --bg:#0d1410;--page:#0d1410;--card:#141e18;
- --ink:#e2e9df;--heading:#f2f7f0;--brown:#8ec89b;--brown2:#b3dfb9;--muted:#8c9f90;
- --line:#212f26;--edge:#314638;--accent:#8ec89b;--hover:#1a261f;--tint:rgba(142,200,155,.12);--track-bg:#16221b;
- --btn:#8ec89b;--btn2:#b3dfb9;--btn-ink:#0d1410;--quran:#93d6a2
-}
-:root[data-palette=nextjs]:not([data-look=classic]){
- --bg:#000000;--page:#000000;--card:#0a0a0a;
- --ink:#ededed;--heading:#ffffff;--brown:#ffffff;--brown2:#d4d4d4;--muted:#999999;
- --line:#1f1f1f;--edge:#333333;--accent:#ededed;--hover:#161616;--tint:rgba(255,255,255,.08);--track-bg:#121212;
- --btn:#ededed;--btn2:#ffffff;--btn-ink:#000000;--quran:#86d4a8
-}
-:root[data-palette=gruvbox]:not([data-look=classic]){
- --bg:#1d2021;--page:#1d2021;--card:#282828;
- --ink:#ebdbb2;--heading:#fbf1c7;--brown:#fabd2f;--brown2:#fcd46b;--muted:#a89984;
- --line:#3c3836;--edge:#504945;--accent:#fe8019;--hover:#32302f;--tint:rgba(254,128,25,.13);--track-bg:#2d2b2a;
- --btn:#b8bb26;--btn2:#cdd03a;--btn-ink:#1d2021;--quran:#8ec07c
-}
-:root[data-palette=charcoal]:not([data-look=classic]){
- --bg:#111217;--page:#111217;--card:#181a22;
- --ink:#e6e7ec;--heading:#f8f9fb;--brown:#d9b46d;--brown2:#ebd096;--muted:#9a9ca6;
- --line:#242632;--edge:#353848;--accent:#d9b46d;--hover:#1f212b;--tint:rgba(217,180,109,.12);--track-bg:#1b1d26;
- --btn:#d9b46d;--btn2:#ebd096;--btn-ink:#111217;--quran:#89ce9e
-}
-
 /* Modern layout & container rhythm */
 :root:not([data-look=classic]) body{font-size:1.28rem;line-height:2}
 :root:not([data-look=classic]) body:has(main.read){background:var(--page)}
@@ -394,7 +348,7 @@ nav.authors.kinds{display:flex;flex-wrap:wrap;justify-content:center;overflow:vi
 :root[data-font=amiri]:not([data-look=classic]) h1{font-family:"Thuluth",var(--font);font-weight:400;font-size:clamp(2.6rem,5vw,3.5rem);line-height:1.65}
 :root[data-font=amiri]:not([data-look=classic]) .read h1{font-size:clamp(2.3rem,4.5vw,3.3rem);line-height:1.7}
 :root[data-font=amiri]:not([data-look=classic]) h2{font-family:"Thuluth",var(--font);font-weight:400;font-size:2.1rem;line-height:1.8}
-:root[data-font=amiri]:not([data-look=classic]) section.recent h2{font-family:var(--font);font-weight:700;font-size:1.25rem;line-height:1.7}
+:root[data-font=amiri]:not([data-look=classic]) section.recent h2{font-family:var(--font);font-weight:700;font-size:.98rem;line-height:1.5}
 :root[data-font=amiri]:not([data-look=classic]) .text h2{font-family:inherit;font-weight:700;font-size:1.18em;line-height:inherit}
 :root[data-font=amiri]:not([data-look=classic]) .home{font-family:"Thuluth",var(--font);font-weight:400;font-size:1.55rem;line-height:1.5}
 
@@ -415,15 +369,20 @@ nav.authors.kinds{display:flex;flex-wrap:wrap;justify-content:center;overflow:vi
 :root:not([data-look=classic]) .bar input::placeholder{color:var(--muted);opacity:.85}
 :root:not([data-look=classic]) .bar input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent)}
 
-/* Modern collapsible cards for «متابعة القراءة» / «أُضيفت حديثًا» / «شُكِّلت حديثًا» */
-:root:not([data-look=classic]) section.recent{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 .9rem;overflow:hidden;box-shadow:var(--shadow-sm)}
-:root:not([data-look=classic]) section.recent summary{padding:.75rem 1.2rem;transition:background .15s}
+/* Modern compact collapsible cards for «متابعة القراءة» / «أُضيفت حديثًا» / «شُكِّلت حديثًا» */
+:root:not([data-look=classic]) section.recent{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:0 0 .55rem;overflow:hidden;box-shadow:var(--shadow-xs)}
+:root:not([data-look=classic]) .recents section.recent{margin:0}
+:root:not([data-look=classic]) section.recent summary{padding:.38rem .85rem;transition:background .15s}
 :root:not([data-look=classic]) section.recent summary:hover{background:var(--hover)}
-:root:not([data-look=classic]) section.recent h2{margin:0;padding:0;border:0;font-size:1.25rem;font-weight:700;color:var(--heading);text-align:start;display:flex;align-items:center;gap:.45rem}
+:root:not([data-look=classic]) section.recent h2{margin:0;padding:0;border:0;font-size:.98rem;line-height:1.5;font-weight:700;color:var(--heading);text-align:start;display:flex;align-items:center;gap:.35rem}
 :root:not([data-look=classic]) section.recent h2::before{display:none}
-:root:not([data-look=classic]) section.recent h2 span{font-size:.88em;font-weight:400;color:var(--muted);opacity:1}
-:root:not([data-look=classic]) section.recent summary h2::after{margin-inline-start:auto;font-size:.95em;opacity:.62}
+:root:not([data-look=classic]) section.recent h2 span{font-size:.86em;font-weight:400;color:var(--muted);opacity:1}
+:root:not([data-look=classic]) section.recent summary h2::after{margin-inline-start:auto;font-size:.85em;opacity:.62}
 :root:not([data-look=classic]) section.recent details[open]>ul{border-top:1px solid var(--line)}
+:root:not([data-look=classic]) section.recent .book{padding:.38rem .8rem;gap:.6rem}
+:root:not([data-look=classic]) section.recent .book h3{font-size:.96rem;line-height:1.55}
+:root:not([data-look=classic]) section.recent .book .meta{font-size:.8rem;line-height:1.4;margin-top:0}
+:root:not([data-look=classic]) section.recent .book .btn{font-size:.78rem;padding:.16rem .6rem;line-height:1.45;border-radius:7px}
 
 /* Modern author / science directory chips */
 :root:not([data-look=classic]) nav.authors{gap:.5rem;justify-content:center;margin:1.1rem 0 2rem}
@@ -492,7 +451,7 @@ nav.authors.kinds{display:flex;flex-wrap:wrap;justify-content:center;overflow:vi
 :root:not([data-look=classic]) .nref:hover,:root:not([data-look=classic]) .nref:focus-visible,:root:not([data-look=classic]) .nref[aria-expanded=true]{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
 
 /* Modern frosted floating overlays */
-:root:not([data-look=classic]) #theme-pop,:root:not([data-look=classic]) #acct-pop,:root:not([data-look=classic]) #toc,:root:not([data-look=classic]) #findbar,:root:not([data-look=classic]) .note-pop,:root:not([data-look=classic]) #harakat-bar{background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:var(--edge)}
+:root:not([data-look=classic]) #acct-pop,:root:not([data-look=classic]) #toc,:root:not([data-look=classic]) #findbar,:root:not([data-look=classic]) .note-pop,:root:not([data-look=classic]) #harakat-bar{background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:var(--edge)}
 :root:not([data-look=classic]) #fab button{background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--edge);color:var(--heading)}
 :root:not([data-look=classic]) #fab button:hover,:root:not([data-look=classic]) #fab button:focus-visible{background:var(--btn);color:var(--btn-ink);border-color:var(--btn);transform:translateY(-1px)}
 
@@ -678,7 +637,10 @@ nav.authors.kinds{display:flex;flex-wrap:wrap;justify-content:center;overflow:vi
  :root:not([data-look=classic]) nav.authors,nav.authors{display:grid;grid-auto-flow:column;grid-template-rows:repeat(4,auto);justify-content:start;gap:.42rem;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--edge) transparent;padding:.1rem 0 .6rem}
  :root:not([data-look=classic]) main:not(.home-page)>nav.authors{display:flex;flex-wrap:wrap;justify-content:center;overflow:visible}
  :root:not([data-look=classic]) nav.authors a,nav.authors a{font-size:1.04rem;padding:.28rem .88rem}
- #theme-pop{display:grid;grid-template-columns:repeat(3,2.1rem);border-radius:1.1rem}
+ :root:not([data-look=classic]) section.recent .book{padding:.34rem .7rem;gap:.5rem}
+ :root:not([data-look=classic]) section.recent .book h3{font-size:.92rem}
+ :root:not([data-look=classic]) section.recent .book .meta{font-size:.76rem}
+ :root:not([data-look=classic]) section.recent .book .btn{padding:.14rem .52rem;font-size:.75rem}
  #acct-pop{left:0;min-width:15rem}
  .controls{gap:.45rem .55rem}
  :root:not([data-look=classic]) .views button,.views button{padding:.28rem .95rem;font-size:1.02rem}
@@ -704,7 +666,7 @@ nav.authors.kinds{display:flex;flex-wrap:wrap;justify-content:center;overflow:vi
 
 /* Clean print output for book pages and lists */
 @media print{
- #theme,#font,#acct,.top-actions,#theme-pop,#acct-pop,#readbar,#fab,#toc,#toc-back,#findbar,.report,.read-tools,.actions .btn,.home,.bar,.controls,nav.authors,.prog,.ex-bar,.ex-qbar,.ex-ans-panel,#harakat-bar,a.start{display:none!important}
+ #theme,#font,#acct,.top-actions,#acct-pop,#readbar,#fab,#toc,#toc-back,#findbar,.report,.read-tools,.actions .btn,.home,.bar,.controls,nav.authors,.prog,.ex-bar,.ex-qbar,.ex-ans-panel,#harakat-bar,a.start{display:none!important}
  .ex-area,.ex-blank,.ex-cell{background:none!important;color:#000!important;border-color:#888!important;box-shadow:none!important}
  .ex-btn:not(.on){display:none!important}
  .ex-btn.on{background:none!important;color:#000!important;border-color:#000!important}
