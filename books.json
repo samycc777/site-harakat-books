@@ -11644,6 +11644,14 @@
    "author": "الإمام زين الدين الرازي",
    "pdf": "مختار الصحاح.pdf",
    "kind": "book"
+  },
+  {
+   "slug": "kuni-muqaddimah-fi-ilm-al-lughah-al-arabiyyah",
+   "title": "مقدمة في علم اللغة العربية",
+   "author": "الشيخ عبد الرحمن بن عوف كوني",
+   "pdf": "مقدمة في علم اللغة العربية.pdf",
+   "harakat": false,
+   "kind": "article"
   }
  ]
 }
