@@ -591,11 +591,10 @@ _rec = []
 for key, sid, label in (('a', 'new', 'أُضيفت حديثًا'), ('v', 'vowelled', 'شُكِّلت حديثًا')):
     lis = [li for t, li in sorted(recent[key], key=lambda x: -x[0])]
     if lis:
-        _open = ' open' if len(lis) <= 3 else ''
-        _rec.append(f'  <section class="recent" id="{sid}">\n    <details{_open}><summary><h2>{label} <span>({ar(len(lis))})</span></h2></summary>\n    <ul>\n' + '\n'.join(lis) + '\n    </ul>\n    </details>\n  </section>')
+        _rec.append(f'  <section class="recent" id="{sid}">\n    <details><summary><h2>{label} <span>({ar(len(lis))})</span></h2></summary>\n    <ul>\n' + '\n'.join(lis) + '\n    </ul>\n    </details>\n  </section>')
 RECENTS_HTML = ('  <div class="recents">\n' + '\n'.join(_rec) + '\n  </div>\n') if _rec else ''
 # keeps only books done on the viewer's today (the page may be days old), before SEARCH counts;
-# restores and remembers each section's folded state
+# recent sections start folded by default
 RECENT = """<script>
 for (const sec of document.querySelectorAll('section.recent')) {
   const today = new Date().toDateString();
@@ -603,11 +602,6 @@ for (const sec of document.querySelectorAll('section.recent')) {
   const n = sec.querySelectorAll('li.book').length, c = sec.querySelector('h2 > span');
   if (!n) { sec.remove(); continue; }
   if (c) c.textContent = '(' + String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]) + ')';
-  const d = sec.querySelector('details'), key = 'fold-' + sec.id;
-  let f = null; try { f = localStorage.getItem(key); } catch (e) {}
-  if (f === '1' || (f === null && n > 3)) d.open = false;
-  else if (f === '0') d.open = true;
-  d.addEventListener('toggle', () => { try { localStorage.setItem(key, d.open ? '0' : '1'); } catch (e) {} });
 }
 const rw = document.querySelector('.recents');
 if (rw && !rw.querySelector('section.recent')) rw.remove();

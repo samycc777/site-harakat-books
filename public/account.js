@@ -135,10 +135,7 @@
     if (!sec) {
       sec = document.createElement('section');
       sec.className = 'recent'; sec.id = 'reading';
-      sec.innerHTML = '<details open><summary><h2>متابعة القراءة <span></span></h2></summary><ul></ul></details>';
-      var d = sec.querySelector('details');
-      if (ls.get('fold-reading') === '1') d.open = false;
-      d.addEventListener('toggle', function () { ls.set('fold-reading', d.open ? '0' : '1'); });
+      sec.innerHTML = '<details><summary><h2>متابعة القراءة <span></span></h2></summary><ul></ul></details>';
       var before = document.querySelector('.recents') || document.querySelector('section.recent') || nav;
       before.parentNode.insertBefore(sec, before);
     }
