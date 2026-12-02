@@ -81,6 +81,7 @@ SUN = '<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 SEARCH_ICO = '<svg class="q-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>'
 BACK_ICO = '<svg class="home-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>'
 ARROW_ICO = '<svg class="start-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>'
+OFFLINE_ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>'
 THEME_BTN = (
     '<div class="top-actions">'
     f'<button id="theme" type="button" aria-label="الوضع الليلي" title="الوضع الليلي">{MOON}{SUN}</button>'
@@ -88,6 +89,8 @@ THEME_BTN = (
     '<button id="font" type="button" aria-label="اخْتَرِ الْخَطَّ" title="اخْتَرِ الْخَطَّ" aria-haspopup="menu" aria-expanded="false" aria-pressed="false">خط</button>'
     # UI language toggle (public/i18n.js): switches interface chrome AR / EN / FR (book texts stay 100% Arabic)
     '<button id="lang" type="button" aria-label="تغيير لغة الواجهة (AR / EN / FR)" title="تغيير لغة الواجهة (AR / EN / FR)" aria-pressed="false">ع</button>'
+    # offline library manager (public/offline.js): PWA Cache API or native Android APK offline storage
+    f'<button id="offline-btn" type="button" aria-label="الْمَكْتَبَةُ دُونَ إِنْتَرْنِت" title="الْمَكْتَبَةُ دُونَ إِنْتَرْنِت">{OFFLINE_ICO}</button>'
     # reader account (public/account.js): round button next to the theme/font/lang buttons, shown once sign-in is set up on the server
     '<button id="acct" type="button" hidden aria-label="تسجيل الدخول" title="تسجيل الدخول"></button>'
     '</div>'
@@ -107,7 +110,10 @@ def bare(s): return re.sub('[\u064B-\u065F\u0670]', '', s)  # no harakat: what p
 GOOGLE = '<meta name="google-site-verification" content="tHSDV-91DVQ5bg7mw8HwDJMwUipvEQ37bfjBGJ2HN_E">\n'  # Search Console ownership (home page only)
 
 
-def head(title, up='', path='', desc='', ld=None, noindex=False):
+OG_ALT = 'كُتُبٌ مَشْكُولَةٌ — كُتُبُ السَّلَفِ الصَّالِحِ وَعُلَمَاءِ أَهْلِ السُّنَّةِ بِالشَّكْلِ الْكَامِلِ'
+
+
+def head(title, up='', path='', desc='', ld=None, noindex=False, og_title='', og_desc=''):
     """<head> shared by every page; up = '../' for the book pages; path = page folder ('' = home).
     Search engines get the canonical URL, a description (book title, author, the book's own subtitle:
     no text of ours) and, on book pages, schema.org Book data."""
@@ -116,6 +122,9 @@ def head(title, up='', path='', desc='', ld=None, noindex=False):
     if not noindex:
         URLS.append(url)
     desc = esc(desc or title)
+    og_t = esc(og_title) if og_title else esc(title)
+    og_d = esc(og_desc) if og_desc else desc
+    og_img = f"{SITE}/og-preview.jpg"
     ld = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n' if ld else ''
     robots_meta = '<meta name="robots" content="noindex, nofollow">\n' if noindex else ''
     return f'''<!doctype html>
@@ -125,18 +134,33 @@ def head(title, up='', path='', desc='', ld=None, noindex=False):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 {robots_meta}<title>{esc(title)}</title>
-<meta name="description" content="{desc}">
-<link rel="canonical" href="{url}">
 <meta property="og:site_name" content="{NAME}">
-<meta property="og:title" content="{esc(title)}">
-<meta property="og:description" content="{desc}">
+<meta property="og:title" content="{og_t}">
+<meta property="og:description" content="{og_d}">
 <meta property="og:url" content="{url}">
 <meta property="og:type" content="{'book' if ld else 'website'}">
 <meta property="og:locale" content="ar_AR">
+<meta property="og:image" content="{og_img}">
+<meta property="og:image:secure_url" content="{og_img}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{OG_ALT}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{og_t}">
+<meta name="twitter:description" content="{og_d}">
+<meta name="twitter:image" content="{og_img}">
+<meta itemprop="image" content="{og_img}">
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{url}">
+<meta name="theme-color" content="#0f4c5c">
+<link rel="manifest" href="/manifest.webmanifest">
 {GOOGLE if not path else ''}{ld}<script src="{asset(up, 'theme.js')}"></script>
 <script src="{asset(up, 'i18n.js')}" defer></script>
 <script src="{asset(up, 'account.js')}" defer></script>
-<link rel="icon" href="data:,">
+<script src="{asset(up, 'offline.js')}" defer></script>
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preload" href="/fonts/Amiri-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{asset(up, 'site.css')}">
 </head>
@@ -259,7 +283,10 @@ def write_book_page(b, pages, urls, fname, aslug):
 </html>
 '''
     os.makedirs(os.path.join(PUB, b['slug']), exist_ok=True)
-    open(os.path.join(PUB, b['slug'], 'index.html'), 'w', encoding='utf8').write(page)
+    out_path = os.path.join(PUB, b['slug'], 'index.html')
+    raw_bytes = page.encode('utf8')
+    open(out_path, 'wb').write(raw_bytes)
+    return len(raw_bytes)
 
 
 SEARCH = """<script>
@@ -475,6 +502,10 @@ sections, nav = [], []
 INFO = {}  # slug → (pages or None, PDF file name, source links), for the «بماذا يبدأ طالب العلم؟» page
 by_sci = {}  # subject → [(author, slug)]
 recent = {'a': [], 'v': []}  # (time, li) for «أُضيفت حديثًا» / «شُكِّلت حديثًا»
+CAT_SCIENCES = list(SCI['order']) + [OTHER]
+CAT_SCI_IDX = {s: idx for idx, s in enumerate(CAT_SCIENCES)}
+CAT_AUTHORS = []
+CAT_BOOKS = []
 AUTHOR_VIEWS = '<div class="views" role="group"><button type="button" data-aview="kind">حسب النوع</button><button type="button" data-aview="science">حسب العلم</button></div>'
 for i, author in enumerate(data['authors']):
     aslug = author_slug(i, author)
@@ -494,10 +525,13 @@ for i, author in enumerate(data['authors']):
             raise FileNotFoundError(src_pdf)
         mine_b.append((pdf_page_count(dst), b))
     mine_b.sort(key=lambda x: (FIRST_POS.get((author, x[1]['slug']), 1e9), x[0] or 1e9))  # "first" groups in their order, the rest shortest to longest
+    author_cat_idx = len(CAT_AUTHORS)
+    if mine_b:
+        CAT_AUTHORS.append({'s': aslug, 'n': author, 'c': len(mine_b)})
     for pages, b in mine_b:
         fname = esc(b['title'].replace('؟', '').replace('/', ' ') + '.pdf')
         urls = sources(b)
-        write_book_page(b, pages, urls, fname, aslug)
+        html_size = write_book_page(b, pages, urls, fname, aslug)
         INFO[b['slug']] = (pages, fname, urls)
         k = IN_GROUP.get((author, b['slug'])) or kind(b, urls)
         items.append((k, book_item(b, pages, fname, urls)))
@@ -510,6 +544,10 @@ for i, author in enumerate(data['authors']):
             print(f"warning: {b['slug']} has no subject in sciences.json: listed under «{OTHER}»"); sci = OTHER
         by_sci.setdefault(sci, []).append((author, b['slug']))
         author_by_sci.setdefault(sci, []).append(b['slug'])
+        entry = {'s': b['slug'], 't': b['title'], 'a': author_cat_idx, 'c': CAT_SCI_IDX[sci], 'b': html_size}
+        if os.path.exists(os.path.join(PUB, 'exercises', b['slug'] + '.json')):
+            entry['e'] = 1
+        CAT_BOOKS.append(entry)
     if items:
         sid = f'a{i + 1}'
         nav.append(f'<a class="v-author" data-s="{sid}" href="{aslug}/">{esc(author)} <span>({ar(len(items))})</span></a>')
@@ -664,7 +702,9 @@ VIEWS = '<div class="views" role="group"><button type="button" data-view="author
 _sci_dump = json.dumps(sci_data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 SCI_JSON = f'<script id="sci-data" type="application/json">{_sci_dump}</script>\n'
 
-page = head(NAME, '', '', f"{NAME}: " + '، '.join(a for a in data['authors'] if any(b['author'] == a for b in data['books']))) + f'''<body>
+HOME_OG_DESC = 'كُتُبُ السَّلَفِ الصَّالِحِ وَعُلَمَاءِ أَهْلِ السُّنَّةِ بِالشَّكْلِ الْكَامِلِ — قِرَاءَةٌ مَجَّانِيَّةٌ لِطُلَّابِ الْعِلْمِ'
+page = head(NAME, '', '', f"{NAME}: " + '، '.join(a for a in data['authors'] if any(b['author'] == a for b in data['books'])),
+            og_title='كُتُبٌ مَشْكُولَةٌ', og_desc=HOME_OG_DESC) + f'''<body>
 <main class="home-page">
   <header class="hero">
   {THEME_BTN}
@@ -682,8 +722,40 @@ page = head(NAME, '', '', f"{NAME}: " + '، '.join(a for a in data['authors'] if
 </html>
 '''
 open(os.path.join(PUB, 'index.html'), 'w', encoding='utf8').write(page)
+
+# Generate public/catalog.json (compact offline catalog for PWA & Android APK) and stamp public/sw.js
+_js_files = sorted(f for f in os.listdir(PUB) if f.endswith('.js') and f != 'sw.js')
+_font_files = sorted(f for f in os.listdir(os.path.join(PUB, 'fonts')) if f.endswith('.woff2'))
+_icon_files = sorted(f for f in os.listdir(os.path.join(PUB, 'icons')) if f.endswith(('.png', '.svg'))) if os.path.isdir(os.path.join(PUB, 'icons')) else []
+_shell_assets = (
+    ['/', '/catalog.json', '/manifest.webmanifest', asset('', 'site.css')]
+    + [asset('', f) for f in _js_files]
+    + [f'/fonts/{f}' for f in _font_files]
+    + [f'/icons/{f}' for f in _icon_files]
+)
+_sw_tpl_path = os.path.join(ROOT, 'scripts', 'sw_template.js')
+_sw_tpl = open(_sw_tpl_path, encoding='utf8').read()
+_ver_h = hashlib.sha256(('\n'.join(_shell_assets) + '\n' + _sw_tpl).encode('utf8')).hexdigest()[:10]
+if OTHER not in by_sci and CAT_SCIENCES and CAT_SCIENCES[-1] == OTHER:
+    CAT_SCIENCES.pop()
+_catalog_obj = {
+    'v': _ver_h,
+    'totalBooks': len(CAT_BOOKS),
+    'shell': _shell_assets,
+    'authors': CAT_AUTHORS,
+    'sciences': CAT_SCIENCES,
+    'books': CAT_BOOKS,
+}
+open(os.path.join(PUB, 'catalog.json'), 'w', encoding='utf8').write(
+    json.dumps(_catalog_obj, ensure_ascii=False, separators=(',', ':'))
+)
+_sw_out = _sw_tpl.replace('__SHELL_VERSION__', _ver_h).replace(
+    '__SHELL_ASSETS__', json.dumps(_shell_assets, ensure_ascii=False)
+)
+open(os.path.join(PUB, 'sw.js'), 'w', encoding='utf8').write(_sw_out)
+
 open(os.path.join(PUB, 'sitemap.xml'), 'w', encoding='utf8').write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join(f'<url><loc>{u}</loc></url>\n' for u in sorted(set(URLS))) + '</urlset>\n')
 open(os.path.join(PUB, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /dev/\nSitemap: {SITE}/sitemap.xml\n')
-print(len(data['books']), 'books,', len(set(URLS)), 'pages in sitemap.xml')
+print(len(data['books']), 'books,', len(set(URLS)), 'pages in sitemap.xml, sw v=' + _ver_h)

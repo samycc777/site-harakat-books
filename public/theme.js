@@ -24,7 +24,7 @@
     if (localStorage.getItem('dev') === '1') root.dataset.dev = '1';
   } catch (e) {}
   // Saved reading font scale (reader.js) and reading font: applied before paint so there is no layout jump.
-  var FONTS = { zar: 1, uthman: 1, kitab: 1, scheherazade: 1 };
+  var FONTS = { lotus: 1, zar: 1, uthman: 1, kitab: 1, scheherazade: 1 };
   try {
     var fs = parseFloat(localStorage.getItem('fs'));
     if (fs >= 0.8 && fs <= 2.25) root.style.setProperty('--fs', String(fs));
@@ -32,9 +32,21 @@
     if (sf && FONTS[sf]) root.dataset.font = sf;
   } catch (e) {}
   // Single white (light) theme and single dark theme.
+  var syncNativeTheme = function (dark) {
+    try {
+      var classic = root.dataset.look === 'classic';
+      var bg = dark ? (classic ? '#161412' : '#0c1017') : (classic ? '#faf6ee' : '#f6f8fa');
+      var mc = document.querySelector('meta[name="theme-color"]');
+      if (mc) mc.setAttribute('content', dark ? '#0c1017' : '#0f4c5c');
+      if (window.MashkulaNative && window.MashkulaNative.setThemeColor) {
+        window.MashkulaNative.setThemeColor(bg, !!dark);
+      }
+    } catch (e) {}
+  };
   var applyTheme = function (dark) {
     if (dark) root.dataset.theme = 'dark'; else delete root.dataset.theme;
     delete root.dataset.palette;
+    syncNativeTheme(dark);
   };
   try {
     localStorage.removeItem('palette');
@@ -75,6 +87,7 @@
     if (fbtn) {
       var FONT_LIST = [
         ['amiri', 'الْخَطُّ الْأَمِيرِيُّ', 'طِرَازُ مَطْبَعَةِ بُولَاقَ', 'font_amiri', 'font_amiri_sub'],
+        ['lotus', 'لُوتُس لَايْنُوتَايْب', 'خَطُّ الْمَطْبُوعَاتِ الْعِلْمِيَّةِ', 'font_lotus', 'font_lotus_sub'],
         ['zar', 'طِرَازُ لُوتُس (زَرّ)', 'طَبَعَاتُ الْكُتُبِ الْعِلْمِيَّةِ', 'font_zar', 'font_zar_sub'],
         ['uthman', 'نَسْخُ عُثْمَانَ طَهَ', 'مَجْمَعُ الْمَلِكِ فَهْدٍ', 'font_uthman', 'font_uthman_sub'],
         ['kitab', 'خَطُّ كِتَاب', 'نَسْخُ الْكُتُبِ الشَّرْعِيَّةِ', 'font_kitab', 'font_kitab_sub'],

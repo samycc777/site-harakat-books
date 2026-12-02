@@ -1,0 +1,176 @@
+// Service Worker for mashkula.com (stamped by scripts/sync.py)
+const SHELL_VERSION = '__SHELL_VERSION__';
+const SHELL_CACHE = 'km-shell-' + SHELL_VERSION;
+const BOOKS_CACHE = 'km-books-v1';
+const SHELL_ASSETS = __SHELL_ASSETS__;
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(SHELL_CACHE).then(async (cache) => {
+      await Promise.allSettled(
+        SHELL_ASSETS.map((url) =>
+          fetch(url, { cache: 'reload' }).then((res) => {
+            if (res && res.ok) return cache.put(url, res);
+          })
+        )
+      );
+    }).then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(
+        keys
+          .filter((k) => k.startsWith('km-shell-') && k !== SHELL_CACHE)
+          .map((k) => caches.delete(k))
+      )
+    ).then(() => self.clients.claim())
+  );
+});
+
+function canonicalPageUrl(url) {
+  let p = url.pathname;
+  if (p.endsWith('/index.html')) p = p.slice(0, -10);
+  if (!p.endsWith('/') && !p.includes('.')) p += '/';
+  return new URL(p, self.location.origin).href;
+}
+
+function offlineFallbackResponse() {
+  const html = `<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دُونَ إِنْتَرْنِت | كُتُبٌ مَشْكُولَةٌ</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:1.5rem;background:#f6f8fa;color:#0f172a;font-family:"Amiri",Georgia,serif;text-align:center}
+.box{max-width:26rem;background:#fff;border:1px solid #d0d7e2;border-radius:16px;padding:1.6rem 1.4rem;box-shadow:0 4px 20px rgba(15,23,42,.08)}
+h1{margin:0 0 .6rem;font-size:1.55rem;color:#0f4c5c}
+p{margin:0 0 1.2rem;line-height:1.9;color:#475569;font-size:1.08rem}
+a{display:inline-block;padding:.45rem 1.3rem;border-radius:10px;background:#0f4c5c;color:#fff;text-decoration:none;font-weight:700;font-size:1.05rem}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>هَذَا الْكِتَابُ غَيْرُ مَحْفُوظٍ دُونَ إِنْتَرْنِت</h1>
+  <p>لَمْ يَتِمَّ تَحْمِيلُ هَذِهِ الصَّفْحَةِ مَحَلِّيًّا بَعْدُ. عُدْ إِلَى الصَّفْحَةِ الرَّئِيسِيَّةِ لِفَتْحِ كُتُبِكَ الْمَحْفُوظَةِ.</p>
+  <a href="/">الْعَوْدَةُ إِلَى الْمَكْتَبَةِ</a>
+</div>
+</body>
+</html>`;
+  return new Response(html, {
+    status: 503,
+    headers: { 'Content-Type': 'text/html; charset=utf-8' }
+  });
+}
+
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+
+  const path = url.pathname;
+  // Never intercept API, legacy PDFs, dev tools, or the SW itself
+  if (
+    path.startsWith('/api/') ||
+    path.startsWith('/pdf/') ||
+    path.startsWith('/dev/') ||
+    path === '/sw.js'
+  ) {
+    return;
+  }
+
+  // catalog.json: network-first so new books appear quickly, fallback to cache offline
+  if (path === '/catalog.json') {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(SHELL_CACHE).then((c) => c.put('/catalog.json', copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match('/catalog.json'))
+    );
+    return;
+  }
+
+  // Static shell assets (fonts, CSS, JS, icons, manifest): cache-first with ignoreSearch fallback
+  if (
+    path.startsWith('/fonts/') ||
+    path.startsWith('/icons/') ||
+    path.endsWith('.css') ||
+    path.endsWith('.js') ||
+    path === '/manifest.webmanifest'
+  ) {
+    event.respondWith(
+      caches.open(SHELL_CACHE).then(async (cache) => {
+        let hit = await cache.match(req);
+        if (!hit) hit = await cache.match(req, { ignoreSearch: true });
+        if (hit) return hit;
+        try {
+          const res = await fetch(req);
+          if (res && res.ok) cache.put(req, res.clone());
+          return res;
+        } catch (_) {
+          return new Response('', { status: 504 });
+        }
+      })
+    );
+    return;
+  }
+
+  // Exercise answer keys: cache-first in BOOKS_CACHE
+  if (path.startsWith('/exercises/')) {
+    event.respondWith(
+      caches.open(BOOKS_CACHE).then(async (cache) => {
+        const hit = await cache.match(url.pathname);
+        if (hit) return hit;
+        const res = await fetch(req);
+        if (res && res.ok) cache.put(url.pathname, res.clone());
+        return res;
+      })
+    );
+    return;
+  }
+
+  // Navigation / HTML pages
+  const isNav = req.mode === 'navigate' || path.endsWith('/') || path.endsWith('.html');
+  if (!isNav) return;
+
+  const key = canonicalPageUrl(url);
+
+  // Home page: network-first (short race) with instant cache fallback offline
+  if (url.pathname === '/' || url.pathname === '/index.html') {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(SHELL_CACHE).then((c) => c.put('/', copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match('/').then((r) => r || offlineFallbackResponse()))
+    );
+    return;
+  }
+
+  // Book & author pages: serve from BOOKS_CACHE immediately if saved, else network with offline fallback
+  event.respondWith(
+    caches.open(BOOKS_CACHE).then(async (cache) => {
+      const cached = await cache.match(key);
+      if (cached) return cached;
+      try {
+        return await fetch(req);
+      } catch (_) {
+        return offlineFallbackResponse();
+      }
+    })
+  );
+});

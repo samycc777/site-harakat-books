@@ -1,0 +1,39 @@
+{
+  "name": "كُتُبٌ مَشْكُولَةٌ",
+  "short_name": "مَشْكُولَة",
+  "description": "مَكْتَبَةُ الْكُتُبِ الشَّرْعِيَّةِ الْمَشْكُولَةِ — قِرَاءَةٌ مَرِنَةٌ مَعَ إِمْكَانِيَّةِ التَّحْمِيلِ لِلْقِرَاءَةِ دُونَ إِنْتَرْنِت",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#0f4c5c",
+  "background_color": "#f6f8fa",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
