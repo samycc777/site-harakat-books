@@ -107,7 +107,10 @@ def bare(s): return re.sub('[\u064B-\u065F\u0670]', '', s)  # no harakat: what p
 GOOGLE = '<meta name="google-site-verification" content="tHSDV-91DVQ5bg7mw8HwDJMwUipvEQ37bfjBGJ2HN_E">\n'  # Search Console ownership (home page only)
 
 
-def head(title, up='', path='', desc='', ld=None, noindex=False):
+OG_ALT = 'كُتُبٌ مَشْكُولَةٌ — كُتُبُ السَّلَفِ الصَّالِحِ وَعُلَمَاءِ أَهْلِ السُّنَّةِ بِالشَّكْلِ الْكَامِلِ'
+
+
+def head(title, up='', path='', desc='', ld=None, noindex=False, og_title='', og_desc=''):
     """<head> shared by every page; up = '../' for the book pages; path = page folder ('' = home).
     Search engines get the canonical URL, a description (book title, author, the book's own subtitle:
     no text of ours) and, on book pages, schema.org Book data."""
@@ -116,6 +119,9 @@ def head(title, up='', path='', desc='', ld=None, noindex=False):
     if not noindex:
         URLS.append(url)
     desc = esc(desc or title)
+    og_t = esc(og_title) if og_title else esc(title)
+    og_d = esc(og_desc) if og_desc else desc
+    og_img = f"{SITE}{asset(up, 'og-image.jpg')}"
     ld = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n' if ld else ''
     robots_meta = '<meta name="robots" content="noindex, nofollow">\n' if noindex else ''
     return f'''<!doctype html>
@@ -128,11 +134,21 @@ def head(title, up='', path='', desc='', ld=None, noindex=False):
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">
 <meta property="og:site_name" content="{NAME}">
-<meta property="og:title" content="{esc(title)}">
-<meta property="og:description" content="{desc}">
+<meta property="og:title" content="{og_t}">
+<meta property="og:description" content="{og_d}">
 <meta property="og:url" content="{url}">
 <meta property="og:type" content="{'book' if ld else 'website'}">
 <meta property="og:locale" content="ar_AR">
+<meta property="og:image" content="{og_img}">
+<meta property="og:image:secure_url" content="{og_img}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{OG_ALT}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{og_t}">
+<meta name="twitter:description" content="{og_d}">
+<meta name="twitter:image" content="{og_img}">
 {GOOGLE if not path else ''}{ld}<script src="{asset(up, 'theme.js')}"></script>
 <script src="{asset(up, 'i18n.js')}" defer></script>
 <script src="{asset(up, 'account.js')}" defer></script>
@@ -664,7 +680,9 @@ VIEWS = '<div class="views" role="group"><button type="button" data-view="author
 _sci_dump = json.dumps(sci_data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 SCI_JSON = f'<script id="sci-data" type="application/json">{_sci_dump}</script>\n'
 
-page = head(NAME, '', '', f"{NAME}: " + '، '.join(a for a in data['authors'] if any(b['author'] == a for b in data['books']))) + f'''<body>
+HOME_OG_DESC = 'كُتُبُ السَّلَفِ الصَّالِحِ وَعُلَمَاءِ أَهْلِ السُّنَّةِ بِالشَّكْلِ الْكَامِلِ — قِرَاءَةٌ مَجَّانِيَّةٌ لِطُلَّابِ الْعِلْمِ'
+page = head(NAME, '', '', f"{NAME}: " + '، '.join(a for a in data['authors'] if any(b['author'] == a for b in data['books'])),
+            og_title='كُتُبٌ مَشْكُولَةٌ', og_desc=HOME_OG_DESC) + f'''<body>
 <main class="home-page">
   <header class="hero">
   {THEME_BTN}
