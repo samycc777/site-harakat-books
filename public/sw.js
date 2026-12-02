@@ -1,8 +1,8 @@
 // Service Worker for mashkula.com (stamped by scripts/sync.py)
-const SHELL_VERSION = '5662fea32e';
+const SHELL_VERSION = '2c9c9e8010';
 const SHELL_CACHE = 'km-shell-' + SHELL_VERSION;
 const BOOKS_CACHE = 'km-books-v1';
-const SHELL_ASSETS = ["/", "/catalog.json", "/manifest.webmanifest", "/site.css?v=6b5b0d00", "/account.js?v=05023981", "/beginner.js?v=06eb5176", "/exercises.js?v=81e054a9", "/i18n.js?v=ae154dfa", "/notes.js?v=3defb213", "/offline.js?v=f88adcae", "/progress.js?v=e71d0a8c", "/reader.js?v=8d08bee7", "/report.js?v=ddb5b1d9", "/theme.js?v=58aa7ccd", "/toc.js?v=ba4a5c95", "/fonts/Amiri-Bold-rare.woff2", "/fonts/Amiri-Bold.woff2", "/fonts/Amiri-Regular-rare.woff2", "/fonts/Amiri-Regular.woff2", "/fonts/Kitab-Bold.woff2", "/fonts/Kitab-Regular.woff2", "/fonts/LotusLinotype-Light.woff2", "/fonts/ScheherazadeNew-Bold.woff2", "/fonts/ScheherazadeNew-Regular.woff2", "/fonts/ThuluthDecorated.woff2", "/fonts/UthmanTahaNaskh-Bold.woff2", "/fonts/UthmanTahaNaskh-Regular.woff2", "/fonts/XBZar-Bold.woff2", "/fonts/XBZar-Regular.woff2", "/icons/apple-touch-icon.png", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/icon-maskable-512.png", "/icons/icon.svg"];
+const SHELL_ASSETS = ["/", "/catalog.json", "/manifest.webmanifest", "/site.css?v=b443f914", "/account.js?v=05023981", "/beginner.js?v=e4743457", "/exercises.js?v=81e054a9", "/i18n.js?v=ae154dfa", "/notes.js?v=3defb213", "/offline.js?v=f88adcae", "/progress.js?v=e71d0a8c", "/reader.js?v=8d08bee7", "/report.js?v=ddb5b1d9", "/theme.js?v=f322cbfb", "/toc.js?v=ba4a5c95", "/fonts/Amiri-Bold-rare.woff2", "/fonts/Amiri-Bold.woff2", "/fonts/Amiri-Regular-rare.woff2", "/fonts/Amiri-Regular.woff2", "/fonts/Kitab-Bold.woff2", "/fonts/Kitab-Regular.woff2", "/fonts/LotusLinotype-Light.woff2", "/fonts/ScheherazadeNew-Bold.woff2", "/fonts/ScheherazadeNew-Regular.woff2", "/fonts/ThuluthDecorated.woff2", "/fonts/UthmanTahaNaskh-Bold.woff2", "/fonts/UthmanTahaNaskh-Regular.woff2", "/fonts/XBZar-Bold.woff2", "/fonts/XBZar-Regular.woff2", "/icons/apple-touch-icon.png", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/icon-maskable-512.png", "/icons/icon.svg"];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -45,7 +45,7 @@ function offlineFallbackResponse() {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>دُونَ إِنْتَرْنِت | كُتُبٌ مَشْكُولَةٌ</title>
 <style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;padding:1.5rem;background:#f6f8fa;color:#0f172a;font-family:"Amiri",Georgia,serif;text-align:center}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:1.5rem;background:#f6f8fa;color:#0f172a;font-family:"Lotus Linotype","Amiri",Georgia,serif;text-align:center}
 .box{max-width:26rem;background:#fff;border:1px solid #d0d7e2;border-radius:16px;padding:1.6rem 1.4rem;box-shadow:0 4px 20px rgba(15,23,42,.08)}
 h1{margin:0 0 .6rem;font-size:1.55rem;color:#0f4c5c}
 p{margin:0 0 1.2rem;line-height:1.9;color:#475569;font-size:1.08rem}

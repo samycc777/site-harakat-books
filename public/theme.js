@@ -24,7 +24,7 @@
     if (localStorage.getItem('dev') === '1') root.dataset.dev = '1';
   } catch (e) {}
   // Saved reading font scale (reader.js) and reading font: applied before paint so there is no layout jump.
-  var FONTS = { lotus: 1, zar: 1, uthman: 1, kitab: 1, scheherazade: 1 };
+  var FONTS = { amiri: 1, zar: 1, uthman: 1, kitab: 1, scheherazade: 1 };
   try {
     var fs = parseFloat(localStorage.getItem('fs'));
     if (fs >= 0.8 && fs <= 2.25) root.style.setProperty('--fs', String(fs));
@@ -86,8 +86,8 @@
     var fbtn = document.getElementById('font');
     if (fbtn) {
       var FONT_LIST = [
-        ['amiri', 'الْخَطُّ الْأَمِيرِيُّ', 'طِرَازُ مَطْبَعَةِ بُولَاقَ', 'font_amiri', 'font_amiri_sub'],
         ['lotus', 'لُوتُس لَايْنُوتَايْب', 'خَطُّ الْمَطْبُوعَاتِ الْعِلْمِيَّةِ', 'font_lotus', 'font_lotus_sub'],
+        ['amiri', 'الْخَطُّ الْأَمِيرِيُّ', 'طِرَازُ مَطْبَعَةِ بُولَاقَ', 'font_amiri', 'font_amiri_sub'],
         ['zar', 'طِرَازُ لُوتُس (زَرّ)', 'طَبَعَاتُ الْكُتُبِ الْعِلْمِيَّةِ', 'font_zar', 'font_zar_sub'],
         ['uthman', 'نَسْخُ عُثْمَانَ طَهَ', 'مَجْمَعُ الْمَلِكِ فَهْدٍ', 'font_uthman', 'font_uthman_sub'],
         ['kitab', 'خَطُّ كِتَاب', 'نَسْخُ الْكُتُبِ الشَّرْعِيَّةِ', 'font_kitab', 'font_kitab_sub'],
@@ -101,7 +101,7 @@
         }
         return fb;
       };
-      var curFont = function () { return root.dataset.font || 'amiri'; };
+      var curFont = function () { return root.dataset.font || 'lotus'; };
       var fontInfo = function (id) {
         for (var j = 0; j < FONT_LIST.length; j++) if (FONT_LIST[j][0] === id) return FONT_LIST[j];
         return FONT_LIST[0];
@@ -112,7 +112,7 @@
         var info = fontInfo(cur);
         var name = tr(info[3], info[1]);
         var lbl = tr('font_prefix', 'الْخَطُّ') + ': ' + name;
-        fbtn.setAttribute('aria-pressed', String(cur !== 'amiri'));
+        fbtn.setAttribute('aria-pressed', String(cur !== 'lotus'));
         fbtn.setAttribute('aria-haspopup', 'menu');
         fbtn.setAttribute('aria-expanded', String(!!fpop));
         fbtn.setAttribute('aria-label', lbl);

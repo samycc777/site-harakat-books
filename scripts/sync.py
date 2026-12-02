@@ -161,7 +161,7 @@ def head(title, up='', path='', desc='', ld=None, noindex=False, og_title='', og
 <script src="{asset(up, 'offline.js')}" defer></script>
 <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-<link rel="preload" href="/fonts/Amiri-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/LotusLinotype-Light.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{asset(up, 'site.css')}">
 </head>
 '''

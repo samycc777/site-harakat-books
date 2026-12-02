@@ -45,7 +45,7 @@ function offlineFallbackResponse() {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>دُونَ إِنْتَرْنِت | كُتُبٌ مَشْكُولَةٌ</title>
 <style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;padding:1.5rem;background:#f6f8fa;color:#0f172a;font-family:"Amiri",Georgia,serif;text-align:center}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:1.5rem;background:#f6f8fa;color:#0f172a;font-family:"Lotus Linotype","Amiri",Georgia,serif;text-align:center}
 .box{max-width:26rem;background:#fff;border:1px solid #d0d7e2;border-radius:16px;padding:1.6rem 1.4rem;box-shadow:0 4px 20px rgba(15,23,42,.08)}
 h1{margin:0 0 .6rem;font-size:1.55rem;color:#0f4c5c}
 p{margin:0 0 1.2rem;line-height:1.9;color:#475569;font-size:1.08rem}
