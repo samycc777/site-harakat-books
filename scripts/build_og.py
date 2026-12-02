@@ -6,7 +6,8 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONTS = os.path.join(ROOT, 'fonts-src')
-OUT = os.path.join(ROOT, 'public', 'og-image.jpg')
+OUT = os.path.join(ROOT, 'public', 'og-preview.jpg')
+OUT_LEGACY = os.path.join(ROOT, 'public', 'og-image.jpg')
 CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 
 HTML = f'''<!doctype html>
@@ -153,7 +154,9 @@ def main():
             '--hide-scrollbars', f'--screenshot={png_path}', f'file://{html_path}'
         ], check=True, stderr=subprocess.DEVNULL)
         im = Image.open(png_path).convert('RGB').resize((1200, 630), Image.Resampling.LANCZOS)
-        im.save(OUT, format='JPEG', quality=92, subsampling=0, optimize=True, progressive=True)
+        # Baseline 4:2:0 sRGB JPEG (< 150 KB): required for reliable WhatsApp preview decoding
+        im.save(OUT, format='JPEG', quality=90, subsampling='4:2:0', optimize=True, progressive=False)
+        im.save(OUT_LEGACY, format='JPEG', quality=90, subsampling='4:2:0', optimize=True, progressive=False)
     print(f'Wrote {OUT} ({os.path.getsize(OUT) // 1024} KB)')
 
 

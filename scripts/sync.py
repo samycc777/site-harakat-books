@@ -121,7 +121,7 @@ def head(title, up='', path='', desc='', ld=None, noindex=False, og_title='', og
     desc = esc(desc or title)
     og_t = esc(og_title) if og_title else esc(title)
     og_d = esc(og_desc) if og_desc else desc
-    og_img = f"{SITE}{asset(up, 'og-image.jpg')}"
+    og_img = f"{SITE}/og-preview.jpg"
     ld = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n' if ld else ''
     robots_meta = '<meta name="robots" content="noindex, nofollow">\n' if noindex else ''
     return f'''<!doctype html>
@@ -131,8 +131,6 @@ def head(title, up='', path='', desc='', ld=None, noindex=False, og_title='', og
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 {robots_meta}<title>{esc(title)}</title>
-<meta name="description" content="{desc}">
-<link rel="canonical" href="{url}">
 <meta property="og:site_name" content="{NAME}">
 <meta property="og:title" content="{og_t}">
 <meta property="og:description" content="{og_d}">
@@ -149,6 +147,9 @@ def head(title, up='', path='', desc='', ld=None, noindex=False, og_title='', og
 <meta name="twitter:title" content="{og_t}">
 <meta name="twitter:description" content="{og_d}">
 <meta name="twitter:image" content="{og_img}">
+<meta itemprop="image" content="{og_img}">
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{url}">
 {GOOGLE if not path else ''}{ld}<script src="{asset(up, 'theme.js')}"></script>
 <script src="{asset(up, 'i18n.js')}" defer></script>
 <script src="{asset(up, 'account.js')}" defer></script>
