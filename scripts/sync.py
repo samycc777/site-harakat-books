@@ -137,7 +137,7 @@ def head(title, up='', path='', desc='', ld=None, noindex=False):
 <script src="{asset(up, 'i18n.js')}" defer></script>
 <script src="{asset(up, 'account.js')}" defer></script>
 <link rel="icon" href="data:,">
-<link rel="preload" href="/fonts/DroidNaskh-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Amiri-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{asset(up, 'site.css')}">
 </head>
 '''

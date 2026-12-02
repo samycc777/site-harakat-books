@@ -1,19 +1,14 @@
 /* Shared look for index.html and the book pages (hand-edited; sync.py only links it). */
-@font-face{font-family:"Droid Arabic Naskh";src:url(fonts/DroidNaskh-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Droid Arabic Naskh";src:url(fonts/DroidNaskh-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:"Noto Naskh Arabic";src:url(fonts/NotoNaskhArabic-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Noto Naskh Arabic";src:url(fonts/NotoNaskhArabic-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Amiri";src:url(fonts/Amiri-Regular.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-074F,U+0780-089F,U+08A1-08AB,U+08AD-08B5,U+08BE-FB4F,U+FBC2-FBD2,U+FD3E-FD4F,U+FD90-FD91,U+FDC8-10FFFF}
+@font-face{font-family:"Amiri";src:url(fonts/Amiri-Bold.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0000-074F,U+0780-089F,U+08A1-08AB,U+08AD-08B5,U+08BE-FB4F,U+FBC2-FBD2,U+FD3E-FD4F,U+FD90-FD91,U+FDC8-10FFFF}
+@font-face{font-family:"XB Zar";src:url(fonts/XBZar-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"XB Zar";src:url(fonts/XBZar-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Uthman Taha Naskh";src:url(fonts/UthmanTahaNaskh-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Uthman Taha Naskh";src:url(fonts/UthmanTahaNaskh-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Kitab";src:url(fonts/Kitab-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Kitab";src:url(fonts/Kitab-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Scheherazade New";src:url(fonts/ScheherazadeNew-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Scheherazade New";src:url(fonts/ScheherazadeNew-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:"IBM Plex Sans Arabic";src:url(fonts/IBMPlexSansArabic-Regular.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:"IBM Plex Sans Arabic";src:url(fonts/IBMPlexSansArabic-Regular-latin.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"IBM Plex Sans Arabic";src:url(fonts/IBMPlexSansArabic-Bold.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:"IBM Plex Sans Arabic";src:url(fonts/IBMPlexSansArabic-Bold-latin.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Amiri";src:url(fonts/Amiri-Regular.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-074F,U+0780-089F,U+08A1-08AB,U+08AD-08B5,U+08BE-FB4F,U+FBC2-FBD2,U+FD3E-FD4F,U+FD90-FD91,U+FDC8-10FFFF}
-@font-face{font-family:"Amiri";src:url(fonts/Amiri-Bold.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0000-074F,U+0780-089F,U+08A1-08AB,U+08AD-08B5,U+08BE-FB4F,U+FBC2-FBD2,U+FD3E-FD4F,U+FD90-FD91,U+FDC8-10FFFF}
-@font-face{font-family:"Thuluth";src:url(fonts/ThuluthDecorated.woff2) format("woff2");font-display:swap}
 /* fonts-split:start (made by tool-zaid-sites-kit/fonts/shrink.py; do not edit) */
 @font-face{font-family:"Amiri";src:url(fonts/Amiri-Regular-rare.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0750-077F,U+08A0,U+08AC,U+08B6-08BD,U+FB50-FBC1,U+FBD3-FD3D,U+FD50-FD8F,U+FD92-FDC7}
 @font-face{font-family:"Amiri";src:url(fonts/Amiri-Bold-rare.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0750-077F,U+08A0,U+08AC,U+08B6-08BD,U+FB50-FBC1,U+FBD3-FD3D,U+FD50-FD8F,U+FD92-FDC7}
@@ -22,7 +17,7 @@
 /* ===== Base / Classic Look (?look=classic for Bilal) ===== */
 :root{
  color-scheme:light;
- --font:"Droid Arabic Naskh",serif;
+ --font:"Amiri",serif;
  --bg:#fbf8f1;--page:#fbf8f1;--card:#fff;
  --ink:#1d1d1b;--heading:#1d1d1b;--brown:#5a4420;--brown2:#3f2f13;--muted:#6b6556;
  --line:#e3dac6;--edge:#c9b88f;--accent:#8a6d3b;--hover:#f1e8d4;--tint:#f1e8d4;--track-bg:#efe6d2;
@@ -33,11 +28,10 @@
  --shadow-md:0 6px 20px rgba(15,23,42,.1);
  --shadow-lg:0 14px 38px rgba(15,23,42,.16)
 }
-:root[data-font=noto]{--font:"Noto Naskh Arabic","Droid Arabic Naskh",serif}
-:root[data-font=kitab]{--font:"Kitab","Droid Arabic Naskh",serif}
-:root[data-font=scheherazade]{--font:"Scheherazade New","Droid Arabic Naskh",serif}
-:root[data-font=amiri]{--font:"Amiri","Droid Arabic Naskh",serif}
-:root[data-font=plex]{--font:"IBM Plex Sans Arabic","Droid Arabic Naskh",sans-serif}
+:root[data-font=zar]{--font:"XB Zar","Amiri",serif}
+:root[data-font=uthman]{--font:"Uthman Taha Naskh","Amiri",serif}
+:root[data-font=kitab]{--font:"Kitab","Amiri",serif}
+:root[data-font=scheherazade]{--font:"Scheherazade New","Amiri",serif}
 :root[data-theme=dark]{
  color-scheme:dark;
  --bg:#1e1e1e;--page:#1e1e1e;--card:#252526;
@@ -54,10 +48,8 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:1.25rem;line-height:2.1;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-:root[data-font=amiri] body{line-height:2}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:1.25rem;line-height:2;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 :root[data-font=scheherazade] body{line-height:1.95}
-:root[data-font=plex] body{line-height:2}
 main{max-width:820px;margin:0 auto;padding:1.5rem 1rem 4rem}
 
 /* Header & top actions */
@@ -135,7 +127,7 @@ main.read{max-width:none;padding:1.5rem clamp(1rem,2vw,2rem) 4rem}
 .read .sub{text-align:center;color:var(--muted);margin:0 0 1.2rem}
 .actions{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;align-items:center;margin:0 0 1.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--line)}
 .actions .meta{width:100%;text-align:center}
-.text{font-size:calc(1.35rem * var(--fs,1.5));line-height:2.25;overflow-wrap:break-word}
+.text{font-size:calc(1.3rem * var(--fs,1.5));line-height:2.2;overflow-wrap:break-word}
 .text p{margin:.55em 0;text-align:justify}
 .text h2{font-size:1.25em;margin:1.45em 0 .55em;border-bottom-width:1px}
 .text h2.basmala{text-align:center;border:0}
@@ -168,22 +160,18 @@ main.read{max-width:none;padding:1.5rem clamp(1rem,2vw,2rem) 4rem}
 h2 a{color:inherit;text-decoration:none}
 h2 a:hover,h2 a:focus{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.35em}
 @media(min-width:700px){
- .text{font-size:calc(2rem * var(--fs,1.5))}
+ .text{font-size:calc(1.85rem * var(--fs,1.5))}
  .read h1{font-size:2.6rem}
- :root[data-font=amiri] .text{font-size:calc(1.8rem * var(--fs,1.5))}
 }
-:root[data-font=amiri] .text{font-size:calc(1.3rem * var(--fs,1.5));line-height:2.2}
-:root[data-font=noto] .text{font-size:calc(1.32rem * var(--fs,1.5));line-height:2.2}
+:root[data-font=zar] .text{font-size:calc(1.36rem * var(--fs,1.5));line-height:2.15}
+:root[data-font=uthman] .text{font-size:calc(1.46rem * var(--fs,1.5));line-height:2.15}
 :root[data-font=kitab] .text{font-size:calc(1.42rem * var(--fs,1.5));line-height:2.15}
 :root[data-font=scheherazade] .text{font-size:calc(1.48rem * var(--fs,1.5));line-height:2.05}
-:root[data-font=plex] .text{font-size:calc(1.22rem * var(--fs,1.5));line-height:2.15}
 @media(min-width:700px){
- :root[data-font=amiri] .text{font-size:calc(1.8rem * var(--fs,1.5))}
- :root[data-font=amiri] .note-pop{font-size:calc(1.65rem * var(--fs,1.5))}
- :root[data-font=noto] .text{font-size:calc(1.92rem * var(--fs,1.5))}
+ :root[data-font=zar] .text{font-size:calc(1.96rem * var(--fs,1.5))}
+ :root[data-font=uthman] .text{font-size:calc(2.14rem * var(--fs,1.5))}
  :root[data-font=kitab] .text{font-size:calc(2.08rem * var(--fs,1.5))}
  :root[data-font=scheherazade] .text{font-size:calc(2.18rem * var(--fs,1.5))}
- :root[data-font=plex] .text{font-size:calc(1.76rem * var(--fs,1.5))}
 }
 
 /* Kind groups & Coming soon */
@@ -248,7 +236,7 @@ section.recent .book .btn{font-size:.78rem;padding:.15rem .58rem;line-height:1.4
 #acct-pop .gbtn{display:flex;justify-content:center;min-height:44px}
 #font-pop{position:absolute;top:calc(100% + .55rem);left:0;z-index:20;width:min(19.5rem,calc(100vw - 1.5rem));background:var(--card);border:1px solid var(--edge);border-radius:.95rem;box-shadow:var(--shadow-lg);padding:.5rem;text-align:start}
 #font-pop .fp-hdr{font-size:.86rem;font-weight:700;color:var(--muted);padding:.2rem .65rem .45rem;border-bottom:1px solid var(--line);margin-bottom:.35rem;line-height:1.5}
-#font-pop .fp-opt{display:block;width:100%;text-align:start;background:transparent;border:1px solid transparent;border-radius:.65rem;padding:.45rem .65rem;margin:.12rem 0;cursor:pointer;color:var(--ink);font-family:"Droid Arabic Naskh",serif;transition:background .12s,border-color .12s}
+#font-pop .fp-opt{display:block;width:100%;text-align:start;background:transparent;border:1px solid transparent;border-radius:.65rem;padding:.45rem .65rem;margin:.12rem 0;cursor:pointer;color:var(--ink);font-family:"Amiri",serif;transition:background .12s,border-color .12s}
 #font-pop .fp-opt:hover,#font-pop .fp-opt:focus-visible{background:var(--hover);outline:none}
 #font-pop .fp-opt[aria-checked=true]{background:var(--tint);border-color:color-mix(in srgb,var(--accent) 40%,var(--edge))}
 #font-pop .fp-top{display:flex;align-items:baseline;justify-content:space-between;gap:.45rem;line-height:1.45}
@@ -256,12 +244,12 @@ section.recent .book .btn{font-size:.78rem;padding:.15rem .58rem;line-height:1.4
 #font-pop .fp-opt[aria-checked=true] .fp-name{color:var(--accent)}
 #font-pop .fp-meta{display:inline-flex;align-items:center;gap:.3rem;font-size:.78rem;color:var(--muted);white-space:nowrap}
 #font-pop .fp-chk{color:var(--accent);font-weight:700;font-size:.9rem}
-#font-pop .fp-sample{display:block;font-size:1.08rem;line-height:1.95;color:var(--ink);margin-top:.12rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#font-pop .fp-opt[data-f=kitab] .fp-sample{font-family:"Kitab","Droid Arabic Naskh",serif;font-size:1.15rem}
-#font-pop .fp-opt[data-f=scheherazade] .fp-sample{font-family:"Scheherazade New","Droid Arabic Naskh",serif;font-size:1.22rem;line-height:1.85}
-#font-pop .fp-opt[data-f=noto] .fp-sample{font-family:"Noto Naskh Arabic","Droid Arabic Naskh",serif}
-#font-pop .fp-opt[data-f=amiri] .fp-sample{font-family:"Amiri","Droid Arabic Naskh",serif;font-size:1.15rem}
-#font-pop .fp-opt[data-f=plex] .fp-sample{font-family:"IBM Plex Sans Arabic","Droid Arabic Naskh",sans-serif;font-size:.98rem}
+#font-pop .fp-sample{display:block;font-size:1.15rem;line-height:1.95;color:var(--ink);margin-top:.12rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#font-pop .fp-opt[data-f=amiri] .fp-sample{font-family:"Amiri",serif;font-size:1.15rem}
+#font-pop .fp-opt[data-f=zar] .fp-sample{font-family:"XB Zar","Amiri",serif;font-size:1.18rem}
+#font-pop .fp-opt[data-f=uthman] .fp-sample{font-family:"Uthman Taha Naskh","Amiri",serif;font-size:1.24rem;line-height:1.9}
+#font-pop .fp-opt[data-f=kitab] .fp-sample{font-family:"Kitab","Amiri",serif;font-size:1.18rem}
+#font-pop .fp-opt[data-f=scheherazade] .fp-sample{font-family:"Scheherazade New","Amiri",serif;font-size:1.24rem;line-height:1.85}
 
 /* Reading progress */
 .prog{display:flex;align-items:center;gap:.6rem;margin-top:.25rem;line-height:1}
@@ -386,14 +374,6 @@ nav.authors.kinds{display:flex;flex-wrap:wrap;justify-content:center;overflow:vi
 :root:not([data-look=classic]) a.start:hover{transform:translateY(-1px);box-shadow:0 6px 18px color-mix(in srgb,var(--btn) 28%,transparent)}
 :root:not([data-look=classic]) a.pill-sub{background:var(--card);color:var(--heading);border:1px solid var(--edge);font-size:1.1rem;padding:.44rem 1.25rem;box-shadow:var(--shadow-xs)}
 :root:not([data-look=classic]) a.pill-sub:hover,:root:not([data-look=classic]) a.pill-sub:focus-visible{background:var(--tint);border-color:color-mix(in srgb,var(--accent) 45%,var(--line));color:var(--accent);transform:translateY(-1px)}
-
-/* Optional Thuluth headings when Amiri secondary font is active */
-:root[data-font=amiri]:not([data-look=classic]) h1{font-family:"Thuluth",var(--font);font-weight:400;font-size:clamp(2.6rem,5vw,3.5rem);line-height:1.65}
-:root[data-font=amiri]:not([data-look=classic]) .read h1{font-size:clamp(2.3rem,4.5vw,3.3rem);line-height:1.7}
-:root[data-font=amiri]:not([data-look=classic]) h2{font-family:"Thuluth",var(--font);font-weight:400;font-size:2.1rem;line-height:1.8}
-:root[data-font=amiri]:not([data-look=classic]) section.recent h2{font-family:var(--font);font-weight:700;font-size:.98rem;line-height:1.5}
-:root[data-font=amiri]:not([data-look=classic]) .text h2{font-family:inherit;font-weight:700;font-size:1.18em;line-height:inherit}
-:root[data-font=amiri]:not([data-look=classic]) .home{font-family:"Thuluth",var(--font);font-weight:400;font-size:1.55rem;line-height:1.5}
 
 /* Modern segmented controls (.controls, .views) */
 :root:not([data-look=classic]) .controls{gap:.6rem .9rem;margin:0 0 .9rem}

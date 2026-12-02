@@ -427,7 +427,7 @@
     var ctx = canvas.getContext('2d');
     var activeFont = '';
     try { activeFont = getComputedStyle(document.documentElement).getPropertyValue('--font').trim(); } catch (e) {}
-    var fontName = activeFont || '"Amiri", "Droid Arabic Naskh", serif';
+    var fontName = activeFont || '"Amiri", serif';
     var fontSize = quote.length > 260 ? 38 : (quote.length > 150 ? 44 : 50);
     var lineH = Math.round(fontSize * 1.95);
     ctx.font = fontSize + 'px ' + fontName;
