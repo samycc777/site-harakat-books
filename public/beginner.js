@@ -364,11 +364,17 @@
       selPop.id = 'sel-pop';
       selPop.hidden = true;
       selPop.innerHTML =
+        '<button type="button" id="sp-bm"></button>' +
         '<button type="button" id="sp-quote"></button>' +
         '<button type="button" id="sp-link"></button>';
       document.body.appendChild(selPop);
+      selPop.querySelector('#sp-bm').onmousedown = function (e) { e.preventDefault(); };
       selPop.querySelector('#sp-quote').onmousedown = function (e) { e.preventDefault(); };
       selPop.querySelector('#sp-link').onmousedown = function (e) { e.preventDefault(); };
+      selPop.querySelector('#sp-bm').onclick = function () {
+        if (selParaNum && window.KM_BOOKMARK) window.KM_BOOKMARK.setPara(selParaNum - 1);
+        hideSelPop();
+      };
       selPop.querySelector('#sp-quote').onclick = function () {
         hideSelPop();
         openQuoteCard(selText);
@@ -381,6 +387,8 @@
         setTimeout(hideSelPop, 900);
       };
     }
+    selPop.querySelector('#sp-bm').textContent = t('bm_sel_btn');
+    selPop.querySelector('#sp-bm').hidden = !(selParaNum && window.KM_BOOKMARK);
     selPop.querySelector('#sp-quote').textContent = t('quote_btn');
     selPop.querySelector('#sp-link').textContent = t('copy_link');
     selPop.querySelector('#sp-link').hidden = !selParaNum;

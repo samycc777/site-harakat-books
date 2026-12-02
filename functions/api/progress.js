@@ -34,13 +34,38 @@ export async function onRequestPost({ request, env }) {
   const now = Date.now() + 60e3, data = await load(env, u.sub);
   let n = 0;
   for (const [slug, e] of Object.entries(d.items || {}).slice(0, 3000)) {
-    if (!/^[a-z0-9-]{1,120}$/.test(slug) || !e || !Number.isFinite(+e.t)) continue;
-    const t = Math.min(Math.floor(+e.t), now);
-    if (data[slug] && data[slug].t >= t) continue;
-    data[slug] = { s: /^\d+:[\d.]+$/.test(e.s) ? e.s : '',
-                   p: e.p == null || !Number.isFinite(+e.p) ? null : Math.max(0, Math.min(1, +e.p)),
-                   d: e.d ? 1 : 0, t };
-    n++;
+    if (!/^[a-z0-9-]{1,120}$/.test(slug) || !e) continue;
+    const hasT = Number.isFinite(+e.t), hasBt = Number.isFinite(+e.bt);
+    if (!hasT && !hasBt) continue;
+    const cur = data[slug] || { s: '', p: null, d: 0, t: 0 };
+    const next = { s: cur.s || '', p: cur.p ?? null, d: cur.d ? 1 : 0, t: cur.t || 0 };
+    if (cur.b !== undefined) next.b = cur.b;
+    if (cur.bp !== undefined) next.bp = cur.bp;
+    if (cur.bt !== undefined) next.bt = cur.bt;
+    let changed = false;
+    if (hasT) {
+      const t = Math.min(Math.floor(+e.t), now);
+      if (t > next.t || (!data[slug] && t >= 0)) {
+        next.s = /^\d+:[\d.]+$/.test(e.s) ? e.s : '';
+        next.p = e.p == null || !Number.isFinite(+e.p) ? null : Math.max(0, Math.min(1, +e.p));
+        next.d = e.d ? 1 : 0;
+        next.t = t;
+        changed = true;
+      }
+    }
+    if (hasBt) {
+      const bt = Math.min(Math.floor(+e.bt), now);
+      if (bt > (next.bt || 0)) {
+        next.b = /^\d+:[\d.]+$/.test(e.b) ? e.b : '';
+        next.bp = e.bp == null || !Number.isFinite(+e.bp) ? null : Math.max(0, Math.min(1, +e.bp));
+        next.bt = bt;
+        changed = true;
+      }
+    }
+    if (changed) {
+      data[slug] = next;
+      n++;
+    }
   }
   if (n) await env.DB.prepare('INSERT INTO reading (sub, data, t) VALUES (?, ?, ?) ON CONFLICT (sub) DO UPDATE SET data = excluded.data, t = excluded.t')
     .bind(u.sub, JSON.stringify(data), Date.now()).run();

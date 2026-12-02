@@ -25,6 +25,7 @@
     b.type = 'button'; b.textContent = label(h);
     b.onclick = function () {
       close(false);
+      document.dispatchEvent(new CustomEvent('km:jump'));
       scrollTo(0, scrollY + h.getBoundingClientRect().top - 16);
     };
     li.appendChild(b); ol.appendChild(li);

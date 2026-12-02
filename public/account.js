@@ -56,13 +56,48 @@
     return f;
   }
 
+  function t(k, fb) {
+    return (window.KM_I18N && window.KM_I18N.t(k)) || fb || k;
+  }
+
+  function scheduleFlush(delay) {
+    if (!user) return;
+    if (timer) {
+      if (delay < 15000) { clearTimeout(timer); timer = setTimeout(flush, delay); }
+      return;
+    }
+    timer = setTimeout(flush, delay);
+  }
+
   var KM = window.KM = {
     get: function (slug) { return store[slug] || null; },
     all: function () { return store; },
     put: function (slug, e) {
+      var prev = store[slug];
       e.t = Date.now();
+      if (prev && e.bt === undefined && prev.bt !== undefined) {
+        e.b = prev.b; e.bp = prev.bp; e.bt = prev.bt;
+      }
       store[slug] = e; save();
-      if (user) { dirty[slug] = 1; if (!timer) timer = setTimeout(flush, 15000); }
+      if (user) { dirty[slug] = 1; scheduleFlush(15000); }
+    },
+    getBookmark: function (slug) {
+      var e = store[slug];
+      return (e && e.b) ? { b: e.b, bp: e.bp, bt: e.bt || 0 } : null;
+    },
+    setBookmark: function (slug, b, bp) {
+      var prev = store[slug] || { s: '', p: null, d: 0, t: 0 };
+      var next = { s: prev.s || '', p: prev.p == null ? null : prev.p, d: prev.d ? 1 : 0, t: prev.t || 0 };
+      next.b = b || '';
+      next.bp = bp == null ? null : +bp;
+      next.bt = Date.now();
+      store[slug] = next; save();
+      if (user) { dirty[slug] = 1; scheduleFlush(2000); }
+      render();
+      document.dispatchEvent(new CustomEvent('km:bookmark', { detail: { slug: slug } }));
+    },
+    clearBookmark: function (slug) {
+      KM.setBookmark(slug, '', null);
     },
     flush: flush,
     signedIn: function () { return !!user; },
@@ -75,6 +110,23 @@
   function changed() {
     render();
     document.dispatchEvent(new CustomEvent('km:reading'));
+    document.dispatchEvent(new CustomEvent('km:bookmark'));
+  }
+  function mergeEntry(loc, srv) {
+    var out = { s: '', p: null, d: 0, t: 0 };
+    var lt = (loc && loc.t) || 0, st = (srv && srv.t) || 0;
+    var takeS = srv && (!loc || st > lt);
+    var src = takeS ? srv : (loc || out);
+    out.s = src.s || ''; out.p = src.p == null ? null : src.p; out.d = src.d ? 1 : 0; out.t = src.t || 0;
+    var lbt = (loc && loc.bt) || 0, sbt = (srv && srv.bt) || 0;
+    var takeB = srv && sbt > lbt;
+    var bsrc = takeB ? srv : loc;
+    if (bsrc && bsrc.bt !== undefined) {
+      out.b = bsrc.b || ''; out.bp = bsrc.bp == null ? null : bsrc.bp; out.bt = bsrc.bt;
+    }
+    var gotFromSrv = !loc || st > lt || sbt > lbt;
+    var needPush = !srv || lt > st || lbt > sbt;
+    return { entry: out, got: gotFromSrv, push: needPush };
   }
   function sync() {
     if (!user) return Promise.resolve();
@@ -82,9 +134,15 @@
       if (r.status === 401) { setUser(null); throw 0; }
       return r.json();
     }).then(function (d) {
-      var srv = d.items || {}, up = {}, n = 0, got = false;
-      for (var s in srv) if (!store[s] || srv[s].t > store[s].t) { store[s] = srv[s]; got = true; }
-      for (var s2 in store) if (!srv[s2] || store[s2].t > srv[s2].t) { up[s2] = store[s2]; n++; }
+      var srv = d.items || {}, up = {}, n = 0, got = false, seen = {};
+      var k;
+      for (k in srv) seen[k] = 1;
+      for (k in store) seen[k] = 1;
+      for (k in seen) {
+        var m = mergeEntry(store[k], srv[k]);
+        if (m.got) { store[k] = m.entry; got = true; }
+        if (m.push) { up[k] = store[k]; n++; }
+      }
       if (got) { save(); changed(); }
       if (n) return post(up);
     }).catch(function () {});
@@ -93,19 +151,31 @@
   // ---- progress on the book lists ----
   var AR = '٠١٢٣٤٥٦٧٨٩';
   function arN(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[d]; }); }
+  var BM_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></svg>';
   function slugOf(li) {
     var a = li.querySelector('.info h3 a');
     var m = a && a.getAttribute('href').match(/([a-z0-9-]+)\/$/);
     return m && m[1];
   }
-  function started(e) { return e && (e.d || e.p > 0 || (e.p == null && e.s)); }
-  function bar(e) {
-    var full = e.p == null ? null : (e.p >= 0.99 || (e.d && !(e.p > 0)) ? 1 : e.p);
+  function started(e) { return e && (e.d || e.p > 0 || (e.p == null && e.s) || e.b); }
+  function bar(e, href) {
+    var hasP = e.p != null && (e.d || e.p > 0);
+    var full = !hasP ? null : (e.p >= 0.99 || (e.d && !(e.p > 0)) ? 1 : e.p);
     var div = document.createElement('div');
     div.className = 'prog' + (full === 1 ? ' done' : '');
     if (full != null) {
       var pct = Math.max(1, Math.round(full * 100));
       div.innerHTML = '<span class="track"><i style="width:' + pct + '%"></i></span><span class="pct">' + (full === 1 ? '✓' : arN(pct) + '٪') + '</span>';
+    }
+    if (e.b && href) {
+      var a = document.createElement('a');
+      a.className = 'bm-chip';
+      a.href = href + '#bm';
+      var lbl = t('bm_short', 'فَاصِلٌ');
+      var bpTxt = (e.bp != null && Number.isFinite(+e.bp)) ? ' · ' + arN(Math.max(1, Math.round(+e.bp * 100))) + '٪' : '';
+      a.title = t('bm_go', 'الذَّهَابُ إِلَى الْفَاصِلِ');
+      a.innerHTML = BM_SVG + '<span>' + lbl + bpTxt + '</span>';
+      div.appendChild(a);
     }
     return div;
   }
@@ -118,19 +188,29 @@
       if (!slug) continue;
       if (!li.closest('#reading') && (!first[slug] || li.closest('section.v-author'))) first[slug] = li;
       var e = store[slug];
-      if (started(e) && e.p != null) li.querySelector('.info').appendChild(bar(e));
+      if (started(e) && ((e.p != null && (e.d || e.p > 0)) || e.b)) {
+        var a = li.querySelector('.info h3 a');
+        li.querySelector('.info').appendChild(bar(e, a ? a.getAttribute('href') : ''));
+      }
     }
     readingSection(first);
     if (window.applyFilter) window.applyFilter();
   }
-  // «متابعة القراءة» on the home page: up to 6 books opened most recently and not finished
+  // «متابعة القراءة» on the home page: up to 6 books opened most recently (or bookmarked) and not finished
   function readingSection(first) {
     var nav = document.querySelector('nav.authors');
     var sec = document.getElementById('reading');
     if (!nav || !document.querySelector('main.home-page')) return;  // home page only
     var list = Object.keys(store).filter(function (s) {
-      var e = store[s]; return first[s] && started(e) && !(e.p >= 0.99) && !(e.d && !(e.p > 0));
-    }).sort(function (a, b) { return store[b].t - store[a].t; }).slice(0, 6);
+      var e = store[s];
+      if (!first[s] || !started(e)) return false;
+      if (e.b) return true;
+      return !(e.p >= 0.99) && !(e.d && !(e.p > 0));
+    }).sort(function (a, b) {
+      var ta = Math.max(store[a].t || 0, store[a].bt || 0);
+      var tb = Math.max(store[b].t || 0, store[b].bt || 0);
+      return tb - ta;
+    }).slice(0, 6);
     if (!list.length) { if (sec) sec.remove(); return; }
     if (!sec) {
       sec = document.createElement('section');
@@ -259,19 +339,94 @@
     }).catch(function () {});
   }
 
-  // round ↑ button on long pages (lists, books, ibtida), shown after scrolling down
+  // round ↑ button on long pages (lists, books, ibtida), shown after scrolling down;
+  // clicking it saves the previous place and flips to ↓ so clicking again returns right back.
   function toTop() {
     var b = document.createElement('button');
-    b.id = 'totop'; b.type = 'button'; b.setAttribute('aria-label', 'أعلى الصفحة'); b.title = 'أعلى الصفحة';
+    b.id = 'totop'; b.type = 'button';
     b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
-    b.onclick = function () { scrollTo({ top: 0, behavior: 'smooth' }); };
     ensureFab().appendChild(b);
-    var on = false;
+
+    var on = false, backMode = false, savedY = 0, savedAnchor = null;
+    var jumping = false, jumpTimer = null;
+
+    function captureAnchor() {
+      var art = document.querySelector('article.text');
+      if (!art || art.getBoundingClientRect().top > 0) return null;
+      var ps = art.querySelectorAll(':scope > p, :scope > h2, :scope > h3');
+      if (!ps.length) return null;
+      var lo = 0, hi = ps.length - 1;
+      while (lo < hi) {
+        var mid = (lo + hi) >> 1;
+        if (ps[mid].getBoundingClientRect().bottom > 1) hi = mid; else lo = mid + 1;
+      }
+      var r = ps[lo].getBoundingClientRect();
+      return { el: ps[lo], f: r.height ? Math.max(0, Math.min(1, -r.top / r.height)) : 0 };
+    }
+
+    function syncLabel() {
+      var lbl = backMode ? t('to_prev', 'الْعَوْدَةُ إِلَى مَوْضِعِكَ') : t('to_top', 'أعلى الصفحة');
+      b.setAttribute('aria-label', lbl);
+      b.title = lbl;
+      b.classList.toggle('back', backMode);
+    }
+
+    function settleJump(ms) {
+      jumping = true;
+      clearTimeout(jumpTimer);
+      jumpTimer = setTimeout(function () { jumping = false; vis(); }, ms || 220);
+    }
+
+    function clearBack() {
+      if (!backMode) return;
+      backMode = false;
+      savedY = 0;
+      savedAnchor = null;
+      syncLabel();
+    }
+
     function vis() {
-      var v = scrollY > innerHeight * 1.5;
+      if (backMode && !jumping) {
+        var clearAt = Math.min(innerHeight * 1.1, Math.max(innerHeight * 0.65, savedY * 0.55));
+        if (scrollY > clearAt) clearBack();
+      }
+      var v = backMode || scrollY > innerHeight * 1.5;
       if (v !== on) { on = v; b.classList.toggle('on', v); }
     }
-    addEventListener('scroll', vis, { passive: true });
+
+    b.onclick = function () {
+      if (backMode) {
+        var targetY = savedY;
+        if (savedAnchor && savedAnchor.el && savedAnchor.el.isConnected) {
+          var r = savedAnchor.el.getBoundingClientRect();
+          targetY = Math.max(0, scrollY + r.top + r.height * savedAnchor.f);
+        }
+        clearBack();
+        settleJump(650);
+        scrollTo({ top: targetY, behavior: 'smooth' });
+      } else {
+        savedY = scrollY;
+        savedAnchor = captureAnchor();
+        backMode = true;
+        syncLabel();
+        if (!on) { on = true; b.classList.add('on'); }
+        settleJump(650);
+        scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    };
+
+    addEventListener('scroll', function () {
+      if (jumping) { settleJump(180); return; }
+      vis();
+    }, { passive: true });
+    document.addEventListener('km:jump', function () {
+      if (backMode) { clearBack(); vis(); }
+    });
+    document.addEventListener('km:lang', function () {
+      syncLabel();
+      render();
+    });
+    syncLabel();
     vis();
   }
 

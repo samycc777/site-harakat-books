@@ -52,7 +52,9 @@
   var moved = false, goingBack = false;
   function restore() {
     if (moved || location.hash) return;
-    var e = KM.get(slug), m = e && e.s && e.s.match(/^(\d+):([\d.]+)$/);
+    var e = KM.get(slug);
+    var src = e && (e.s || e.b);
+    var m = src && src.match(/^(\d+):([\d.]+)$/);
     if (!m) return;
     var p = paras[Math.min(+m[1], paras.length - 1)], r = p.getBoundingClientRect();
     goingBack = true;
