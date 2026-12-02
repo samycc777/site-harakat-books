@@ -35,9 +35,9 @@
   var syncNativeTheme = function (dark) {
     try {
       var classic = root.dataset.look === 'classic';
-      var bg = dark ? (classic ? '#161412' : '#0c1017') : (classic ? '#faf6ee' : '#f6f8fa');
+      var bg = dark ? (classic ? '#161412' : '#080e1a') : (classic ? '#faf6ee' : '#f4efe6');
       var mc = document.querySelector('meta[name="theme-color"]');
-      if (mc) mc.setAttribute('content', dark ? '#0c1017' : '#0f4c5c');
+      if (mc) mc.setAttribute('content', dark ? '#080e1a' : '#124e4a');
       if (window.MashkulaNative && window.MashkulaNative.setThemeColor) {
         window.MashkulaNative.setThemeColor(bg, !!dark);
       }
