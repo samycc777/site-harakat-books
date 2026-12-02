@@ -32,9 +32,21 @@
     if (sf && FONTS[sf]) root.dataset.font = sf;
   } catch (e) {}
   // Single white (light) theme and single dark theme.
+  var syncNativeTheme = function (dark) {
+    try {
+      var classic = root.dataset.look === 'classic';
+      var bg = dark ? (classic ? '#161412' : '#0c1017') : (classic ? '#faf6ee' : '#f6f8fa');
+      var mc = document.querySelector('meta[name="theme-color"]');
+      if (mc) mc.setAttribute('content', dark ? '#0c1017' : '#0f4c5c');
+      if (window.MashkulaNative && window.MashkulaNative.setThemeColor) {
+        window.MashkulaNative.setThemeColor(bg, !!dark);
+      }
+    } catch (e) {}
+  };
   var applyTheme = function (dark) {
     if (dark) root.dataset.theme = 'dark'; else delete root.dataset.theme;
     delete root.dataset.palette;
+    syncNativeTheme(dark);
   };
   try {
     localStorage.removeItem('palette');
