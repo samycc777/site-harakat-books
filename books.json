@@ -1,33 +1,46 @@
 {
  "authors": [
+  "الإمام عبد الله بن المبارك",
+  "الإمام وكيع بن الجراح",
   "الحافظ عبد الرزاق الصنعاني",
+  "الإمام سعيد بن منصور",
   "الإمام أحمد بن حنبل",
   "الإمام البخاري",
   "الإمام مسلم",
   "الإمام ابن ماجه",
   "الإمام أبو داود",
   "الإمام الترمذي",
+  "الإمام ابن أبي الدنيا",
+  "الإمام ابن أبي عاصم",
   "الإمام عبد الله بن أحمد بن حنبل",
   "الإمام النسائي",
   "الإمام ابن جرير الطبري",
   "الإمام أبو بكر الخلال",
+  "الإمام أبو جعفر الطحاوي",
   "الإمام أبو الحسن الأشعري",
   "الإمام ابن أبي حاتم الرازي",
   "الإمام أبو محمد البربهاري",
   "الإمام أبو بكر الآجري",
   "الإمام الدارقطني",
   "الإمام ابن بطة العكبري",
+  "الإمام أبو عبد الله ابن منده",
   "الإمام ابن أبي زمنين",
   "الإمام أبو القاسم اللالكائي",
+  "الإمام أبو محمد الحسن الخلال",
   "الإمام أبو الحسن الماوردي",
   "القاضي أبو يعلى الفراء",
   "الحافظ الخطيب البغدادي",
+  "الحافظ ابن عبد البر",
   "إمام الحرمين الجويني",
+  "الإمام أبو عبد الله الحميدي",
   "الإمام البغوي",
+  "الإمام يحيى بن منده",
   "الإمام قوام السنة الأصبهاني",
   "الحافظ عبد الغني المقدسي",
   "الإمام موفق الدين ابن قدامة المقدسي",
   "الحافظ ابن الصلاح",
+  "الحافظ ابن عبد الهادي",
+  "الشيخ محمد الأمين الشنقيطي",
   "الإمام زين الدين الرازي",
   "الإمام النووي",
   "شيخ الإسلام ابن تيمية",
@@ -197,7 +210,20 @@
   "الشيخ عبد السلام بن برجس آل عبد الكريم": "ibn-barjas",
   "الشيخ عبد الرحمن بن عوف كوني": "kuni",
   "الإمام زين الدين الرازي": "zayn-ad-din-ar-razi",
-  "الإمام أبو العباس الفيومي": "al-fayyumi"
+  "الإمام أبو العباس الفيومي": "al-fayyumi",
+  "الإمام ابن أبي الدنيا": "ibn-abi-ad-dunya",
+  "الإمام أبو عبد الله الحميدي": "al-humaydi-al-andalusi",
+  "الإمام أبو محمد الحسن الخلال": "al-hasan-al-khallal",
+  "الإمام ابن أبي عاصم": "ibn-abi-asim",
+  "الإمام عبد الله بن المبارك": "ibn-al-mubarak",
+  "الحافظ ابن عبد البر": "ibn-abd-al-barr",
+  "الحافظ ابن عبد الهادي": "ibn-abd-al-hadi",
+  "الإمام أبو عبد الله ابن منده": "ibn-mandah",
+  "الإمام يحيى بن منده": "yahya-ibn-mandah",
+  "الإمام أبو جعفر الطحاوي": "at-tahawi",
+  "الإمام سعيد بن منصور": "said-ibn-mansur",
+  "الشيخ محمد الأمين الشنقيطي": "ash-shinqiti",
+  "الإمام وكيع بن الجراح": "waki"
  },
  "books": [
   {
@@ -11660,6 +11686,750 @@
    "title": "الْمِصْبَاحُ الْمُنِيرُ فِي غَرِيبِ الشَّرْحِ الْكَبِيرِ",
    "author": "الإمام أبو العباس الفيومي",
    "kind": "book"
+  },
+  {
+   "slug": "ibn-taymiyyah-al-ahadith-al-awali",
+   "title": "الْأَحَادِيثُ الْعَوَالِي مِنْ جُزْءِ ابْنِ عَرَفَةَ الْعَبْدِيِّ",
+   "author": "شيخ الإسلام ابن تيمية",
+   "source": [
+    "https://shamela.ws/book/7525"
+   ]
+  },
+  {
+   "slug": "ajurri-al-arbaun-hadithan",
+   "title": "الْأَرْبَعُونَ حَدِيثًا",
+   "author": "الإمام أبو بكر الآجري",
+   "source": [
+    "https://shamela.ws/book/8204"
+   ]
+  },
+  {
+   "slug": "ibn-abi-ad-dunya-al-umr-wash-shayb",
+   "title": "الْعُمُرُ وَالشَّيْبُ",
+   "author": "الإمام ابن أبي الدنيا",
+   "source": [
+    "https://shamela.ws/book/13044"
+   ]
+  },
+  {
+   "slug": "khallal-al-hathth-ala-at-tijarah",
+   "title": "الْحَثُّ عَلَى التِّجَارَةِ وَالصِّنَاعَةِ وَالْعَمَلِ",
+   "author": "الإمام أبو بكر الخلال",
+   "source": [
+    "https://shamela.ws/book/8213"
+   ]
+  },
+  {
+   "slug": "khallal-al-qiraah-ind-al-qubur",
+   "title": "الْقِرَاءَةُ عِنْدَ الْقُبُورِ",
+   "author": "الإمام أبو بكر الخلال",
+   "source": [
+    "https://shamela.ws/book/8271"
+   ]
+  },
+  {
+   "slug": "khallal-al-wuquf-wat-tarajjul",
+   "title": "الْوُقُوفُ وَالتَّرَجُّلُ",
+   "author": "الإمام أبو بكر الخلال",
+   "source": [
+    "https://shamela.ws/book/26883"
+   ]
+  },
+  {
+   "slug": "abu-dawud-az-zuhd",
+   "title": "الزُّهْدُ",
+   "author": "الإمام أبو داود",
+   "source": [
+    "https://shamela.ws/book/8215"
+   ]
+  },
+  {
+   "slug": "humaydi-al-andalusi-akhbar-wa-ashar",
+   "title": "أَخْبَارٌ وَأَشْعَارٌ",
+   "author": "الإمام أبو عبد الله الحميدي",
+   "source": [
+    "https://shamela.ws/book/9357"
+   ]
+  },
+  {
+   "slug": "hasan-al-khallal-al-majalis-al-ashrah",
+   "title": "الْمَجَالِسُ الْعَشَرَةُ الْأَمَالِي",
+   "author": "الإمام أبو محمد الحسن الخلال",
+   "source": [
+    "https://shamela.ws/book/9311"
+   ]
+  },
+  {
+   "slug": "hasan-al-khallal-fadail-surat-al-ikhlas",
+   "title": "فَضَائِلُ سُورَةِ الْإِخْلَاصِ",
+   "author": "الإمام أبو محمد الحسن الخلال",
+   "source": [
+    "https://shamela.ws/book/13138"
+   ]
+  },
+  {
+   "slug": "hasan-al-khallal-majlisan-min-al-amali",
+   "title": "مَجْلِسَانِ مِنْ أَمَالِي الْخَلَّالِ",
+   "author": "الإمام أبو محمد الحسن الخلال",
+   "source": [
+    "https://shamela.ws/book/30446"
+   ]
+  },
+  {
+   "slug": "ibn-abi-ad-dunya-islah-al-mal",
+   "title": "إِصْلَاحُ الْمَالِ",
+   "author": "الإمام ابن أبي الدنيا",
+   "source": [
+    "https://shamela.ws/book/13187"
+   ]
+  },
+  {
+   "slug": "ibn-abi-ad-dunya-istina-al-maruf",
+   "title": "اصْطِنَاعُ الْمَعْرُوفِ",
+   "author": "الإمام ابن أبي الدنيا",
+   "source": [
+    "https://shamela.ws/book/6022"
+   ]
+  },
+  {
+   "slug": "ibn-abi-ad-dunya-al-amr-bil-maruf",
+   "title": "الْأَمْرُ بِالْمَعْرُوفِ وَالنَّهْيُ عَنِ الْمُنْكَرِ",
+   "author": "الإمام ابن أبي الدنيا",
+   "source": [
+    "https://shamela.ws/book/8207"
+   ]
+  },
+  {
+   "slug": "ibn-abi-ad-dunya-al-awliya",
+   "title": "الْأَوْلِيَاءُ",
+   "author": "الإمام ابن أبي الدنيا",
+   "source": [
+    "https://shamela.ws/book/13003"
+   ]
+  },
+  {
+   "slug": "ibn-abi-ad-dunya-al-ikhlas-wan-niyyah",
+   "title": "الْإِخْلَاصُ وَالنِّيَّةُ",
+   "author": "الإمام ابن أبي الدنيا",
+   "source": [
+    "https://shamela.ws/book/6225"
+   ]
+  },
+  {
+   "slug": "ibn-abi-ad-dunya-al-ikhwan",
+   "title": "الْإِخْوَانُ",
+   "author": "الإمام ابن أبي الدنيا",
+   "source": [
+    "https://shamela.ws/book/12990"
+   ]
+  },
+  {
+   "slug": "ibn-abi-ad-dunya-al-itibar",
+   "title": "الِاعْتِبَارُ وَأَعْقَابُ السُّرُورِ",
+   "author": "الإمام ابن أبي الدنيا",
+   "source": [
+    "https://shamela.ws/book/12996"
+   ]
+  },
+  {
+   "slug": "ibn-abi-ad-dunya-at-tawadu",
+   "title": "التَّوَاضُعُ وَالْخُمُولُ",
+   "author": "الإمام ابن أبي الدنيا",
+   "source": [
+    "https://shamela.ws/book/13009"
+   ]
+  },
+  {
+   "slug": "ibn-abi-ad-dunya-at-tawbah",
+   "title": "التَّوْبَةُ",
+   "author": "الإمام ابن أبي الدنيا",
+   "source": [
+    "https://shamela.ws/book/8253"
+   ]
+  },
+  {
+   "slug": "ibn-abi-ad-dunya-at-tawakkul",
+   "title": "التَّوَكُّلُ عَلَى اللَّهِ",
+   "author": "الإمام ابن أبي الدنيا",
+   "source": [
+    "https://shamela.ws/book/8254"
+   ]
+  },
+  {
+   "slug": "ibn-abi-ad-dunya-al-ju",
+   "title": "الْجُوعُ",
+   "author": "الإمام ابن أبي الدنيا",
+   "source": [
+    "https://shamela.ws/book/9306"
+   ]
+  },
+  {
+   "slug": "ibn-abi-ad-dunya-al-hilm",
+   "title": "الْحِلْمُ",
+   "author": "الإمام ابن أبي الدنيا",
+   "source": [
+    "https://shamela.ws/book/13014"
+   ]
+  },
+  {
+   "slug": "ibn-abi-ad-dunya-ar-rida",
+   "title": "الرِّضَا عَنِ اللَّهِ بِقَضَائِهِ",
+   "author": "الإمام ابن أبي الدنيا",
+   "source": [
+    "https://shamela.ws/book/13024"
+   ]
+  },
+  {
+   "slug": "ibn-abi-ad-dunya-ash-shukr",
+   "title": "الشُّكْرُ",
+   "author": "الإمام ابن أبي الدنيا",
+   "source": [
+    "https://shamela.ws/book/13036"
+   ]
+  },
+  {
+   "slug": "ibn-abi-ad-dunya-as-sabr",
+   "title": "الصَّبْرُ وَالثَّوَابُ عَلَيْهِ",
+   "author": "الإمام ابن أبي الدنيا",
+   "source": [
+    "https://shamela.ws/book/8259"
+   ]
+  },
+  {
+   "slug": "ibn-abi-ad-dunya-as-samt",
+   "title": "الصَّمْتُ وَآدَابُ اللِّسَانِ",
+   "author": "الإمام ابن أبي الدنيا",
+   "source": [
+    "https://shamela.ws/book/13039"
+   ]
+  },
+  {
+   "slug": "ibn-abi-ad-dunya-al-faraj",
+   "title": "الْفَرَجُ بَعْدَ الشِّدَّةِ",
+   "author": "الإمام ابن أبي الدنيا",
+   "source": [
+    "https://shamela.ws/book/9307"
+   ]
+  },
+  {
+   "slug": "ibn-abi-ad-dunya-al-mutamannin",
+   "title": "الْمُتَمَنِّينَ",
+   "author": "الإمام ابن أبي الدنيا",
+   "source": [
+    "https://shamela.ws/book/13057"
+   ]
+  },
+  {
+   "slug": "ibn-abi-ad-dunya-al-muhtadarin",
+   "title": "الْمُحْتَضَرِينَ",
+   "author": "الإمام ابن أبي الدنيا",
+   "source": [
+    "https://shamela.ws/book/13058"
+   ]
+  },
+  {
+   "slug": "ibn-abi-ad-dunya-al-marad-wal-kaffarat",
+   "title": "الْمَرَضُ وَالْكَفَّارَاتُ",
+   "author": "الإمام ابن أبي الدنيا",
+   "source": [
+    "https://shamela.ws/book/13064"
+   ]
+  },
+  {
+   "slug": "ibn-abi-ad-dunya-an-nafaqah-ala-al-iyal",
+   "title": "النَّفَقَةُ عَلَى الْعِيَالِ",
+   "author": "الإمام ابن أبي الدنيا",
+   "source": [
+    "https://shamela.ws/book/13075"
+   ]
+  },
+  {
+   "slug": "ibn-abi-ad-dunya-al-hamm-wal-huzn",
+   "title": "الْهَمُّ وَالْحُزْنُ",
+   "author": "الإمام ابن أبي الدنيا",
+   "source": [
+    "https://shamela.ws/book/13076"
+   ]
+  },
+  {
+   "slug": "ibn-abi-ad-dunya-al-wajal",
+   "title": "الْوَجَلُ وَالتَّوَثُّقُ بِالْعَمَلِ",
+   "author": "الإمام ابن أبي الدنيا",
+   "source": [
+    "https://shamela.ws/book/13077"
+   ]
+  },
+  {
+   "slug": "ibn-abi-ad-dunya-al-yaqin",
+   "title": "الْيَقِينُ",
+   "author": "الإمام ابن أبي الدنيا",
+   "source": [
+    "https://shamela.ws/book/8220"
+   ]
+  },
+  {
+   "slug": "ibn-abi-ad-dunya-husn-az-zann",
+   "title": "حُسْنُ الظَّنِّ بِاللَّهِ",
+   "author": "الإمام ابن أبي الدنيا",
+   "source": [
+    "https://shamela.ws/book/13113"
+   ]
+  },
+  {
+   "slug": "ibn-abi-ad-dunya-dhamm-al-baghy",
+   "title": "ذَمُّ الْبَغْيِ",
+   "author": "الإمام ابن أبي الدنيا",
+   "source": [
+    "https://shamela.ws/book/8228"
+   ]
+  },
+  {
+   "slug": "ibn-abi-ad-dunya-dhamm-al-ghibah",
+   "title": "ذَمُّ الْغِيبَةِ وَالنَّمِيمَةِ",
+   "author": "الإمام ابن أبي الدنيا",
+   "source": [
+    "https://shamela.ws/book/8241"
+   ]
+  },
+  {
+   "slug": "ibn-abi-ad-dunya-dhamm-al-muskir",
+   "title": "ذَمُّ الْمُسْكِرِ",
+   "author": "الإمام ابن أبي الدنيا",
+   "source": [
+    "https://shamela.ws/book/13117"
+   ]
+  },
+  {
+   "slug": "ibn-abi-ad-dunya-dhamm-al-malahi",
+   "title": "ذَمُّ الْمَلَاهِي",
+   "author": "الإمام ابن أبي الدنيا",
+   "source": [
+    "https://shamela.ws/book/8230"
+   ]
+  },
+  {
+   "slug": "ibn-abi-ad-dunya-fadail-ramadan",
+   "title": "فَضَائِلُ رَمَضَانَ",
+   "author": "الإمام ابن أبي الدنيا",
+   "source": [
+    "https://shamela.ws/book/10799"
+   ]
+  },
+  {
+   "slug": "ibn-abi-ad-dunya-qira-ad-dayf",
+   "title": "قِرَى الضَّيْفِ",
+   "author": "الإمام ابن أبي الدنيا",
+   "source": [
+    "https://shamela.ws/book/11030"
+   ]
+  },
+  {
+   "slug": "ibn-abi-ad-dunya-qisar-al-amal",
+   "title": "قِصَرُ الْأَمَلِ",
+   "author": "الإمام ابن أبي الدنيا",
+   "source": [
+    "https://shamela.ws/book/6899"
+   ]
+  },
+  {
+   "slug": "ibn-abi-ad-dunya-qada-al-hawaij",
+   "title": "قَضَاءُ الْحَوَائِجِ",
+   "author": "الإمام ابن أبي الدنيا",
+   "source": [
+    "https://shamela.ws/book/13149"
+   ]
+  },
+  {
+   "slug": "ibn-abi-ad-dunya-kalam-al-layali",
+   "title": "كَلَامُ اللَّيَالِي وَالْأَيَّامِ",
+   "author": "الإمام ابن أبي الدنيا",
+   "source": [
+    "https://shamela.ws/book/8242"
+   ]
+  },
+  {
+   "slug": "ibn-abi-ad-dunya-mujabu-ad-dawah",
+   "title": "مُجَابُو الدَّعْوَةِ",
+   "author": "الإمام ابن أبي الدنيا",
+   "source": [
+    "https://shamela.ws/book/12936"
+   ]
+  },
+  {
+   "slug": "ibn-abi-ad-dunya-mudarat-an-nas",
+   "title": "مُدَارَاةُ النَّاسِ",
+   "author": "الإمام ابن أبي الدنيا",
+   "source": [
+    "https://shamela.ws/book/13152"
+   ]
+  },
+  {
+   "slug": "ibn-abi-ad-dunya-makayid-ash-shaytan",
+   "title": "مَكَايِدُ الشَّيْطَانِ",
+   "author": "الإمام ابن أبي الدنيا",
+   "source": [
+    "https://shamela.ws/book/8061"
+   ]
+  },
+  {
+   "slug": "ibn-abi-ad-dunya-makarim-al-akhlaq",
+   "title": "مَكَارِمُ الْأَخْلَاقِ",
+   "author": "الإمام ابن أبي الدنيا",
+   "source": [
+    "https://shamela.ws/book/13180"
+   ]
+  },
+  {
+   "slug": "ibn-abi-ad-dunya-man-asha-bad-al-mawt",
+   "title": "مَنْ عَاشَ بَعْدَ الْمَوْتِ",
+   "author": "الإمام ابن أبي الدنيا",
+   "source": [
+    "https://shamela.ws/book/13183"
+   ]
+  },
+  {
+   "slug": "ibn-abi-asim-ad-diyat",
+   "title": "الدِّيَاتُ",
+   "author": "الإمام ابن أبي عاصم",
+   "source": [
+    "https://shamela.ws/book/13018"
+   ]
+  },
+  {
+   "slug": "ibn-abi-asim-az-zuhd",
+   "title": "الزُّهْدُ",
+   "author": "الإمام ابن أبي عاصم",
+   "source": [
+    "https://shamela.ws/book/13026"
+   ]
+  },
+  {
+   "slug": "ibn-abi-asim-as-sunnah",
+   "title": "السُّنَّةُ",
+   "author": "الإمام ابن أبي عاصم",
+   "source": [
+    "https://shamela.ws/book/5930"
+   ]
+  },
+  {
+   "slug": "ibn-abi-asim-as-salah-ala-an-nabi",
+   "title": "الصَّلَاةُ عَلَى النَّبِيِّ",
+   "author": "الإمام ابن أبي عاصم",
+   "source": [
+    "https://shamela.ws/book/26823"
+   ]
+  },
+  {
+   "slug": "ibn-abi-asim-al-mudhakkir-wat-tadhkir",
+   "title": "الْمُذَكِّرُ وَالتَّذْكِيرُ",
+   "author": "الإمام ابن أبي عاصم",
+   "source": [
+    "https://shamela.ws/book/13062"
+   ]
+  },
+  {
+   "slug": "ibn-al-mubarak-al-musnad",
+   "title": "الْمُسْنَدُ",
+   "author": "الإمام عبد الله بن المبارك",
+   "source": [
+    "https://shamela.ws/book/23101"
+   ]
+  },
+  {
+   "slug": "ibn-battah-ibtal-al-hiyal",
+   "title": "إِبْطَالُ الْحِيَلِ",
+   "author": "الإمام ابن بطة العكبري",
+   "source": [
+    "https://shamela.ws/book/8257"
+   ]
+  },
+  {
+   "slug": "ibn-hajar-amali-al-adhkar",
+   "title": "أَمَالِي الْأَذْكَارِ فِي فَضْلِ صَلَاةِ التَّسْبِيحِ",
+   "author": "الحافظ ابن حجر العسقلاني",
+   "source": [
+    "https://shamela.ws/book/29563"
+   ]
+  },
+  {
+   "slug": "ibn-hajar-al-ahadith-al-ashrah-al-ushariyyah",
+   "title": "الْأَحَادِيثُ الْعَشَرَةُ الْعُشَارِيَّةُ الِاخْتِيَارِيَّةُ",
+   "author": "الحافظ ابن حجر العسقلاني",
+   "source": [
+    "https://shamela.ws/book/21489"
+   ]
+  },
+  {
+   "slug": "ibn-hajar-al-amali-al-mutlaqah",
+   "title": "الْأَمَالِي الْمُطْلَقَةُ",
+   "author": "الحافظ ابن حجر العسقلاني",
+   "source": [
+    "https://shamela.ws/book/5702"
+   ]
+  },
+  {
+   "slug": "ibn-hajar-al-marhamah-al-ghaythiyyah",
+   "title": "الْمَرْحَمَةُ الْغَيْثِيَّةُ بِالتَّرْجَمَةِ اللَّيْثِيَّةِ",
+   "author": "الحافظ ابن حجر العسقلاني",
+   "source": [
+    "https://shamela.ws/book/30287"
+   ]
+  },
+  {
+   "slug": "ibn-hajar-takhrij-hadith-al-asma-al-husna",
+   "title": "تَخْرِيجُ حَدِيثِ الْأَسْمَاءِ الْحُسْنَى",
+   "author": "الحافظ ابن حجر العسقلاني",
+   "source": [
+    "https://shamela.ws/book/30718"
+   ]
+  },
+  {
+   "slug": "ibn-hajar-turuq-hadith-la-tasubbu-ashabi",
+   "title": "جُزْءٌ فِي طُرُقِ حَدِيثِ: لَا تَسُبُّوا أَصْحَابِي",
+   "author": "الحافظ ابن حجر العسقلاني",
+   "source": [
+    "https://shamela.ws/book/30733"
+   ]
+  },
+  {
+   "slug": "ibn-abd-al-barr-al-insaf",
+   "title": "الْإِنْصَافُ فِيمَا بَيْنَ الْعُلَمَاءِ مِنَ الِاخْتِلَافِ",
+   "author": "الحافظ ابن عبد البر",
+   "source": [
+    "https://shamela.ws/book/13000"
+   ]
+  },
+  {
+   "slug": "ibn-abd-al-hadi-taliqah-ala-al-ilal",
+   "title": "تَعْلِيقَةٌ عَلَى الْعِلَلِ لِابْنِ أَبِي حَاتِمٍ",
+   "author": "الحافظ ابن عبد الهادي",
+   "source": [
+    "https://shamela.ws/book/11569"
+   ]
+  },
+  {
+   "slug": "ibn-mandah-musnad-ibrahim-ibn-adham",
+   "title": "مُسْنَدُ إِبْرَاهِيمَ بْنِ أَدْهَمَ الزَّاهِدِ",
+   "author": "الإمام أبو عبد الله ابن منده",
+   "source": [
+    "https://shamela.ws/book/13153"
+   ]
+  },
+  {
+   "slug": "yahya-ibn-mandah-amali-riwayat-ibn-hayawayh",
+   "title": "أَمَالِي ابْنِ مَنْدَهْ (رِوَايَةُ ابْنِ حَيُّوَيْهِ)",
+   "author": "الإمام يحيى بن منده",
+   "source": [
+    "https://shamela.ws/book/30027"
+   ]
+  },
+  {
+   "slug": "yahya-ibn-mandah-man-asha-miah-wa-ishrin",
+   "title": "مَنْ عَاشَ مِائَةً وَعِشْرِينَ سَنَةً مِنَ الصَّحَابَةِ",
+   "author": "الإمام يحيى بن منده",
+   "source": [
+    "https://shamela.ws/book/9628"
+   ]
+  },
+  {
+   "slug": "ajurri-akhlaq-al-ulama",
+   "title": "أَخْلَاقُ الْعُلَمَاءِ",
+   "author": "الإمام أبو بكر الآجري",
+   "source": [
+    "https://shamela.ws/book/1311"
+   ]
+  },
+  {
+   "slug": "ajurri-adab-an-nufus",
+   "title": "أَدَبُ النُّفُوسِ",
+   "author": "الإمام أبو بكر الآجري",
+   "source": [
+    "https://shamela.ws/book/8245"
+   ]
+  },
+  {
+   "slug": "ajurri-tahrim-an-nard",
+   "title": "تَحْرِيمُ النَّرْدِ وَالشِّطْرَنْجِ وَالْمَلَاهِي",
+   "author": "الإمام أبو بكر الآجري",
+   "source": [
+    "https://shamela.ws/book/8222"
+   ]
+  },
+  {
+   "slug": "ajurri-masalat-at-taifin",
+   "title": "مَسْأَلَةُ الطَّائِفِينَ",
+   "author": "الإمام أبو بكر الآجري",
+   "source": [
+    "https://shamela.ws/book/6233"
+   ]
+  },
+  {
+   "slug": "bukhari-al-qiraah-khalf-al-imam",
+   "title": "الْقِرَاءَةُ خَلْفَ الْإِمَامِ",
+   "author": "الإمام البخاري",
+   "source": [
+    "https://shamela.ws/book/8218"
+   ]
+  },
+  {
+   "slug": "bukhari-raf-al-yadayn",
+   "title": "قُرَّةُ الْعَيْنَيْنِ بِرَفْعِ الْيَدَيْنِ فِي الصَّلَاةِ",
+   "author": "الإمام البخاري",
+   "source": [
+    "https://shamela.ws/book/1613"
+   ]
+  },
+  {
+   "slug": "tirmidhi-ash-shamail",
+   "title": "الشَّمَائِلُ الْمُحَمَّدِيَّةُ",
+   "author": "الإمام الترمذي",
+   "source": [
+    "https://shamela.ws/book/13037"
+   ]
+  },
+  {
+   "slug": "tirmidhi-al-ilal-as-saghir",
+   "title": "كِتَابُ الْعِلَلِ",
+   "author": "الإمام الترمذي",
+   "source": [
+    "https://shamela.ws/book/642"
+   ]
+  },
+  {
+   "slug": "tahawi-hadith-abi-jafar",
+   "title": "حَدِيثُ أَبِي جَعْفَرٍ الطَّحَاوِيِّ",
+   "author": "الإمام أبو جعفر الطحاوي",
+   "source": [
+    "https://shamela.ws/book/30526"
+   ]
+  },
+  {
+   "slug": "nasai-majlisan-min-imla",
+   "title": "جُزْءٌ فِيهِ مَجْلِسَانِ مِنْ إِمْلَاءِ النَّسَائِيِّ",
+   "author": "الإمام النسائي",
+   "source": [
+    "https://shamela.ws/book/8225"
+   ]
+  },
+  {
+   "slug": "said-ibn-mansur-as-sunan",
+   "title": "السُّنَنُ (مِنَ الْفَرَائِضِ إِلَى الْجِهَادِ)",
+   "author": "الإمام سعيد بن منصور",
+   "source": [
+    "https://shamela.ws/book/13122"
+   ]
+  },
+  {
+   "slug": "dhahabi-ad-dinar",
+   "title": "الدِّينَارُ مِنْ حَدِيثِ الْمَشَايِخِ الْكِبَارِ",
+   "author": "الإمام شمس الدين الذهبي",
+   "source": [
+    "https://shamela.ws/book/5688"
+   ]
+  },
+  {
+   "slug": "dhahabi-al-mujam-al-mukhtass",
+   "title": "الْمُعْجَمُ الْمُخْتَصُّ بِالْمُحَدِّثِينَ",
+   "author": "الإمام شمس الدين الذهبي",
+   "source": [
+    "https://shamela.ws/book/9869"
+   ]
+  },
+  {
+   "slug": "dhahabi-manaqib-abi-hanifah",
+   "title": "مَنَاقِبُ الْإِمَامِ أَبِي حَنِيفَةَ وَصَاحِبَيْهِ",
+   "author": "الإمام شمس الدين الذهبي",
+   "source": [
+    "https://shamela.ws/book/10461"
+   ]
+  },
+  {
+   "slug": "dhahabi-mawduat-al-mustadrak",
+   "title": "مَوْضُوعَاتُ الْمُسْتَدْرَكِ",
+   "author": "الإمام شمس الدين الذهبي",
+   "source": [
+    "https://shamela.ws/book/30341"
+   ]
+  },
+  {
+   "slug": "abd-ar-razzaq-al-amali",
+   "title": "الْأَمَالِي فِي آثَارِ الصَّحَابَةِ",
+   "author": "الحافظ عبد الرزاق الصنعاني",
+   "source": [
+    "https://shamela.ws/book/25782"
+   ]
+  },
+  {
+   "slug": "abd-al-ghani-fadail-umar",
+   "title": "الثَّانِي مِنْ فَضَائِلِ عُمَرَ بْنِ الْخَطَّابِ",
+   "author": "الحافظ عبد الغني المقدسي",
+   "source": [
+    "https://shamela.ws/book/30266"
+   ]
+  },
+  {
+   "slug": "abd-al-ghani-al-misbah",
+   "title": "الْمِصْبَاحُ فِي عُيُونِ الصِّحَاحِ",
+   "author": "الحافظ عبد الغني المقدسي",
+   "source": [
+    "https://shamela.ws/book/29794"
+   ]
+  },
+  {
+   "slug": "abd-al-ghani-tahrim-al-qatl",
+   "title": "تَحْرِيمُ الْقَتْلِ وَتَعْظِيمُهُ",
+   "author": "الحافظ عبد الغني المقدسي",
+   "source": [
+    "https://shamela.ws/book/9390"
+   ]
+  },
+  {
+   "slug": "abd-al-ghani-zawaj-abi-al-as",
+   "title": "زَوَاجُ أَبِي الْعَاصِ بْنِ الرَّبِيعِ بِزَيْنَبَ",
+   "author": "الحافظ عبد الغني المقدسي",
+   "source": [
+    "https://shamela.ws/book/30314"
+   ]
+  },
+  {
+   "slug": "abd-al-ghani-fadail-ramadan",
+   "title": "فَضَائِلُ شَهْرِ رَمَضَانَ",
+   "author": "الحافظ عبد الغني المقدسي",
+   "source": [
+    "https://shamela.ws/book/9561"
+   ]
+  },
+  {
+   "slug": "abd-al-ghani-nihayat-al-murad",
+   "title": "نِهَايَةُ الْمُرَادِ مِنْ كَلَامِ خَيْرِ الْعِبَادِ",
+   "author": "الحافظ عبد الغني المقدسي",
+   "source": [
+    "https://shamela.ws/book/38202"
+   ]
+  },
+  {
+   "slug": "shinqiti-daf-iham-al-idtirab",
+   "title": "دَفْعُ إِيهَامِ الِاضْطِرَابِ عَنْ آيَاتِ الْكِتَابِ",
+   "author": "الشيخ محمد الأمين الشنقيطي",
+   "source": [
+    "https://shamela.ws/book/18007"
+   ]
+  },
+  {
+   "slug": "waki-az-zuhd",
+   "title": "الزُّهْدُ",
+   "author": "الإمام وكيع بن الجراح",
+   "source": [
+    "https://shamela.ws/book/21545"
+   ]
+  },
+  {
+   "slug": "waki-nuskhat-waki-an-al-amash",
+   "title": "نُسْخَةُ وَكِيعٍ عَنِ الْأَعْمَشِ",
+   "author": "الإمام وكيع بن الجراح",
+   "source": [
+    "https://shamela.ws/book/23118"
+   ]
   }
  ]
 }
