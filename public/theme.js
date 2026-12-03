@@ -23,11 +23,13 @@
     }
     if (localStorage.getItem('dev') === '1') root.dataset.dev = '1';
   } catch (e) {}
-  // Saved reading font scale (reader.js) and reading font: applied before paint so there is no layout jump.
+  // Saved reading font scale (reader.js), site-wide font scale (#fsize), and reading font: applied before paint so there is no layout jump.
   var FONTS = { amiri: 1, zar: 1, uthman: 1, kitab: 1, scheherazade: 1 };
   try {
     var fs = parseFloat(localStorage.getItem('fs'));
     if (fs >= 0.8 && fs <= 2.25) root.style.setProperty('--fs', String(fs));
+    var uifs = parseFloat(localStorage.getItem('uifs'));
+    if (uifs >= 0.8 && uifs <= 1.6) root.style.setProperty('--uifs', String(uifs));
     var sf = localStorage.getItem('font');
     if (sf && FONTS[sf]) root.dataset.font = sf;
   } catch (e) {}
@@ -83,6 +85,31 @@
       document.dispatchEvent(new CustomEvent('km:aview', { detail: v }));
     });
     if (aviews.length) markA();
+    var tr = function (k, fb) {
+      if (window.KM_I18N && window.KM_I18N.t) {
+        var v = window.KM_I18N.t(k);
+        if (v && v !== k) return v;
+      }
+      return fb;
+    };
+    var anchorPara = function () {
+      var art = document.querySelector('article.text');
+      if (!art || art.getBoundingClientRect().top > 0) return null;
+      var ps = art.querySelectorAll(':scope > p, :scope > h2, :scope > h3');
+      var lo = 0, hi = ps.length - 1;
+      if (hi < 0) return null;
+      while (lo < hi) {
+        var mid = (lo + hi) >> 1;
+        if (ps[mid].getBoundingClientRect().bottom > 1) hi = mid; else lo = mid + 1;
+      }
+      var r = ps[lo].getBoundingClientRect();
+      return { el: ps[lo], f: r.height ? Math.max(0, Math.min(1, -r.top / r.height)) : 0 };
+    };
+    var restoreAnchor = function (anc) {
+      if (!anc) return;
+      var r = anc.el.getBoundingClientRect();
+      window.scrollTo(0, window.scrollY + r.top + r.height * anc.f);
+    };
     var fbtn = document.getElementById('font');
     if (fbtn) {
       var FONT_LIST = [
@@ -94,13 +121,6 @@
         ['scheherazade', 'النَّسْخُ التَّقْلِيدِيُّ', 'طِرَازُ شَهْرَزَادَ التُّرَاثِيُّ', 'font_scheherazade', 'font_scheherazade_sub']
       ];
       var SAMPLE = 'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ';
-      var tr = function (k, fb) {
-        if (window.KM_I18N && window.KM_I18N.t) {
-          var v = window.KM_I18N.t(k);
-          if (v && v !== k) return v;
-        }
-        return fb;
-      };
       var curFont = function () { return root.dataset.font || 'lotus'; };
       var fontInfo = function (id) {
         for (var j = 0; j < FONT_LIST.length; j++) if (FONT_LIST[j][0] === id) return FONT_LIST[j];
@@ -117,24 +137,6 @@
         fbtn.setAttribute('aria-expanded', String(!!fpop));
         fbtn.setAttribute('aria-label', lbl);
         fbtn.title = lbl;
-      };
-      var anchorPara = function () {
-        var art = document.querySelector('article.text');
-        if (!art || art.getBoundingClientRect().top > 0) return null;
-        var ps = art.querySelectorAll(':scope > p, :scope > h2, :scope > h3');
-        var lo = 0, hi = ps.length - 1;
-        if (hi < 0) return null;
-        while (lo < hi) {
-          var mid = (lo + hi) >> 1;
-          if (ps[mid].getBoundingClientRect().bottom > 1) hi = mid; else lo = mid + 1;
-        }
-        var r = ps[lo].getBoundingClientRect();
-        return { el: ps[lo], f: r.height ? Math.max(0, Math.min(1, -r.top / r.height)) : 0 };
-      };
-      var restoreAnchor = function (anc) {
-        if (!anc) return;
-        var r = anc.el.getBoundingClientRect();
-        window.scrollTo(0, window.scrollY + r.top + r.height * anc.f);
       };
       var closeFontPop = function (refocus) {
         if (!fpop) return;
@@ -224,6 +226,169 @@
       document.addEventListener('km:lang', function () { syncFont(); if (fpop) { closeFontPop(false); openFontPop(); } });
       document.addEventListener('click', function (e) { if (fpop && !fpop.contains(e.target) && e.target !== fbtn) closeFontPop(false); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && fpop) closeFontPop(true); });
+    }
+    var sbtn = document.getElementById('fsize');
+    if (sbtn) {
+      var UI_STEPS = [0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6];
+      var UI_PRESETS = [
+        [0.9, 'fsize_sm', 'صَغِيرٌ'],
+        [1, 'fsize_md', 'عَادِيٌّ'],
+        [1.2, 'fsize_lg', 'كَبِيرٌ'],
+        [1.4, 'fsize_xl', 'كَبِيرٌ جِدًّا']
+      ];
+      var AR_DIG = '٠١٢٣٤٥٦٧٨٩';
+      var fmtPct = function (v) {
+        var n = Math.round(v * 100);
+        var lang = (window.KM_I18N && window.KM_I18N.lang) ? window.KM_I18N.lang() : 'ar';
+        if (lang === 'ar') return String(n).replace(/[0-9]/g, function (d) { return AR_DIG[d]; }) + '٪';
+        return n + '%';
+      };
+      var curUiScale = function () {
+        var v = parseFloat(root.style.getPropertyValue('--uifs'));
+        return (v >= 0.8 && v <= 1.6) ? v : 1;
+      };
+      var uiStepIdx = function (v) {
+        var best = 2, diff = 9;
+        for (var j = 0; j < UI_STEPS.length; j++) {
+          var d = Math.abs(UI_STEPS[j] - v);
+          if (d < diff) { diff = d; best = j; }
+        }
+        return best;
+      };
+      var spop = null;
+      var sDec = null, sInc = null, sVal = null, sRange = null, sPreBtns = [];
+      var syncSizeBtn = function () {
+        var v = curUiScale();
+        var lbl = tr('fsize_prefix', 'حَجْمُ الْخَطِّ') + ': ' + fmtPct(v);
+        sbtn.textContent = tr('fsize_badge', 'أ±');
+        sbtn.setAttribute('aria-pressed', String(Math.abs(v - 1) > 0.001));
+        sbtn.setAttribute('aria-haspopup', 'dialog');
+        sbtn.setAttribute('aria-expanded', String(!!spop));
+        sbtn.setAttribute('aria-label', lbl);
+        sbtn.title = lbl;
+      };
+      var syncSizePop = function () {
+        if (!spop) return;
+        var v = curUiScale();
+        var idx = uiStepIdx(v);
+        if (sDec) sDec.disabled = idx <= 0;
+        if (sInc) sInc.disabled = idx >= UI_STEPS.length - 1;
+        if (sVal) {
+          sVal.textContent = fmtPct(v);
+          sVal.disabled = Math.abs(v - 1) <= 0.001;
+        }
+        if (sRange) sRange.value = String(idx);
+        for (var j = 0; j < sPreBtns.length; j++) {
+          var pv = parseFloat(sPreBtns[j].dataset.v);
+          sPreBtns[j].setAttribute('aria-pressed', String(Math.abs(v - pv) <= 0.001));
+        }
+      };
+      var setUiScale = function (v) {
+        v = Math.max(UI_STEPS[0], Math.min(UI_STEPS[UI_STEPS.length - 1], Math.round(v * 100) / 100));
+        var anc = anchorPara();
+        if (Math.abs(v - 1) <= 0.001) {
+          root.style.removeProperty('--uifs');
+          try { localStorage.removeItem('uifs'); } catch (e) {}
+        } else {
+          root.style.setProperty('--uifs', String(v));
+          try { localStorage.setItem('uifs', String(v)); } catch (e) {}
+        }
+        syncSizeBtn();
+        syncSizePop();
+        document.dispatchEvent(new CustomEvent('km:uifs', { detail: curUiScale() }));
+        restoreAnchor(anc);
+      };
+      var closeSizePop = function (refocus) {
+        if (!spop) return;
+        spop.remove();
+        spop = null;
+        sDec = sInc = sVal = sRange = null;
+        sPreBtns = [];
+        sbtn.setAttribute('aria-expanded', 'false');
+        if (refocus) sbtn.focus();
+      };
+      var openSizePop = function () {
+        document.dispatchEvent(new CustomEvent('km:pop', { detail: 'fsize' }));
+        spop = document.createElement('div');
+        spop.id = 'size-pop';
+        spop.setAttribute('role', 'dialog');
+        spop.setAttribute('aria-label', tr('fsize_menu', 'حَجْمُ الْخَطِّ'));
+        var hdr = document.createElement('div');
+        hdr.className = 'sp-hdr';
+        hdr.textContent = tr('fsize_menu', 'حَجْمُ الْخَطِّ');
+        spop.appendChild(hdr);
+        var row = document.createElement('div');
+        row.className = 'sp-row';
+        sInc = document.createElement('button');
+        sInc.type = 'button';
+        sInc.className = 'sp-step';
+        sInc.textContent = tr('fsize_inc_btn', 'أ+');
+        sInc.setAttribute('aria-label', tr('fsize_inc', 'تَكْبِيرُ الْخَطِّ'));
+        sInc.title = tr('fsize_inc', 'تَكْبِيرُ الْخَطِّ');
+        sInc.addEventListener('click', function () {
+          var i = uiStepIdx(curUiScale());
+          if (i < UI_STEPS.length - 1) setUiScale(UI_STEPS[i + 1]);
+        });
+        sVal = document.createElement('button');
+        sVal.type = 'button';
+        sVal.className = 'sp-val';
+        sVal.setAttribute('aria-label', tr('fsize_reset', 'إِعَادَةُ الْحَجْمِ الِافْتِرَاضِيِّ'));
+        sVal.title = tr('fsize_reset', 'إِعَادَةُ الْحَجْمِ الِافْتِرَاضِيِّ');
+        sVal.addEventListener('click', function () { setUiScale(1); });
+        sDec = document.createElement('button');
+        sDec.type = 'button';
+        sDec.className = 'sp-step';
+        sDec.textContent = tr('fsize_dec_btn', 'أ−');
+        sDec.setAttribute('aria-label', tr('fsize_dec', 'تَصْغِيرُ الْخَطِّ'));
+        sDec.title = tr('fsize_dec', 'تَصْغِيرُ الْخَطِّ');
+        sDec.addEventListener('click', function () {
+          var i = uiStepIdx(curUiScale());
+          if (i > 0) setUiScale(UI_STEPS[i - 1]);
+        });
+        row.appendChild(sDec);
+        row.appendChild(sVal);
+        row.appendChild(sInc);
+        spop.appendChild(row);
+        sRange = document.createElement('input');
+        sRange.type = 'range';
+        sRange.className = 'sp-range';
+        sRange.min = '0';
+        sRange.max = String(UI_STEPS.length - 1);
+        sRange.step = '1';
+        sRange.setAttribute('aria-label', tr('fsize_menu', 'حَجْمُ الْخَطِّ'));
+        sRange.addEventListener('input', function () {
+          var idx = parseInt(sRange.value, 10);
+          if (idx >= 0 && idx < UI_STEPS.length) setUiScale(UI_STEPS[idx]);
+        });
+        spop.appendChild(sRange);
+        var pres = document.createElement('div');
+        pres.className = 'sp-presets';
+        sPreBtns = [];
+        UI_PRESETS.forEach(function (p) {
+          var pb = document.createElement('button');
+          pb.type = 'button';
+          pb.className = 'sp-pre';
+          pb.dataset.v = String(p[0]);
+          pb.textContent = tr(p[1], p[2]);
+          pb.addEventListener('click', function () { setUiScale(p[0]); });
+          sPreBtns.push(pb);
+          pres.appendChild(pb);
+        });
+        spop.appendChild(pres);
+        sbtn.parentNode.appendChild(spop);
+        sbtn.setAttribute('aria-expanded', 'true');
+        syncSizePop();
+        sInc.focus();
+      };
+      syncSizeBtn();
+      sbtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (spop) closeSizePop(false); else openSizePop();
+      });
+      document.addEventListener('km:pop', function (e) { if (e.detail !== 'fsize') closeSizePop(false); });
+      document.addEventListener('km:lang', function () { syncSizeBtn(); if (spop) { closeSizePop(false); openSizePop(); } });
+      document.addEventListener('click', function (e) { if (spop && !spop.contains(e.target) && e.target !== sbtn) closeSizePop(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && spop) closeSizePop(true); });
     }
     var btn = document.getElementById('theme');
     if (!btn) return;

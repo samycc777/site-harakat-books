@@ -87,6 +87,8 @@ THEME_BTN = (
     f'<button id="theme" type="button" aria-label="الوضع الليلي" title="الوضع الليلي">{MOON}{SUN}</button>'
     # reading font picker (public/theme.js): opens #font-pop menu of Arabic reading fonts
     '<button id="font" type="button" aria-label="اخْتَرِ الْخَطَّ" title="اخْتَرِ الْخَطَّ" aria-haspopup="menu" aria-expanded="false" aria-pressed="false">خط</button>'
+    # site-wide font size control (public/theme.js): opens #size-pop popover to scale website text size
+    '<button id="fsize" type="button" aria-label="حَجْمُ الْخَطِّ" title="حَجْمُ الْخَطِّ" aria-haspopup="dialog" aria-expanded="false" aria-pressed="false">أ±</button>'
     # UI language toggle (public/i18n.js): switches interface chrome AR / EN / FR (book texts stay 100% Arabic)
     '<button id="lang" type="button" aria-label="تغيير لغة الواجهة (AR / EN / FR)" title="تغيير لغة الواجهة (AR / EN / FR)" aria-pressed="false">ع</button>'
     # offline library manager (public/offline.js): PWA Cache API or native Android APK offline storage
