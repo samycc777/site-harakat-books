@@ -37,9 +37,9 @@
   var syncNativeTheme = function (dark) {
     try {
       var classic = root.dataset.look === 'classic';
-      var bg = dark ? (classic ? '#161412' : '#080e1a') : (classic ? '#faf6ee' : '#f4efe6');
+      var bg = dark ? (classic ? '#161412' : '#151412') : (classic ? '#faf6ee' : '#f6f2ea');
       var mc = document.querySelector('meta[name="theme-color"]');
-      if (mc) mc.setAttribute('content', dark ? '#080e1a' : '#124e4a');
+      if (mc) mc.setAttribute('content', dark ? '#151412' : '#f6f2ea');
       if (window.MashkulaNative && window.MashkulaNative.setThemeColor) {
         window.MashkulaNative.setThemeColor(bg, !!dark);
       }
@@ -394,12 +394,13 @@
     if (!btn) return;
     var syncTheme = function () {
       var dark = root.dataset.theme === 'dark';
-      var lbl = dark ? 'الوضع النهاري' : 'الوضع الليلي';
+      var lbl = dark ? tr('theme_light', 'الْوَضْعُ النَّهَارِيُّ') : tr('theme_dark', 'الْوَضْعُ اللَّيْلِيُّ');
       btn.setAttribute('aria-pressed', String(dark));
       btn.setAttribute('aria-label', lbl);
       btn.title = lbl;
     };
     syncTheme();
+    document.addEventListener('km:lang', syncTheme);
     btn.addEventListener('click', function () {
       var dark = root.dataset.theme !== 'dark';
       applyTheme(dark);

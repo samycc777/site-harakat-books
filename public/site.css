@@ -411,172 +411,183 @@ section.v-author,section.v-science{content-visibility:auto;contain-intrinsic-siz
 /* Author page kind chips */
 nav.authors.kinds{display:flex;flex-wrap:wrap;justify-content:center;overflow:visible;margin:.7rem 0 .9rem;padding:0}
 
-/* ===== Scholarly Paper & Midnight Sapphire Look (Default for everyone; ?look=classic keeps Bilal's classic look above) ===== */
+/* ===== Editorial Paper & Warm Ink Look (Default for everyone; ?look=classic keeps Bilal's classic look above) ===== */
 :root:not([data-look=classic]){
- --bg:#f4efe6;--page:#fbf9f4;--card:#fffdf9;
- --ink:#1d1a16;--heading:#16120e;--brown:#124e4a;--brown2:#0c3835;--muted:#665e53;
- --line:#e4dccd;--edge:#cfc3ae;--accent:#124e4a;--gold:#9a6b2f;--hover:#efe8da;--tint:#e6f0ee;--track-bg:#ebe3d3;
- --btn:#124e4a;--btn2:#0c3835;--btn-ink:#fbf9f4;
- --quran:#176b4b;--ex-ok:#177245;--ex-bad:#b83227;
- --shadow-xs:0 1px 2px rgba(28,22,14,.05);
- --shadow-sm:0 2px 8px rgba(28,22,14,.06);
- --shadow-md:0 8px 24px rgba(28,22,14,.09);
- --shadow-lg:0 16px 40px rgba(28,22,14,.14)
+ --font-ui:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Arabic",Roboto,sans-serif;
+ --bg:#f6f2ea;--page:#faf8f3;--card:#fffefb;
+ --ink:#1c1915;--heading:#13110d;--brown:#124e4a;--brown2:#0b3835;--muted:#6e665a;
+ --line:#e4ddd0;--edge:#cdc3b1;--accent:#124e4a;--gold:#8d6732;--hover:#ede7db;--tint:#e8f0ee;--track-bg:#ebe5d8;
+ --btn:#124e4a;--btn2:#0b3835;--btn-ink:#faf8f3;
+ --quran:#176647;--ex-ok:#177245;--ex-bad:#b83227;
+ --shadow-xs:0 1px 2px rgba(24,18,10,.04);
+ --shadow-sm:0 2px 6px rgba(24,18,10,.06);
+ --shadow-md:0 8px 22px rgba(24,18,10,.09);
+ --shadow-lg:0 14px 34px rgba(24,18,10,.14)
 }
 :root[data-theme=dark]:not([data-look=classic]){
- --bg:#080e1a;--page:#0a101d;--card:#10192b;
- --ink:#e8edf5;--heading:#f8fafc;--brown:#67b8d6;--brown2:#94d2e8;--muted:#8b9bb4;
- --line:#1d2a42;--edge:#2c3f60;--accent:#67b8d6;--gold:#e5c07b;--hover:#17233a;--tint:rgba(103,184,214,.13);--track-bg:#121c30;
- --btn:#67b8d6;--btn2:#8bcce4;--btn-ink:#080e1a;
- --quran:#7dd3a8;--ex-ok:#5fd08c;--ex-bad:#f07272;
- --shadow-xs:0 1px 2px rgba(0,0,0,.28);
- --shadow-sm:0 3px 10px rgba(0,0,0,.32);
- --shadow-md:0 10px 28px rgba(0,0,0,.44);
- --shadow-lg:0 18px 46px rgba(0,0,0,.58)
+ --bg:#151412;--page:#181614;--card:#1f1d1a;
+ --ink:#e5dfd5;--heading:#f3eee6;--brown:#c9a66b;--brown2:#dcbe88;--muted:#989083;
+ --line:#2b2722;--edge:#3e3830;--accent:#c9a66b;--gold:#b48e54;--hover:#25221e;--tint:rgba(201,166,107,.12);--track-bg:#1c1a17;
+ --btn:#c9a66b;--btn2:#dcbe88;--btn-ink:#161411;
+ --quran:#82b895;--ex-ok:#6cbf88;--ex-bad:#e0756b;
+ --shadow-xs:0 1px 2px rgba(0,0,0,.22);
+ --shadow-sm:0 2px 8px rgba(0,0,0,.28);
+ --shadow-md:0 8px 24px rgba(0,0,0,.38);
+ --shadow-lg:0 14px 36px rgba(0,0,0,.52)
 }
-/* Modern layout & container rhythm */
-:root:not([data-look=classic]) body{font-size:1.28rem;line-height:2;background-image:radial-gradient(circle at 50% 0,color-mix(in srgb,var(--accent) 5%,transparent),transparent 42rem)}
-:root[data-theme=dark]:not([data-look=classic]) body{background-image:radial-gradient(circle at 50% 0,rgba(103,184,214,.08),transparent 40rem)}
+/* Editorial layout & container rhythm */
+:root:not([data-look=classic]) body{font-size:1.25rem;line-height:2;background:var(--bg);background-image:none}
 :root:not([data-look=classic]) body:has(main.read){background:var(--page);background-image:none}
-:root:not([data-look=classic]) main{max-width:980px;margin:0 auto;padding:1.2rem clamp(1rem,3vw,2rem) 5rem;background:transparent}
-:root:not([data-look=classic]) main.read{max-width:none;margin:0;padding:1rem clamp(1rem,4vw,3.5rem) 5rem;background:var(--page)}
+:root:not([data-look=classic]) main{max-width:960px;margin:0 auto;padding:1rem clamp(1rem,3.5vw,2rem) 5rem;background:transparent}
+:root:not([data-look=classic]) main.read{max-width:56rem;margin:0 auto;padding:.85rem clamp(1rem,4vw,2.5rem) 5rem;background:var(--page)}
 
-/* Modern top bar & framed bookplate hero */
-:root:not([data-look=classic]) header.topbar{padding:.25rem 0 .95rem;margin-bottom:1.75rem;border-bottom:1px solid var(--line)}
-:root:not([data-look=classic]) .home{padding:.34rem .95rem .34rem 1.05rem;border-radius:999px;color:var(--heading);border:1px solid transparent;font-size:1.18rem;line-height:1.65;transition:background .15s,border-color .15s,color .15s}
-:root:not([data-look=classic]) .home-ico{color:var(--muted);transition:transform .15s,color .15s}
-:root:not([data-look=classic]) .home:hover,:root:not([data-look=classic]) .home:focus-visible{text-decoration:none;background:var(--card);border-color:var(--line);color:var(--accent)}
+/* Flat editorial top bar & masthead */
+:root:not([data-look=classic]) header.topbar{padding:.25rem 0 .85rem;margin-bottom:1.65rem;border-bottom:1px solid var(--line)}
+:root:not([data-look=classic]) .home{padding:.25rem 0;border-radius:0;color:var(--muted);border:0;font-family:var(--font-ui);font-size:.94rem;font-weight:600;line-height:1.5;transition:color .14s}
+:root:not([data-look=classic]) .home-ico{color:var(--muted);transition:transform .14s,color .14s}
+:root:not([data-look=classic]) .home:hover,:root:not([data-look=classic]) .home:focus-visible{text-decoration:none;background:transparent;color:var(--heading)}
 :root:not([data-look=classic]) .home:hover .home-ico{transform:translateX(2px);color:var(--accent)}
-:root:not([data-look=classic]) #theme,:root:not([data-look=classic]) #font,:root:not([data-look=classic]) #fsize,:root:not([data-look=classic]) #lang,:root:not([data-look=classic]) #acct,:root:not([data-look=classic]) #offline-btn{width:41px;height:41px;border-color:var(--line);background:var(--bg);color:var(--ink);box-shadow:var(--shadow-xs)}
-:root:not([data-look=classic]) header.topbar #theme,:root:not([data-look=classic]) header.topbar #font,:root:not([data-look=classic]) header.topbar #fsize,:root:not([data-look=classic]) header.topbar #lang,:root:not([data-look=classic]) header.topbar #acct,:root:not([data-look=classic]) header.topbar #offline-btn{background:var(--card)}
-:root:not([data-look=classic]) #theme:hover,:root:not([data-look=classic]) #theme:focus-visible,:root:not([data-look=classic]) #font:hover,:root:not([data-look=classic]) #font:focus-visible,:root:not([data-look=classic]) #fsize:hover,:root:not([data-look=classic]) #fsize:focus-visible,:root:not([data-look=classic]) #lang:hover,:root:not([data-look=classic]) #lang:focus-visible,:root:not([data-look=classic]) #acct:hover,:root:not([data-look=classic]) #acct:focus-visible,:root:not([data-look=classic]) #offline-btn:hover,:root:not([data-look=classic]) #offline-btn:focus-visible{background:var(--hover);border-color:color-mix(in srgb,var(--accent) 45%,var(--edge));color:var(--accent)}
-:root:not([data-look=classic]) #font[aria-pressed=true],:root:not([data-look=classic]) #fsize[aria-pressed=true],:root:not([data-look=classic]) #lang[aria-pressed=true]{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
-:root:not([data-look=classic]) #font[aria-pressed=true]:hover,:root:not([data-look=classic]) #font[aria-pressed=true]:focus-visible,:root:not([data-look=classic]) #fsize[aria-pressed=true]:hover,:root:not([data-look=classic]) #fsize[aria-pressed=true]:focus-visible,:root:not([data-look=classic]) #lang[aria-pressed=true]:hover,:root:not([data-look=classic]) #lang[aria-pressed=true]:focus-visible{background:var(--btn2);border-color:var(--btn2);color:var(--btn-ink)}
 
-:root:not([data-look=classic]) header.hero{background:radial-gradient(circle at 50% 0,color-mix(in srgb,var(--gold) 10%,transparent),transparent 72%),var(--card);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:18px;padding:.85rem 1.25rem 1.35rem;margin-bottom:1.15rem;box-shadow:var(--shadow-sm)}
-:root:not([data-look=classic]) header.hero .top-actions{width:100%;justify-content:flex-end;padding-bottom:.75rem;margin-bottom:.35rem;border-bottom:1px solid color-mix(in srgb,var(--line) 80%,transparent)}
-:root:not([data-look=classic]) h1{color:var(--heading);font-size:clamp(2.15rem,4.2vw,2.9rem);font-weight:700;line-height:1.5;margin:.4rem 0 1.1rem;letter-spacing:-.01em}
-:root:not([data-look=classic]) header.hero h1{display:inline-flex;align-items:center;justify-content:center;gap:.75rem;margin:.55rem 0 .35rem;font-size:clamp(2.25rem,4.5vw,3.1rem);line-height:1.45}
-:root:not([data-look=classic]) header.hero h1::before,:root:not([data-look=classic]) header.hero h1::after{content:"";width:clamp(1.4rem,4vw,3.2rem);height:1.5px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.85}
-:root:not([data-look=classic]) .quick-links{margin:.65rem 0 0;gap:.6rem}
+/* Unified quiet utility buttons across hero and topbar */
+:root:not([data-look=classic]) .top-actions{gap:4px}
+:root:not([data-look=classic]) #theme,:root:not([data-look=classic]) #font,:root:not([data-look=classic]) #fsize,:root:not([data-look=classic]) #lang,:root:not([data-look=classic]) #acct,:root:not([data-look=classic]) #offline-btn,
+:root:not([data-look=classic]) header.topbar #theme,:root:not([data-look=classic]) header.topbar #font,:root:not([data-look=classic]) header.topbar #fsize,:root:not([data-look=classic]) header.topbar #lang,:root:not([data-look=classic]) header.topbar #acct,:root:not([data-look=classic]) header.topbar #offline-btn{width:36px;height:36px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--muted);box-shadow:none;font-family:var(--font-ui);font-size:13px;font-weight:600;letter-spacing:.01em;transition:background .14s,border-color .14s,color .14s}
+:root:not([data-look=classic]) #font,:root:not([data-look=classic]) header.topbar #font{font-family:var(--font);font-size:15px;font-weight:700}
+:root:not([data-look=classic]) #theme svg,:root:not([data-look=classic]) #acct svg,:root:not([data-look=classic]) #offline-btn svg{width:18px;height:18px}
+:root:not([data-look=classic]) #theme:hover,:root:not([data-look=classic]) #theme:focus-visible,:root:not([data-look=classic]) #font:hover,:root:not([data-look=classic]) #font:focus-visible,:root:not([data-look=classic]) #fsize:hover,:root:not([data-look=classic]) #fsize:focus-visible,:root:not([data-look=classic]) #lang:hover,:root:not([data-look=classic]) #lang:focus-visible,:root:not([data-look=classic]) #acct:hover,:root:not([data-look=classic]) #acct:focus-visible,:root:not([data-look=classic]) #offline-btn:hover,:root:not([data-look=classic]) #offline-btn:focus-visible,
+:root:not([data-look=classic]) header.topbar #theme:hover,:root:not([data-look=classic]) header.topbar #theme:focus-visible,:root:not([data-look=classic]) header.topbar #font:hover,:root:not([data-look=classic]) header.topbar #font:focus-visible,:root:not([data-look=classic]) header.topbar #fsize:hover,:root:not([data-look=classic]) header.topbar #fsize:focus-visible,:root:not([data-look=classic]) header.topbar #lang:hover,:root:not([data-look=classic]) header.topbar #lang:focus-visible,:root:not([data-look=classic]) header.topbar #acct:hover,:root:not([data-look=classic]) header.topbar #acct:focus-visible,:root:not([data-look=classic]) header.topbar #offline-btn:hover,:root:not([data-look=classic]) header.topbar #offline-btn:focus-visible{background:var(--hover);border-color:var(--line);color:var(--heading)}
+:root:not([data-look=classic]) #font[aria-pressed=true],:root:not([data-look=classic]) #fsize[aria-pressed=true],:root:not([data-look=classic]) #lang[aria-pressed=true],
+:root:not([data-look=classic]) #font[aria-expanded=true],:root:not([data-look=classic]) #fsize[aria-expanded=true],
+:root:not([data-look=classic]) header.topbar #font[aria-pressed=true],:root:not([data-look=classic]) header.topbar #fsize[aria-pressed=true],:root:not([data-look=classic]) header.topbar #lang[aria-pressed=true],
+:root:not([data-look=classic]) header.topbar #font[aria-expanded=true],:root:not([data-look=classic]) header.topbar #fsize[aria-expanded=true]{background:var(--tint);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 30%,transparent)}
+:root:not([data-look=classic]) #font[aria-pressed=true]:hover,:root:not([data-look=classic]) #font[aria-pressed=true]:focus-visible,:root:not([data-look=classic]) #fsize[aria-pressed=true]:hover,:root:not([data-look=classic]) #fsize[aria-pressed=true]:focus-visible,:root:not([data-look=classic]) #lang[aria-pressed=true]:hover,:root:not([data-look=classic]) #lang[aria-pressed=true]:focus-visible,
+:root:not([data-look=classic]) header.topbar #font[aria-pressed=true]:hover,:root:not([data-look=classic]) header.topbar #font[aria-pressed=true]:focus-visible,:root:not([data-look=classic]) header.topbar #fsize[aria-pressed=true]:hover,:root:not([data-look=classic]) header.topbar #fsize[aria-pressed=true]:focus-visible,:root:not([data-look=classic]) header.topbar #lang[aria-pressed=true]:hover,:root:not([data-look=classic]) header.topbar #lang[aria-pressed=true]:focus-visible{background:color-mix(in srgb,var(--accent) 18%,transparent);border-color:color-mix(in srgb,var(--accent) 45%,transparent);color:var(--accent)}
+
+:root:not([data-look=classic]) header.hero{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.65rem 1.25rem;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:.55rem 0 1.05rem;margin-bottom:1.25rem;box-shadow:none}
+:root:not([data-look=classic]) header.hero .top-actions{width:auto;align-self:center;padding:0;margin:0;border:0}
+:root:not([data-look=classic]) h1{color:var(--heading);font-size:clamp(2rem,3.6vw,2.6rem);font-weight:700;line-height:1.5;margin:.35rem 0 1.1rem;letter-spacing:-.01em}
+:root:not([data-look=classic]) header.hero h1{order:-1;display:block;text-align:start;margin:0;font-size:clamp(1.75rem,3vw,2.25rem);line-height:1.45}
+:root:not([data-look=classic]) header.hero h1::before,:root:not([data-look=classic]) header.hero h1::after{content:none;display:none}
+:root:not([data-look=classic]) .quick-links{flex-basis:100%;justify-content:flex-start;margin:.3rem 0 0;gap:.5rem}
 :root:not([data-look=classic]) .quick-links:empty{display:none}
-:root:not([data-look=classic]) a.start{margin:0;font-size:1.15rem;padding:.46rem 1.4rem;line-height:1.75;box-shadow:0 2px 10px color-mix(in srgb,var(--btn) 22%,transparent)}
-:root:not([data-look=classic]) a.start:hover{transform:translateY(-1px);box-shadow:0 6px 18px color-mix(in srgb,var(--btn) 28%,transparent)}
-:root:not([data-look=classic]) a.pill-sub{background:var(--bg);color:var(--heading);border:1px solid var(--edge);font-size:1.08rem;padding:.4rem 1.2rem;box-shadow:var(--shadow-xs)}
-:root:not([data-look=classic]) a.pill-sub:hover,:root:not([data-look=classic]) a.pill-sub:focus-visible{background:var(--tint);border-color:color-mix(in srgb,var(--accent) 45%,var(--line));color:var(--accent);transform:translateY(-1px)}
+:root:not([data-look=classic]) a.start{margin:0;font-family:var(--font-ui);font-size:.9rem;font-weight:600;padding:.42rem 1.1rem;line-height:1.5;border-radius:8px;box-shadow:none}
+:root:not([data-look=classic]) a.start:hover{transform:none;box-shadow:none}
+:root:not([data-look=classic]) a.pill-sub{background:transparent;color:var(--ink);border:1px solid var(--edge);border-radius:7px;font-family:var(--font-ui);font-size:.86rem;font-weight:600;line-height:1.5;padding:.34rem .9rem;box-shadow:none}
+:root:not([data-look=classic]) a.pill-sub:hover,:root:not([data-look=classic]) a.pill-sub:focus-visible{background:var(--hover);border-color:var(--accent);color:var(--accent);transform:none}
 
-/* Modern segmented controls (.controls, .views) */
-:root:not([data-look=classic]) .controls{gap:.6rem .9rem;margin:0 0 .85rem}
-:root:not([data-look=classic]) .views{display:inline-flex;padding:3px;border-radius:13px;background:var(--track-bg);border:1px solid var(--line);gap:2px;box-shadow:inset 0 1px 2px rgba(0,0,0,.04)}
-:root:not([data-look=classic]) .views button{font-size:1.12rem;line-height:1.7;padding:.32rem 1.2rem;border:0;border-radius:10px;background:transparent;color:var(--muted);transition:background .15s,color .15s,box-shadow .15s}
-:root:not([data-look=classic]) .views.harakat button{font-size:1.08rem;padding:.3rem 1.05rem}
+/* Crisp editorial segmented controls (.controls, .views) */
+:root:not([data-look=classic]) .controls{justify-content:space-between;align-items:center;gap:.6rem 1rem;margin:0 0 .85rem}
+:root:not([data-look=classic]) .views{display:inline-flex;padding:3px;border-radius:8px;background:var(--track-bg);border:1px solid var(--line);gap:2px;box-shadow:none}
+:root:not([data-look=classic]) .views button{font-family:var(--font-ui);font-size:.86rem;font-weight:500;line-height:1.5;padding:.32rem .92rem;border:0;border-radius:6px;background:transparent;color:var(--muted);transition:background .12s,color .12s}
+:root:not([data-look=classic]) .views.harakat button{font-size:.86rem;padding:.32rem .85rem}
 :root:not([data-look=classic]) .views button:hover,:root:not([data-look=classic]) .views button:focus-visible{background:transparent;color:var(--heading)}
-:root:not([data-look=classic]) .views button[aria-pressed=true]{background:var(--card);color:var(--accent);font-weight:700;box-shadow:0 1px 4px rgba(15,23,42,.12),0 0 0 1px color-mix(in srgb,var(--accent) 24%,var(--line))}
+:root:not([data-look=classic]) .views button[aria-pressed=true]{background:var(--card);color:var(--heading);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.07),0 0 0 1px var(--line)}
 :root:not([data-look=classic]) main:not(.home-page)>.views.harakat{display:flex;width:fit-content;margin:0 auto 1rem}
 
-/* Modern sticky frosted search bar */
-:root:not([data-look=classic]) .bar{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:.6rem 0 .7rem;margin:0 0 1.15rem;border-bottom:0}
-:root:not([data-look=classic]) .q-ico{inset-inline-start:1.05rem;width:1.25rem;height:1.25rem;color:var(--muted);transition:color .15s}
+/* Flat sticky search bar */
+:root:not([data-look=classic]) .bar{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;padding:.45rem 0 .75rem;margin:0 0 1.25rem;border-bottom:1px solid var(--line)}
+:root:not([data-look=classic]) .q-ico{inset-inline-start:.95rem;width:1.1rem;height:1.1rem;color:var(--muted);transition:color .14s}
 :root:not([data-look=classic]) .search-field:focus-within .q-ico{color:var(--accent)}
-:root:not([data-look=classic]) .bar input{font-size:1.22rem;line-height:1.75;padding:.62rem 3rem;border:1px solid var(--edge);border-radius:14px;background:var(--card);color:var(--ink);box-shadow:var(--shadow-sm);transition:border-color .15s,box-shadow .15s}
-:root:not([data-look=classic]) .bar input::placeholder{color:var(--muted);opacity:.85}
-:root:not([data-look=classic]) .bar input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3.5px color-mix(in srgb,var(--accent) 18%,transparent)}
+:root:not([data-look=classic]) .bar input{font-family:var(--font-ui);font-size:.98rem;line-height:1.6;padding:.56rem 2.75rem;border:1px solid var(--edge);border-radius:8px;background:var(--card);color:var(--ink);box-shadow:none;transition:border-color .14s,box-shadow .14s}
+:root:not([data-look=classic]) .bar input::placeholder{color:var(--muted);opacity:.9}
+:root:not([data-look=classic]) .bar input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 18%,transparent)}
 
-/* Andalusian spotlight cards for «متابعة القراءة» / «أُضيفت حديثًا» / «شُكِّلت حديثًا» */
-:root:not([data-look=classic]) .recents{gap:.7rem;margin:0 0 1.15rem}
-:root:not([data-look=classic]) section.recent{background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 8%,var(--card)),var(--card) 58%);border:1px solid color-mix(in srgb,var(--gold) 28%,var(--line));border-inline-start:3.5px solid var(--gold);border-radius:12px;margin:0 0 .6rem;overflow:hidden;box-shadow:var(--shadow-xs)}
+/* Restrained collapsible notices for «متابعة القراءة» / «أُضيفت حديثًا» / «شُكِّلت حديثًا» */
+:root:not([data-look=classic]) .recents{gap:.65rem;margin:0 0 1.25rem}
+:root:not([data-look=classic]) section.recent{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:0 0 .55rem;overflow:hidden;box-shadow:none}
 :root:not([data-look=classic]) .recents section.recent{margin:0}
-:root:not([data-look=classic]) section.recent summary{padding:.48rem .95rem;transition:background .15s}
-:root:not([data-look=classic]) section.recent summary:hover{background:color-mix(in srgb,var(--gold) 10%,transparent)}
-:root:not([data-look=classic]) section.recent h2{margin:0;padding:0;border:0;font-size:1.02rem;line-height:1.55;font-weight:700;color:var(--heading);text-align:start;display:flex;align-items:center;gap:.45rem}
+:root:not([data-look=classic]) section.recent summary{padding:.52rem .9rem;transition:background .12s}
+:root:not([data-look=classic]) section.recent summary:hover{background:var(--hover)}
+:root:not([data-look=classic]) section.recent h2{margin:0;padding:0;border:0;font-family:var(--font-ui);font-size:.88rem;line-height:1.5;font-weight:600;color:var(--heading);text-align:start;display:flex;align-items:center;gap:.45rem}
 :root:not([data-look=classic]) section.recent h2::before{display:none}
-:root:not([data-look=classic]) section.recent h2 span{font-size:.82em;font-weight:700;color:var(--gold);background:color-mix(in srgb,var(--gold) 13%,transparent);padding:.02rem .55rem;border-radius:999px;opacity:1}
-:root:not([data-look=classic]) section.recent summary h2::after{margin-inline-start:auto;font-size:.85em;color:var(--gold);opacity:.85}
+:root:not([data-look=classic]) section.recent h2 span{font-family:var(--font-ui);font-size:.86em;font-weight:500;color:var(--muted);background:transparent;padding:0;border-radius:0;opacity:1;font-variant-numeric:tabular-nums}
+:root:not([data-look=classic]) section.recent summary h2::after{margin-inline-start:auto;font-size:.8em;color:var(--muted);opacity:.85}
 :root:not([data-look=classic]) section.recent details[open]>ul{border-top:1px solid var(--line);background:var(--card)}
-:root:not([data-look=classic]) section.recent .book{padding:.42rem .85rem;gap:.65rem}
-:root:not([data-look=classic]) section.recent .book h3{font-size:.98rem;line-height:1.55}
-:root:not([data-look=classic]) section.recent .book .meta{font-size:.82rem;line-height:1.4;margin-top:0}
-:root:not([data-look=classic]) section.recent .book .btn{font-size:.8rem;padding:.18rem .64rem;line-height:1.45;border-radius:8px}
+:root:not([data-look=classic]) section.recent .book{padding:.48rem .85rem;gap:.65rem}
+:root:not([data-look=classic]) section.recent .book h3{font-size:1.02rem;line-height:1.6}
+:root:not([data-look=classic]) section.recent .book .meta{font-size:.78rem;line-height:1.45;margin-top:0}
+:root:not([data-look=classic]) section.recent .book .btn{font-size:.76rem;padding:.18rem .58rem;line-height:1.45;border-radius:6px}
 
-/* Structured scholar / science directory cards (replaces dense pill cloud on homepage) */
-:root:not([data-look=classic]) main.home-page>nav.authors{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(17.2rem,100%),1fr));gap:.58rem;margin:1rem 0 2.15rem}
-:root[data-view=science]:not([data-look=classic]) main.home-page>nav.authors{grid-template-columns:repeat(auto-fill,minmax(min(13.125rem,100%),1fr))}
-:root:not([data-look=classic]) main.home-page>nav.authors a{display:flex;align-items:center;justify-content:space-between;gap:.65rem;padding:.56rem .95rem;border-radius:12px;border:1px solid var(--line);border-inline-start:3px solid transparent;background:var(--card);color:var(--ink);font-size:1.12rem;line-height:1.65;white-space:normal;text-align:start;box-shadow:var(--shadow-xs);transition:background .15s,border-color .15s,color .15s,transform .15s,box-shadow .15s}
-:root:not([data-look=classic]) main.home-page>nav.authors a:hover,:root:not([data-look=classic]) main.home-page>nav.authors a:focus-visible{background:var(--hover);border-color:color-mix(in srgb,var(--accent) 42%,var(--line));border-inline-start-color:var(--gold);color:var(--accent);transform:translateY(-1px);box-shadow:var(--shadow-sm)}
-:root:not([data-look=classic]) main.home-page>nav.authors a span{flex:none;display:inline-flex;align-items:center;justify-content:center;padding:.04rem .58rem;border-radius:999px;background:var(--tint);color:var(--accent);font-size:.84em;font-weight:700;line-height:1.5}
-:root:not([data-look=classic]) main.home-page>nav.authors a:hover span{background:var(--btn);color:var(--btn-ink)}
+/* Printed editorial index (fihris) for authors & sciences on homepage */
+:root:not([data-look=classic]) main.home-page>nav.authors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 1.8rem;margin:.25rem 0 2.5rem;padding:0 0 1.25rem;border-bottom:1px solid var(--line)}
+:root[data-view=science]:not([data-look=classic]) main.home-page>nav.authors{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 1.4rem}
+:root:not([data-look=classic]) main.home-page>nav.authors a{display:flex;align-items:baseline;justify-content:space-between;gap:.65rem;padding:.46rem .3rem;border:0;border-bottom:1px solid color-mix(in srgb,var(--line) 72%,transparent);border-radius:0;background:transparent;color:var(--ink);font-size:1.06rem;line-height:1.65;white-space:normal;text-align:start;box-shadow:none;transition:background .12s,color .12s,border-color .12s}
+:root:not([data-look=classic]) main.home-page>nav.authors a:hover,:root:not([data-look=classic]) main.home-page>nav.authors a:focus-visible{background:var(--hover);border-bottom-color:var(--edge);color:var(--accent);transform:none;box-shadow:none}
+:root:not([data-look=classic]) main.home-page>nav.authors a span{flex:none;display:inline;padding:0;border-radius:0;background:transparent;color:var(--muted);font-family:var(--font-ui);font-size:.8rem;font-weight:500;line-height:1.4;font-variant-numeric:tabular-nums}
+:root:not([data-look=classic]) main.home-page>nav.authors a:hover span{background:transparent;color:var(--accent)}
 
-/* Secondary author / kind jump chips on subpages */
-:root:not([data-look=classic]) nav.authors{gap:.5rem;justify-content:center;margin:1.1rem 0 2rem}
-:root:not([data-look=classic]) main:not(.home-page)>nav.authors{justify-content:center;margin:0 0 1.6rem}
-:root:not([data-look=classic]) nav.authors.kinds{justify-content:center;margin:0 0 1.45rem}
-:root:not([data-look=classic]) main:not(.home-page) nav.authors a{display:inline-flex;align-items:center;gap:.4rem;padding:.34rem 1rem;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.12rem;line-height:1.75;box-shadow:var(--shadow-xs);transition:background .15s,border-color .15s,color .15s}
-:root:not([data-look=classic]) main:not(.home-page) nav.authors a:hover,:root:not([data-look=classic]) main:not(.home-page) nav.authors a:focus-visible{background:var(--tint);border-color:color-mix(in srgb,var(--accent) 42%,var(--line));color:var(--accent)}
-:root:not([data-look=classic]) main:not(.home-page) nav.authors span{color:var(--muted);font-size:.9em}
+/* Secondary author / kind jump links on subpages */
+:root:not([data-look=classic]) nav.authors{gap:.45rem;justify-content:center;margin:1rem 0 1.85rem}
+:root:not([data-look=classic]) main:not(.home-page)>nav.authors{justify-content:center;margin:0 0 1.5rem}
+:root:not([data-look=classic]) nav.authors.kinds{justify-content:center;margin:0 0 1.35rem}
+:root:not([data-look=classic]) main:not(.home-page) nav.authors a{display:inline-flex;align-items:baseline;gap:.35rem;padding:.26rem .8rem;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:1.02rem;line-height:1.7;box-shadow:none;transition:background .12s,border-color .12s,color .12s}
+:root:not([data-look=classic]) main:not(.home-page) nav.authors a:hover,:root:not([data-look=classic]) main:not(.home-page) nav.authors a:focus-visible{background:var(--hover);border-color:var(--edge);color:var(--accent)}
+:root:not([data-look=classic]) main:not(.home-page) nav.authors span{font-family:var(--font-ui);color:var(--muted);font-size:.82rem;font-variant-numeric:tabular-nums}
 
-/* Modern section headings & kind pills */
-:root:not([data-look=classic]) section.v-author,:root:not([data-look=classic]) section.v-science,:root:not([data-look=classic]) section#soon,:root:not([data-look=classic]) section[id^="sh"]{margin-top:2.55rem}
-:root:not([data-look=classic]) h2{position:relative;text-align:start;font-size:1.68rem;font-weight:700;color:var(--heading);margin:0 0 .95rem;padding:0 0 .6rem;padding-inline-start:.9rem;border-bottom:1px solid var(--line)}
-:root:not([data-look=classic]) h2::before{content:"";position:absolute;inset-inline-start:0;top:.32em;width:4px;height:1.05em;border-radius:4px;background:linear-gradient(180deg,var(--accent),var(--gold))}
+/* Clean typographic section headings & flat category kickers */
+:root:not([data-look=classic]) section.v-author,:root:not([data-look=classic]) section.v-science,:root:not([data-look=classic]) section#soon,:root:not([data-look=classic]) section[id^="sh"]{margin-top:2.75rem}
+:root:not([data-look=classic]) h2{position:relative;text-align:start;font-size:1.58rem;font-weight:700;color:var(--heading);margin:0 0 .7rem;padding:0 0 .45rem;border-bottom:1.5px solid var(--edge)}
+:root:not([data-look=classic]) h2::before{content:none;display:none}
 :root:not([data-look=classic]) h2 a:hover,:root:not([data-look=classic]) h2 a:focus-visible{color:var(--accent);text-decoration:none}
-:root:not([data-look=classic]) .group h3.kind{display:inline-flex;align-items:center;gap:.4rem;font-size:1.1rem;font-weight:700;color:var(--accent);background:var(--tint);border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);padding:.16rem 1rem;border-radius:999px;margin:1.25rem 0 .65rem;line-height:1.8}
-:root:not([data-look=classic]) .group.top h3.kind{font-size:1.2rem;margin-top:1.6rem}
+:root:not([data-look=classic]) .group h3.kind{display:block;font-family:var(--font-ui);font-size:.8rem;font-weight:600;color:var(--muted);background:transparent;border:0;padding:0;border-radius:0;margin:1.15rem 0 .4rem;line-height:1.5;letter-spacing:.01em}
+:root:not([data-look=classic]) .group.top h3.kind{font-size:.86rem;margin-top:1.5rem}
 :root:not([data-look=classic]) .group:first-child h3.kind{margin-top:.35rem}
-:root:not([data-look=classic]) .group h3.kind span{opacity:.82;font-weight:400}
+:root:not([data-look=classic]) .group h3.kind span{opacity:.85;font-weight:400;font-variant-numeric:tabular-nums}
 
-/* Modern elevated book list cards & rows */
-:root:not([data-look=classic]) .group>ul,:root:not([data-look=classic]) section.v-author>ul,:root:not([data-look=classic]) .group>ol.order{background:var(--card);border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:var(--shadow-sm)}
-:root:not([data-look=classic]) .book{padding:.95rem 1.3rem;gap:1.1rem;border-bottom:1px solid var(--line);border-inline-start:3px solid transparent;transition:background .15s,border-color .15s}
-:root:not([data-look=classic]) .book:last-child,:root:not([data-look=classic]) .soon-book:last-child{border-bottom:0}
-:root:not([data-look=classic]) .book:hover{background:var(--hover);border-inline-start-color:var(--accent)}
-:root:not([data-look=classic]) .book h3{font-size:1.36rem;font-weight:700;line-height:1.95;color:var(--ink)}
+/* Flat hairline-divided catalog rows */
+:root:not([data-look=classic]) .group>ul,:root:not([data-look=classic]) section.v-author>ul,:root:not([data-look=classic]) .group>ol.order{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;overflow:visible;box-shadow:none}
+:root:not([data-look=classic]) .book{padding:.85rem .45rem;gap:1rem;border-bottom:1px solid var(--line);border-inline-start:0;transition:background .12s}
+:root:not([data-look=classic]) .book:last-child,:root:not([data-look=classic]) .soon-book:last-child{border-bottom:1px solid var(--line)}
+:root:not([data-look=classic]) .book:hover{background:var(--hover)}
+:root:not([data-look=classic]) .book h3{font-size:1.3rem;font-weight:700;line-height:1.9;color:var(--heading)}
 :root:not([data-look=classic]) .book h3 a:hover,:root:not([data-look=classic]) .book h3 a:focus-visible{color:var(--accent);text-decoration:none}
-:root:not([data-look=classic]) .book .meta{display:block;font-size:1.05rem;line-height:1.7;color:var(--muted);margin-top:.12rem}
-:root:not([data-look=classic]) .book .meta .src{color:var(--muted);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--muted) 42%,transparent);text-underline-offset:.25em;transition:color .15s,text-decoration-color .15s}
+:root:not([data-look=classic]) .book .meta{display:block;font-family:var(--font-ui);font-size:.84rem;line-height:1.65;color:var(--muted);margin-top:.12rem}
+:root:not([data-look=classic]) .book .meta .src{color:var(--muted);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--muted) 42%,transparent);text-underline-offset:.25em;transition:color .12s,text-decoration-color .12s}
 :root:not([data-look=classic]) .book .meta .src:hover,:root:not([data-look=classic]) .book .meta .src:focus-visible{color:var(--accent);text-decoration-color:var(--accent)}
-:root:not([data-look=classic]) .book .btn{background:var(--bg);color:var(--heading);border:1px solid var(--edge);border-radius:10px;font-size:1.04rem;font-weight:700;padding:.38rem 1.1rem;line-height:1.7;transition:background .15s,color .15s,border-color .15s}
-:root:not([data-look=classic]) .book .btn:hover,:root:not([data-look=classic]) .book .btn:focus-visible{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
-:root:not([data-look=classic]) .soon-book{padding:.82rem 1.2rem;border-bottom:1px solid var(--line)}
-:root:not([data-look=classic]) .soon-book .t{font-size:1.28rem;line-height:1.9}
-:root:not([data-look=classic]) .soon-authors span{border:1px solid var(--line);border-radius:999px;padding:.28rem 1rem;font-size:1.1rem;background:var(--card);box-shadow:var(--shadow-xs)}
+:root:not([data-look=classic]) .book .btn{background:transparent;color:var(--muted);border:1px solid var(--edge);border-radius:6px;font-family:var(--font-ui);font-size:.8rem;font-weight:600;padding:.28rem .8rem;line-height:1.55;transition:background .12s,color .12s,border-color .12s}
+:root:not([data-look=classic]) .book .btn:hover,:root:not([data-look=classic]) .book .btn:focus-visible{background:var(--tint);color:var(--accent);border-color:var(--accent)}
+:root:not([data-look=classic]) .soon-book{padding:.75rem .45rem;border-bottom:1px solid var(--line)}
+:root:not([data-look=classic]) .soon-book .t{font-size:1.22rem;line-height:1.85}
+:root:not([data-look=classic]) .soon-authors span{border:1px solid var(--line);border-radius:6px;padding:.2rem .75rem;font-size:1rem;background:transparent;box-shadow:none}
 
-/* Modern Ibtida numbered cards & quote disclosure */
-:root:not([data-look=classic]) details.said{margin:.4rem 0 1.1rem;border:1px solid var(--line);border-inline-start:3.5px solid var(--gold);border-radius:12px;padding:.6rem 1.15rem;background:var(--card);box-shadow:var(--shadow-sm)}
-:root:not([data-look=classic]) details.said summary{color:var(--accent);font-size:1.18rem}
-:root:not([data-look=classic]) ol.order>li{padding-inline-start:3.8rem}
-:root:not([data-look=classic]) ol.order>li::before{inset-inline-start:.95rem;width:2.2rem;height:2.2rem;border:1px solid color-mix(in srgb,var(--accent) 24%,transparent);background:var(--tint);color:var(--accent);font-size:1.05rem}
+/* Refined Ibtida numbered lists & quote disclosure */
+:root:not([data-look=classic]) details.said{margin:.4rem 0 1.1rem;border:1px solid var(--line);border-inline-start:2.5px solid var(--accent);border-radius:6px;padding:.55rem 1.05rem;background:var(--card);box-shadow:none}
+:root:not([data-look=classic]) details.said summary{color:var(--accent);font-size:1.12rem}
+:root:not([data-look=classic]) ol.order>li{padding-inline-start:3.2rem}
+:root:not([data-look=classic]) ol.order>li::before{inset-inline-start:.45rem;width:2rem;height:2rem;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:.95rem}
 
-/* Modern book reading page */
-:root:not([data-look=classic]) .read h1{max-width:48rem;margin:.2rem auto .45rem;text-align:center;color:var(--heading);font-size:clamp(1.85rem,3.2vw,2.65rem);line-height:1.65}
-:root:not([data-look=classic]) .read .sub{max-width:44rem;margin:0 auto 1.35rem;font-size:1.05rem;line-height:1.8;color:var(--muted)}
-:root:not([data-look=classic]) .actions{gap:.55rem;margin:0 0 2.2rem;padding-bottom:1.75rem;border-bottom:1px solid var(--line)}
-:root:not([data-look=classic]) .actions .btn{border-radius:10px;padding:.4rem 1.15rem;font-size:.95rem;line-height:1.75;box-shadow:var(--shadow-xs)}
-:root:not([data-look=classic]) .actions .btn.light{background:var(--card);color:var(--ink);border-color:var(--edge)}
+/* Focused editorial book reading page */
+:root:not([data-look=classic]) .read h1{max-width:46rem;margin:.2rem auto .35rem;text-align:center;color:var(--heading);font-size:clamp(1.85rem,3.2vw,2.55rem);line-height:1.6}
+:root:not([data-look=classic]) .read .sub{max-width:42rem;margin:0 auto 1.15rem;font-size:1.05rem;line-height:1.8;color:var(--muted)}
+:root:not([data-look=classic]) .actions{gap:.5rem;margin:0 0 1.85rem;padding-bottom:1.35rem;border-bottom:1px solid var(--line)}
+:root:not([data-look=classic]) .actions .btn{border-radius:7px;padding:.36rem .95rem;font-family:var(--font-ui);font-size:.85rem;font-weight:600;line-height:1.55;box-shadow:none}
+:root:not([data-look=classic]) .actions .btn.light{background:transparent;color:var(--ink);border-color:var(--edge)}
 :root:not([data-look=classic]) .actions .btn.light:hover,:root:not([data-look=classic]) .actions .btn.light:focus-visible{background:var(--hover);border-color:var(--accent);color:var(--accent)}
-:root:not([data-look=classic]) .actions .meta{font-size:.95rem;margin-top:.3rem;color:var(--muted)}
-:root:not([data-look=classic]) .actions .meta .src{color:var(--accent);font-weight:700;text-decoration:none}
+:root:not([data-look=classic]) .actions .meta{font-family:var(--font-ui);font-size:.86rem;margin-top:.2rem;color:var(--muted)}
+:root:not([data-look=classic]) .actions .meta .src{color:var(--accent);font-weight:600;text-decoration:none}
 :root:not([data-look=classic]) .actions .meta .src:hover{text-decoration:underline;text-underline-offset:.3em}
-:root:not([data-look=classic]) .read-tools{border-radius:11px;overflow:hidden;border:1px solid var(--edge);background:var(--card);box-shadow:var(--shadow-xs)}
-:root:not([data-look=classic]) .read-tools .tool-btn{border:0;border-inline-end:1px solid var(--line);border-radius:0;padding:.38rem .8rem;font-size:.95rem;background:transparent;color:var(--ink)}
+:root:not([data-look=classic]) .read-tools{border-radius:7px;overflow:hidden;border:1px solid var(--edge);background:var(--card);box-shadow:none}
+:root:not([data-look=classic]) .read-tools .tool-btn{border:0;border-inline-end:1px solid var(--line);border-radius:0;padding:.34rem .75rem;font-family:var(--font-ui);font-size:.85rem;font-weight:600;line-height:1.55;background:transparent;color:var(--ink)}
 :root:not([data-look=classic]) .read-tools .tool-btn:last-child{border-inline-end:0}
 :root:not([data-look=classic]) .read-tools .tool-btn:hover:not(:disabled),:root:not([data-look=classic]) .read-tools .tool-btn:focus-visible{background:var(--hover);color:var(--accent)}
-:root:not([data-look=classic]) .read-tools .tool-btn[aria-pressed=true]{background:var(--btn);color:var(--btn-ink)}
-:root:not([data-look=classic]) .read-tools .tool-btn[aria-pressed=true]:hover{background:var(--btn2);color:var(--btn-ink)}
+:root:not([data-look=classic]) .read-tools .tool-btn[aria-pressed=true]{background:var(--tint);color:var(--accent)}
+:root:not([data-look=classic]) .read-tools .tool-btn[aria-pressed=true]:hover{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent)}
 :root:not([data-look=classic]) .text h2{font-family:inherit;font-weight:700;text-align:start;font-size:1.18em;line-height:inherit;color:var(--accent);border:0;padding:0;margin:1.55em 0 .55em}
 :root:not([data-look=classic]) .text h2::before{display:none}
 :root:not([data-look=classic]) .text h2.basmala{text-align:center;color:var(--quran)}
-:root:not([data-look=classic]) .text .verses{border-inline-start:3.5px solid var(--quran);background:color-mix(in srgb,var(--quran) 6%,transparent);padding:.45em .95em;border-radius:0 .65em .65em 0;margin:1.1em 0}
-:root:not([data-look=classic]) .text p.weak{border-inline-start-width:3.5px;background:color-mix(in srgb,#c0453c 6%,transparent);padding:.45em .95em;border-radius:0 .65em .65em 0}
+:root:not([data-look=classic]) .text .verses{border-inline-start:2.5px solid var(--quran);background:color-mix(in srgb,var(--quran) 5%,transparent);padding:.45em .95em;border-radius:0 4px 4px 0;margin:1.1em 0}
+:root:not([data-look=classic]) .text p.weak{border-inline-start-width:2.5px;background:color-mix(in srgb,#c0453c 5%,transparent);padding:.45em .95em;border-radius:0 4px 4px 0}
 :root:not([data-look=classic]) .text .fn{border-top-color:var(--line)}
 :root:not([data-look=classic]) .text .tbl th{background:var(--hover);color:var(--heading)}
 :root:not([data-look=classic]) .nref{border-color:color-mix(in srgb,var(--accent) 26%,var(--line));background:var(--tint);color:var(--accent)}
 :root:not([data-look=classic]) .nref:hover,:root:not([data-look=classic]) .nref:focus-visible,:root:not([data-look=classic]) .nref[aria-expanded=true]{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
 
-/* Modern frosted floating overlays */
-:root:not([data-look=classic]) #acct-pop,:root:not([data-look=classic]) #font-pop,:root:not([data-look=classic]) #size-pop,:root:not([data-look=classic]) #toc,:root:not([data-look=classic]) #bm-pop,:root:not([data-look=classic]) #findbar,:root:not([data-look=classic]) .note-pop,:root:not([data-look=classic]) #harakat-bar{background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:var(--edge)}
-:root:not([data-look=classic]) #fab button{background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--edge);color:var(--heading)}
-:root:not([data-look=classic]) #fab #bmbtn.has-bm,:root:not([data-look=classic]) #fab #totop.back{background:var(--tint);border-color:color-mix(in srgb,var(--accent) 45%,var(--edge));color:var(--accent)}
-:root:not([data-look=classic]) #fab button:hover,:root:not([data-look=classic]) #fab button:focus-visible{background:var(--btn);color:var(--btn-ink);border-color:var(--btn);transform:translateY(-1px)}
+/* Crisp floating overlays & UI font on popovers */
+:root:not([data-look=classic]) #acct-pop,:root:not([data-look=classic]) #font-pop,:root:not([data-look=classic]) #size-pop,:root:not([data-look=classic]) #toc,:root:not([data-look=classic]) #bm-pop,:root:not([data-look=classic]) #findbar,:root:not([data-look=classic]) .note-pop,:root:not([data-look=classic]) #harakat-bar{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none;border-color:var(--edge);border-radius:10px}
+:root:not([data-look=classic]) #font-pop .fp-hdr,:root:not([data-look=classic]) #font-pop .fp-name,:root:not([data-look=classic]) #font-pop .fp-meta,:root:not([data-look=classic]) #size-pop,:root:not([data-look=classic]) #size-pop .sp-step,:root:not([data-look=classic]) #size-pop .sp-val,:root:not([data-look=classic]) #size-pop .sp-pre,:root:not([data-look=classic]) #acct-pop,:root:not([data-look=classic]) #findbar input,:root:not([data-look=classic]) #findbar .cnt,:root:not([data-look=classic]) .prog .pct,:root:not([data-look=classic]) .bm-chip,:root:not([data-look=classic]) .mode-banner,:root:not([data-look=classic]) #sel-pop button,:root:not([data-look=classic]) .off-stats,:root:not([data-look=classic]) .off-tabs button,:root:not([data-look=classic]) .off-search input{font-family:var(--font-ui)}
+:root:not([data-look=classic]) #fab button{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none;border-color:var(--edge);color:var(--muted);border-radius:10px;width:2.5rem;height:2.5rem;box-shadow:var(--shadow-sm)}
+:root:not([data-look=classic]) #fab #bmbtn.has-bm,:root:not([data-look=classic]) #fab #totop.back{background:var(--tint);border-color:color-mix(in srgb,var(--accent) 40%,var(--edge));color:var(--accent)}
+:root:not([data-look=classic]) #fab button:hover,:root:not([data-look=classic]) #fab button:focus-visible{background:var(--hover);color:var(--heading);border-color:var(--accent);transform:none}
 
 /* Interactive exercises (exercises.js) */
 .ex-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem .6rem;min-height:1.4em;margin:-.25em 0 .6em;font-size:.66em;line-height:1.6}
@@ -745,58 +756,62 @@ nav.authors.kinds{display:flex;flex-wrap:wrap;justify-content:center;overflow:vi
 .empty-acts{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-top:1.3rem}
 
 /* Responsive tweaks */
+@media(max-width:860px){
+ :root:not([data-look=classic]) main.home-page>nav.authors{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.4rem}
+ :root[data-view=science]:not([data-look=classic]) main.home-page>nav.authors{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 1.15rem}
+}
 @media(max-width:600px){
  body{font-size:1.18rem}
- :root:not([data-look=classic]) main{padding:14px 12px 4rem}
- :root:not([data-look=classic]) main.read{padding:12px 14px 4rem}
- :root:not([data-look=classic]) header.topbar{margin-bottom:1.25rem;padding-bottom:.75rem}
- :root:not([data-look=classic]) .book{padding:.8rem .95rem;gap:.75rem}
- :root:not([data-look=classic]) .book h3{font-size:1.2rem}
- :root:not([data-look=classic]) .book .meta{font-size:.96rem}
- :root:not([data-look=classic]) .book .btn{padding:.34rem .82rem;font-size:.94rem}
- :root:not([data-look=classic]) .soon-book{padding:.72rem .95rem}
- :root:not([data-look=classic]) ol.order>li{padding-inline-start:3.4rem}
- :root:not([data-look=classic]) ol.order>li::before{inset-inline-start:.75rem;width:1.95rem;height:1.95rem;font-size:.94rem}
- :root:not([data-look=classic]) header.hero{padding:.7rem .85rem 1.05rem;border-radius:14px;margin-bottom:.9rem}
- :root:not([data-look=classic]) header.hero .top-actions{padding-bottom:.6rem;margin-bottom:.2rem}
- :root:not([data-look=classic]) header.hero h1{font-size:2rem;gap:.5rem}
- :root:not([data-look=classic]) header.hero h1::before,:root:not([data-look=classic]) header.hero h1::after{width:1.25rem}
- :root:not([data-look=classic]) main.home-page>nav.authors,:root[data-view=science]:not([data-look=classic]) main.home-page>nav.authors{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-template-rows:repeat(3,auto);grid-auto-columns:max-content;justify-content:start;gap:.45rem;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--edge) transparent;padding:.1rem 0 .65rem;margin:.75rem 0 1.4rem}
- :root:not([data-look=classic]) main.home-page>nav.authors a{white-space:nowrap;font-size:1.02rem;padding:.36rem .85rem;border-radius:11px;gap:.5rem}
+ :root:not([data-look=classic]) main{padding:12px 14px 4rem}
+ :root:not([data-look=classic]) main.read{padding:10px 15px 4rem}
+ :root:not([data-look=classic]) header.topbar{margin-bottom:1.15rem;padding-bottom:.65rem}
+ :root:not([data-look=classic]) .book{padding:.78rem .25rem;gap:.75rem}
+ :root:not([data-look=classic]) .book h3{font-size:1.18rem}
+ :root:not([data-look=classic]) .book .meta{font-size:.8rem}
+ :root:not([data-look=classic]) .book .btn{padding:.26rem .68rem;font-size:.78rem}
+ :root:not([data-look=classic]) .soon-book{padding:.7rem .25rem}
+ :root:not([data-look=classic]) ol.order>li{padding-inline-start:3rem}
+ :root:not([data-look=classic]) ol.order>li::before{inset-inline-start:.35rem;width:1.85rem;height:1.85rem;font-size:.88rem}
+ :root:not([data-look=classic]) header.hero{padding:.35rem 0 .8rem;border-radius:0;margin-bottom:.95rem;gap:.5rem .75rem}
+ :root:not([data-look=classic]) header.hero .top-actions{padding:0;margin:0}
+ :root:not([data-look=classic]) header.hero h1{font-size:1.55rem}
+ :root:not([data-look=classic]) .controls{justify-content:center;gap:.45rem .55rem}
+ :root:not([data-look=classic]) main.home-page>nav.authors,:root[data-view=science]:not([data-look=classic]) main.home-page>nav.authors{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-template-rows:repeat(3,auto);grid-auto-columns:max-content;justify-content:start;gap:.42rem;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--edge) transparent;padding:.15rem 0 .7rem;margin:.5rem 0 1.45rem;border-bottom:1px solid var(--line)}
+ :root:not([data-look=classic]) main.home-page>nav.authors a{white-space:nowrap;font-size:1rem;padding:.3rem .75rem;border:1px solid var(--line);border-radius:6px;background:var(--card);gap:.5rem}
  nav.authors{display:grid;grid-auto-flow:column;grid-template-rows:repeat(4,auto);justify-content:start;gap:.42rem;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--edge) transparent;padding:.1rem 0 .6rem}
  :root:not([data-look=classic]) main:not(.home-page)>nav.authors{display:flex;flex-wrap:wrap;justify-content:center;overflow:visible}
- :root:not([data-look=classic]) main:not(.home-page) nav.authors a,nav.authors a{font-size:1.04rem;padding:.28rem .88rem}
- :root:not([data-look=classic]) section.recent .book{padding:.34rem .7rem;gap:.5rem}
- :root:not([data-look=classic]) section.recent .book h3{font-size:.92rem}
- :root:not([data-look=classic]) section.recent .book .meta{font-size:.76rem}
- :root:not([data-look=classic]) section.recent .book .btn{padding:.14rem .52rem;font-size:.75rem}
+ :root:not([data-look=classic]) main:not(.home-page) nav.authors a,nav.authors a{font-size:.98rem;padding:.24rem .72rem}
+ :root:not([data-look=classic]) section.recent .book{padding:.36rem .7rem;gap:.5rem}
+ :root:not([data-look=classic]) section.recent .book h3{font-size:.94rem}
+ :root:not([data-look=classic]) section.recent .book .meta{font-size:.75rem}
+ :root:not([data-look=classic]) section.recent .book .btn{padding:.14rem .5rem;font-size:.74rem}
  #acct-pop{left:0;min-width:15rem}
- .top-actions{gap:4px}
- #theme,#font,#fsize,#lang,#acct,#offline-btn,:root:not([data-look=classic]) #theme,:root:not([data-look=classic]) #font,:root:not([data-look=classic]) #fsize,:root:not([data-look=classic]) #lang,:root:not([data-look=classic]) #acct,:root:not([data-look=classic]) #offline-btn{width:34px;height:34px}
- #font,#fsize,#lang{font-size:12.5px}
+ .top-actions{gap:3px}
+ #theme,#font,#fsize,#lang,#acct,#offline-btn,:root:not([data-look=classic]) #theme,:root:not([data-look=classic]) #font,:root:not([data-look=classic]) #fsize,:root:not([data-look=classic]) #lang,:root:not([data-look=classic]) #acct,:root:not([data-look=classic]) #offline-btn,:root:not([data-look=classic]) header.topbar #theme,:root:not([data-look=classic]) header.topbar #font,:root:not([data-look=classic]) header.topbar #fsize,:root:not([data-look=classic]) header.topbar #lang,:root:not([data-look=classic]) header.topbar #acct,:root:not([data-look=classic]) header.topbar #offline-btn{width:33px;height:33px}
+ #font,#fsize,#lang{font-size:12px}
  #theme svg,#acct svg,#offline-btn svg{width:17px;height:17px}
  header.topbar{gap:6px}
- .home,:root:not([data-look=classic]) .home{font-size:15px;padding:4px 6px;gap:4px;white-space:nowrap}
+ .home,:root:not([data-look=classic]) .home{font-size:14px;padding:4px 2px;gap:4px;white-space:nowrap}
  .home-ico{width:16px;height:16px}
  #font-pop{left:0;width:min(296px,calc(100vw - 24px))}
  #size-pop{left:0;width:min(276px,calc(100vw - 24px))}
  .controls{gap:.45rem .55rem}
- :root:not([data-look=classic]) .views button,.views button{padding:.28rem .95rem;font-size:1.02rem}
- :root:not([data-look=classic]) .views.harakat button,.views.harakat button{padding:.26rem .85rem;font-size:.98rem}
+ :root:not([data-look=classic]) .views button,.views button{padding:.28rem .82rem;font-size:.82rem}
+ :root:not([data-look=classic]) .views.harakat button,.views.harakat button{padding:.26rem .75rem;font-size:.8rem}
  .actions{gap:.45rem}
- .actions .btn{padding:.38rem .9rem;font-size:.92rem}
+ .actions .btn{padding:.34rem .82rem;font-size:.82rem}
  .read-tools{flex-wrap:wrap;justify-content:center;max-width:100%}
- .read-tools .tool-btn,:root:not([data-look=classic]) .read-tools .tool-btn{padding:6px 10px;font-size:14.5px;min-width:38px}
+ .read-tools .tool-btn,:root:not([data-look=classic]) .read-tools .tool-btn{padding:6px 10px;font-size:13.5px;min-width:36px}
  .note-pop{font-size:calc(1.12rem * var(--fs,1.5));line-height:1.95;padding:.65rem .85rem .75rem max(2.3rem,1.7em)}
  #fab{bottom:.85rem;left:.85rem}
- #fab button{width:2.6rem;height:2.6rem;margin-left:.4rem}
- #toc,#bm-pop{bottom:4.1rem;left:.85rem;width:calc(100vw - 1.7rem);max-height:65vh}
+ #fab button{width:2.4rem;height:2.4rem;margin-left:.4rem}
+ #toc,#bm-pop{bottom:3.9rem;left:.85rem;width:calc(100vw - 1.7rem);max-height:65vh}
  .bm-strip{margin:-.5rem auto 1.2rem}
  .bm-strip-go{padding:.48rem .7rem;gap:.5rem}
  .bm-strip-cta{display:none}
  #bm-pick-bar{top:.55rem;font-size:.88rem;padding:.42rem .75rem}
  #findbar{top:.5rem;padding:.3rem .4rem;gap:.25rem}
- #findbar input{font-size:.96rem}
+ #findbar input{font-size:.94rem}
  .text .tree ul{padding-inline-start:1.1em}
  .text .tree ul>li::before,.text .tree ul>li::after{inset-inline-start:-.65em}
  .text .tree ul>li::after{width:.65em}

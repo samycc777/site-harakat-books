@@ -155,7 +155,7 @@ def head(title, up='', path='', desc='', ld=None, noindex=False, og_title='', og
 <meta itemprop="image" content="{og_img}">
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">
-<meta name="theme-color" content="#124e4a">
+<meta name="theme-color" content="#f6f2ea">
 <link rel="manifest" href="/manifest.webmanifest">
 {GOOGLE if not path else ''}{ld}<script src="{asset(up, 'theme.js')}"></script>
 <script src="{asset(up, 'i18n.js')}" defer></script>

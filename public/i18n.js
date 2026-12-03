@@ -86,6 +86,8 @@
       fsize_md: 'عَادِيٌّ',
       fsize_lg: 'كَبِيرٌ',
       fsize_xl: 'كَبِيرٌ جِدًّا',
+      theme_light: 'الْوَضْعُ النَّهَارِيُّ',
+      theme_dark: 'الْوَضْعُ اللَّيْلِيُّ',
       off_btn_title: 'الْمَكْتَبَةُ دُونَ إِنْتَرْنِت',
       off_modal_title: 'الْمَكْتَبَةُ دُونَ إِنْتَرْنِت',
       off_save_book: 'حِفْظٌ دُونَ إِنْتَرْنِت',
@@ -134,8 +136,8 @@
       h_all: 'All',
       h_yes: 'With Harakat',
       h_no: 'Unvocalized',
-      search_home: 'Search book or author (Arabic)…',
-      search_author: 'Search book (Arabic)…',
+      search_home: 'Search book or author (Arabic)…\u200E',
+      search_author: 'Search book (Arabic)…\u200E',
       no_results: 'No results found',
       dl_pdf: 'PDF',
       source: 'Source',
@@ -198,6 +200,8 @@
       fsize_md: 'Default',
       fsize_lg: 'Large',
       fsize_xl: 'Extra Large',
+      theme_light: 'Light mode',
+      theme_dark: 'Dark mode',
       off_btn_title: 'Offline Library',
       off_modal_title: 'Offline Library',
       off_save_book: 'Save offline',
@@ -246,8 +250,8 @@
       h_all: 'Tous',
       h_yes: 'Avec harakat',
       h_no: 'Sans harakat',
-      search_home: 'Rechercher un livre ou un auteur (arabe)…',
-      search_author: 'Rechercher un livre (arabe)…',
+      search_home: 'Rechercher un livre ou un auteur (arabe)…\u200E',
+      search_author: 'Rechercher un livre (arabe)…\u200E',
       no_results: 'Aucun résultat',
       dl_pdf: 'PDF',
       source: 'Source',
@@ -310,6 +314,8 @@
       fsize_md: 'Normal',
       fsize_lg: 'Grand',
       fsize_xl: 'Très grand',
+      theme_light: 'Mode clair',
+      theme_dark: 'Mode sombre',
       off_btn_title: 'Bibliothèque hors ligne',
       off_modal_title: 'Bibliothèque hors ligne',
       off_save_book: 'Hors ligne',
@@ -417,9 +423,20 @@
       q.setAttribute('aria-label', ph);
     }
 
-    // Book page PDF button label
-    var pdfBtn = document.querySelector('.actions a.btn[download]');
-    if (pdfBtn) pdfBtn.textContent = t('dl_pdf');
+    // Book & list PDF button labels and book source buttons
+    var pdfBtns = document.querySelectorAll('.actions a.btn[download], .book a.btn[download]');
+    for (var p = 0; p < pdfBtns.length; p++) pdfBtns[p].textContent = t('dl_pdf');
+    var srcBtns = document.querySelectorAll('.actions a.btn.light[target="_blank"]');
+    for (var s = 0; s < srcBtns.length; s++) {
+      var sb = srcBtns[s];
+      if (!sb.dataset.arOrig) sb.dataset.arOrig = sb.textContent.trim();
+      if (lang === 'ar') {
+        sb.textContent = sb.dataset.arOrig;
+      } else {
+        var m = sb.dataset.arOrig.match(/[\u0660-\u06690-9]+$/);
+        sb.textContent = t('source') + (m ? ' ' + m[0].replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); }) : '');
+      }
+    }
 
     document.dispatchEvent(new CustomEvent('km:lang', { detail: lang }));
   }
