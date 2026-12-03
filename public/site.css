@@ -1,7 +1,7 @@
 /* Shared look for index.html and the book pages (hand-edited; sync.py only links it). */
 @font-face{font-family:"Amiri";src:url(fonts/Amiri-Regular.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-074F,U+0780-089F,U+08A1-08AB,U+08AD-08B5,U+08BE-FB4F,U+FBC2-FBD2,U+FD3E-FD4F,U+FD90-FD91,U+FDC8-10FFFF}
 @font-face{font-family:"Amiri";src:url(fonts/Amiri-Bold.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0000-074F,U+0780-089F,U+08A1-08AB,U+08AD-08B5,U+08BE-FB4F,U+FBC2-FBD2,U+FD3E-FD4F,U+FD90-FD91,U+FDC8-10FFFF}
-@font-face{font-family:"Lotus Linotype";src:url(fonts/LotusLinotype-Light.woff2?v=2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Lotus Linotype";src:url(fonts/LotusLinotype-Light.woff2?v=3) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"XB Zar";src:url(fonts/XBZar-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"XB Zar";src:url(fonts/XBZar-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Uthman Taha Naskh";src:url(fonts/UthmanTahaNaskh-Regular.woff2) format("woff2");font-weight:400;font-display:swap}

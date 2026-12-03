@@ -163,7 +163,7 @@ def head(title, up='', path='', desc='', ld=None, noindex=False, og_title='', og
 <script src="{asset(up, 'offline.js')}" defer></script>
 <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-<link rel="preload" href="/fonts/LotusLinotype-Light.woff2?v=2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/LotusLinotype-Light.woff2?v=3" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{asset(up, 'site.css')}">
 </head>
 '''
@@ -732,7 +732,7 @@ _icon_files = sorted(f for f in os.listdir(os.path.join(PUB, 'icons')) if f.ends
 _shell_assets = (
     ['/', '/catalog.json', '/manifest.webmanifest', asset('', 'site.css')]
     + [asset('', f) for f in _js_files]
-    + [f'/fonts/{f}?v=2' if f == 'LotusLinotype-Light.woff2' else f'/fonts/{f}' for f in _font_files]
+    + [f'/fonts/{f}?v=3' if f == 'LotusLinotype-Light.woff2' else f'/fonts/{f}' for f in _font_files]
     + [f'/icons/{f}' for f in _icon_files]
 )
 _sw_tpl_path = os.path.join(ROOT, 'scripts', 'sw_template.js')
