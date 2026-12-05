@@ -6754,8 +6754,7 @@
    "slug": "khatib-nasihat-ahl-al-hadith",
    "title": "نصيحة أهل الحديث",
    "author": "الحافظ الخطيب البغدادي",
-   "pdf": "نصيحة أهل الحديث.pdf",
-   "harakat": false
+   "pdf": "نصيحة أهل الحديث.pdf"
   },
   {
    "slug": "khatib-tarai-al-hilal",
@@ -6831,8 +6830,7 @@
    "slug": "khatib-taqyid-al-ilm",
    "title": "تقييد العلم",
    "author": "الحافظ الخطيب البغدادي",
-   "pdf": "تقييد العلم.pdf",
-   "harakat": false
+   "pdf": "تقييد العلم.pdf"
   },
   {
    "slug": "khatib-ilm-an-nujum",
@@ -6852,8 +6850,7 @@
    "slug": "khatib-al-muntakhab-min-az-zuhd",
    "title": "المنتخب من كتاب الزهد والرقائق",
    "author": "الحافظ الخطيب البغدادي",
-   "pdf": "المنتخب من كتاب الزهد والرقائق.pdf",
-   "harakat": false
+   "pdf": "المنتخب من كتاب الزهد والرقائق.pdf"
   },
   {
    "slug": "ibn-kathir-tuhfat-at-talib",
@@ -6866,8 +6863,7 @@
    "slug": "khatib-ar-rihlah-fi-talab-al-hadith",
    "title": "الرحلة في طلب الحديث",
    "author": "الحافظ الخطيب البغدادي",
-   "pdf": "الرحلة في طلب الحديث.pdf",
-   "harakat": false
+   "pdf": "الرحلة في طلب الحديث.pdf"
   },
   {
    "slug": "ibn-kathir-musnad-abi-bakr",
@@ -6894,8 +6890,7 @@
    "slug": "khatib-al-kifayah",
    "title": "الكفاية في علم الرواية",
    "author": "الحافظ الخطيب البغدادي",
-   "pdf": "الكفاية في علم الرواية.pdf",
-   "harakat": false
+   "pdf": "الكفاية في علم الرواية.pdf"
   },
   {
    "slug": "ibn-kathir-an-nihayah-fil-fitan",
@@ -6915,8 +6910,7 @@
    "slug": "khatib-al-faqih-wal-mutafaqqih",
    "title": "الفقيه والمتفقه",
    "author": "الحافظ الخطيب البغدادي",
-   "pdf": "الفقيه والمتفقه.pdf",
-   "harakat": false
+   "pdf": "الفقيه والمتفقه.pdf"
   },
   {
    "slug": "ibn-kathir-irshad-al-faqih",
@@ -6936,8 +6930,7 @@
    "slug": "khatib-al-jami-li-akhlaq-ar-rawi",
    "title": "الجامع لأخلاق الراوي وآداب السامع",
    "author": "الحافظ الخطيب البغدادي",
-   "pdf": "الجامع لأخلاق الراوي وآداب السامع.pdf",
-   "harakat": false
+   "pdf": "الجامع لأخلاق الراوي وآداب السامع.pdf"
   },
   {
    "slug": "ibn-kathir-musnad-al-faruq",
@@ -11297,8 +11290,7 @@
    "slug": "khatib-sharaf-ashab-al-hadith",
    "title": "شرف أصحاب الحديث",
    "author": "الحافظ الخطيب البغدادي",
-   "pdf": "شرف أصحاب الحديث.pdf",
-   "harakat": false
+   "pdf": "شرف أصحاب الحديث.pdf"
   },
   {
    "slug": "dhahabi-dhikr-man-yutamad-qawluhu",
@@ -12368,8 +12360,7 @@
   {
    "slug": "khatib-iqtida-al-ilm-al-amal",
    "title": "اقتضاء العلم العمل",
-   "author": "الحافظ الخطيب البغدادي",
-   "harakat": false
+   "author": "الحافظ الخطيب البغدادي"
   }
  ]
 }
