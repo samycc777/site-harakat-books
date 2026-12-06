@@ -7224,7 +7224,92 @@
    "slug": "ibn-kathir-tafsir-1",
    "title": "تفسير القرآن العظيم - الجزء الأول",
    "author": "الحافظ ابن كثير",
-   "pdf": "تفسير القرآن العظيم - الجزء الأول.pdf",
+   "harakat": false,
+   "pdf": "تفسير القرآن العظيم - الجزء الأول.pdf"
+  },
+  {
+   "slug": "ibn-kathir-tafsir-2",
+   "title": "تفسير القرآن العظيم - الجزء الثاني",
+   "author": "الحافظ ابن كثير",
+   "harakat": false,
+   "pdf": "تفسير القرآن العظيم - الجزء الثاني.pdf"
+  },
+  {
+   "slug": "ibn-kathir-tafsir-3",
+   "title": "تفسير القرآن العظيم - الجزء الثالث",
+   "author": "الحافظ ابن كثير",
+   "harakat": false,
+   "pdf": "تفسير القرآن العظيم - الجزء الثالث.pdf"
+  },
+  {
+   "slug": "ibn-kathir-tafsir-4",
+   "title": "تفسير القرآن العظيم - الجزء الرابع",
+   "author": "الحافظ ابن كثير",
+   "harakat": false,
+   "pdf": "تفسير القرآن العظيم - الجزء الرابع.pdf"
+  },
+  {
+   "slug": "ibn-kathir-tafsir-5",
+   "title": "تفسير القرآن العظيم - الجزء الخامس",
+   "author": "الحافظ ابن كثير",
+   "harakat": false,
+   "pdf": "تفسير القرآن العظيم - الجزء الخامس.pdf"
+  },
+  {
+   "slug": "ibn-kathir-tafsir-6",
+   "title": "تفسير القرآن العظيم - الجزء السادس",
+   "author": "الحافظ ابن كثير",
+   "harakat": false,
+   "pdf": "تفسير القرآن العظيم - الجزء السادس.pdf"
+  },
+  {
+   "slug": "ibn-kathir-tafsir-7",
+   "title": "تفسير القرآن العظيم - الجزء السابع",
+   "author": "الحافظ ابن كثير",
+   "harakat": false,
+   "pdf": "تفسير القرآن العظيم - الجزء السابع.pdf"
+  },
+  {
+   "slug": "ibn-kathir-tafsir-8",
+   "title": "تفسير القرآن العظيم - الجزء الثامن",
+   "author": "الحافظ ابن كثير",
+   "harakat": false,
+   "pdf": "تفسير القرآن العظيم - الجزء الثامن.pdf"
+  },
+  {
+   "slug": "ibn-kathir-tafsir-9",
+   "title": "تفسير القرآن العظيم - الجزء التاسع",
+   "author": "الحافظ ابن كثير",
+   "harakat": false
+  },
+  {
+   "slug": "ibn-kathir-tafsir-10",
+   "title": "تفسير القرآن العظيم - الجزء العاشر",
+   "author": "الحافظ ابن كثير",
+   "harakat": false
+  },
+  {
+   "slug": "ibn-kathir-tafsir-11",
+   "title": "تفسير القرآن العظيم - الجزء الحادي عشر",
+   "author": "الحافظ ابن كثير",
+   "harakat": false
+  },
+  {
+   "slug": "ibn-kathir-tafsir-12",
+   "title": "تفسير القرآن العظيم - الجزء الثاني عشر",
+   "author": "الحافظ ابن كثير",
+   "harakat": false
+  },
+  {
+   "slug": "ibn-kathir-tafsir-13",
+   "title": "تفسير القرآن العظيم - الجزء الثالث عشر",
+   "author": "الحافظ ابن كثير",
+   "harakat": false
+  },
+  {
+   "slug": "ibn-kathir-tafsir-14",
+   "title": "تفسير القرآن العظيم - الجزء الرابع عشر",
+   "author": "الحافظ ابن كثير",
    "harakat": false
   },
   {
@@ -7232,13 +7317,6 @@
    "title": "البداية والنهاية - الجزء التاسع",
    "author": "الحافظ ابن كثير",
    "pdf": "البداية والنهاية - الجزء التاسع.pdf"
-  },
-  {
-   "slug": "ibn-kathir-tafsir-2",
-   "title": "تفسير القرآن العظيم - الجزء الثاني",
-   "author": "الحافظ ابن كثير",
-   "pdf": "تفسير القرآن العظيم - الجزء الثاني.pdf",
-   "harakat": false
   },
   {
    "slug": "ibn-kathir-al-bidayah-10",
@@ -7253,13 +7331,6 @@
    "pdf": "البداية والنهاية - الجزء الحادي عشر.pdf"
   },
   {
-   "slug": "ibn-kathir-tafsir-3",
-   "title": "تفسير القرآن العظيم - الجزء الثالث",
-   "author": "الحافظ ابن كثير",
-   "pdf": "تفسير القرآن العظيم - الجزء الثالث.pdf",
-   "harakat": false
-  },
-  {
    "slug": "ibn-kathir-al-bidayah-12",
    "title": "البداية والنهاية - الجزء الثاني عشر",
    "author": "الحافظ ابن كثير",
@@ -7270,13 +7341,6 @@
    "title": "سير أعلام النبلاء - الجزء الحادي والعشرون",
    "author": "الإمام شمس الدين الذهبي",
    "pdf": "سير أعلام النبلاء - الجزء الحادي والعشرون.pdf"
-  },
-  {
-   "slug": "ibn-kathir-tafsir-4",
-   "title": "تفسير القرآن العظيم - الجزء الرابع",
-   "author": "الحافظ ابن كثير",
-   "pdf": "تفسير القرآن العظيم - الجزء الرابع.pdf",
-   "harakat": false
   },
   {
    "slug": "dhahabi-siyar-22",
@@ -7295,13 +7359,6 @@
    "title": "سير أعلام النبلاء - الجزء الثالث والعشرون",
    "author": "الإمام شمس الدين الذهبي",
    "pdf": "سير أعلام النبلاء - الجزء الثالث والعشرون.pdf"
-  },
-  {
-   "slug": "ibn-kathir-tafsir-5",
-   "title": "تفسير القرآن العظيم - الجزء الخامس",
-   "author": "الحافظ ابن كثير",
-   "pdf": "تفسير القرآن العظيم - الجزء الخامس.pdf",
-   "harakat": false
   },
   {
    "slug": "ibn-taymiyyah-isa-kalimat-allah",
@@ -7397,13 +7454,6 @@
    "title": "الاعتدال في الدعوة",
    "author": "الشيخ محمد بن صالح العثيمين",
    "pdf": "الاعتدال في الدعوة.pdf"
-  },
-  {
-   "slug": "ibn-kathir-tafsir-6",
-   "title": "تفسير القرآن العظيم - الجزء السادس",
-   "author": "الحافظ ابن كثير",
-   "pdf": "تفسير القرآن العظيم - الجزء السادس.pdf",
-   "harakat": false
   },
   {
    "slug": "ibn-taymiyyah-at-tuhfah-al-iraqiyyah",
@@ -7507,13 +7557,6 @@
    "harakat": false
   },
   {
-   "slug": "ibn-kathir-tafsir-7",
-   "title": "تفسير القرآن العظيم - الجزء السابع",
-   "author": "الحافظ ابن كثير",
-   "pdf": "تفسير القرآن العظيم - الجزء السابع.pdf",
-   "harakat": false
-  },
-  {
    "slug": "ibn-abd-al-wahhab-shurut-as-salah",
    "title": "شروط الصلاة وأركانها وواجباتها",
    "author": "الإمام محمد بن عبد الوهاب",
@@ -7573,13 +7616,6 @@
    "title": "جامع المسانيد والسنن - الجزء الثاني",
    "author": "الحافظ ابن كثير",
    "pdf": "جامع المسانيد والسنن - الجزء الثاني.pdf",
-   "harakat": false
-  },
-  {
-   "slug": "ibn-kathir-tafsir-8",
-   "title": "تفسير القرآن العظيم - الجزء الثامن",
-   "author": "الحافظ ابن كثير",
-   "pdf": "تفسير القرآن العظيم - الجزء الثامن.pdf",
    "harakat": false
   },
   {
@@ -8497,7 +8533,164 @@
    "slug": "tabari-tafsir-1",
    "title": "تفسير الطبري - الجزء الأول",
    "author": "الإمام ابن جرير الطبري",
-   "pdf": "تفسير الطبري - الجزء الأول.pdf",
+   "harakat": false,
+   "pdf": "تفسير الطبري - الجزء الأول.pdf"
+  },
+  {
+   "slug": "tabari-tafsir-2",
+   "title": "تفسير الطبري - الجزء الثاني",
+   "author": "الإمام ابن جرير الطبري",
+   "harakat": false,
+   "pdf": "تفسير الطبري - الجزء الثاني.pdf"
+  },
+  {
+   "slug": "tabari-tafsir-3",
+   "title": "تفسير الطبري - الجزء الثالث",
+   "author": "الإمام ابن جرير الطبري",
+   "harakat": false
+  },
+  {
+   "slug": "tabari-tafsir-4",
+   "title": "تفسير الطبري - الجزء الرابع",
+   "author": "الإمام ابن جرير الطبري",
+   "harakat": false
+  },
+  {
+   "slug": "tabari-tafsir-5",
+   "title": "تفسير الطبري - الجزء الخامس",
+   "author": "الإمام ابن جرير الطبري",
+   "harakat": false
+  },
+  {
+   "slug": "tabari-tafsir-6",
+   "title": "تفسير الطبري - الجزء السادس",
+   "author": "الإمام ابن جرير الطبري",
+   "harakat": false
+  },
+  {
+   "slug": "tabari-tafsir-7",
+   "title": "تفسير الطبري - الجزء السابع",
+   "author": "الإمام ابن جرير الطبري",
+   "harakat": false
+  },
+  {
+   "slug": "tabari-tafsir-8",
+   "title": "تفسير الطبري - الجزء الثامن",
+   "author": "الإمام ابن جرير الطبري",
+   "harakat": false
+  },
+  {
+   "slug": "tabari-tafsir-9",
+   "title": "تفسير الطبري - الجزء التاسع",
+   "author": "الإمام ابن جرير الطبري",
+   "harakat": false
+  },
+  {
+   "slug": "tabari-tafsir-10",
+   "title": "تفسير الطبري - الجزء العاشر",
+   "author": "الإمام ابن جرير الطبري",
+   "harakat": false
+  },
+  {
+   "slug": "tabari-tafsir-11",
+   "title": "تفسير الطبري - الجزء الحادي عشر",
+   "author": "الإمام ابن جرير الطبري",
+   "harakat": false
+  },
+  {
+   "slug": "tabari-tafsir-12",
+   "title": "تفسير الطبري - الجزء الثاني عشر",
+   "author": "الإمام ابن جرير الطبري",
+   "harakat": false
+  },
+  {
+   "slug": "tabari-tafsir-13",
+   "title": "تفسير الطبري - الجزء الثالث عشر",
+   "author": "الإمام ابن جرير الطبري",
+   "harakat": false
+  },
+  {
+   "slug": "tabari-tafsir-14",
+   "title": "تفسير الطبري - الجزء الرابع عشر",
+   "author": "الإمام ابن جرير الطبري",
+   "harakat": false
+  },
+  {
+   "slug": "tabari-tafsir-15",
+   "title": "تفسير الطبري - الجزء الخامس عشر",
+   "author": "الإمام ابن جرير الطبري",
+   "harakat": false
+  },
+  {
+   "slug": "tabari-tafsir-16",
+   "title": "تفسير الطبري - الجزء السادس عشر",
+   "author": "الإمام ابن جرير الطبري",
+   "harakat": false
+  },
+  {
+   "slug": "tabari-tafsir-17",
+   "title": "تفسير الطبري - الجزء السابع عشر",
+   "author": "الإمام ابن جرير الطبري",
+   "harakat": false
+  },
+  {
+   "slug": "tabari-tafsir-18",
+   "title": "تفسير الطبري - الجزء الثامن عشر",
+   "author": "الإمام ابن جرير الطبري",
+   "harakat": false
+  },
+  {
+   "slug": "tabari-tafsir-19",
+   "title": "تفسير الطبري - الجزء التاسع عشر",
+   "author": "الإمام ابن جرير الطبري",
+   "harakat": false
+  },
+  {
+   "slug": "tabari-tafsir-20",
+   "title": "تفسير الطبري - الجزء العشرون",
+   "author": "الإمام ابن جرير الطبري",
+   "harakat": false
+  },
+  {
+   "slug": "tabari-tafsir-21",
+   "title": "تفسير الطبري - الجزء الحادي والعشرون",
+   "author": "الإمام ابن جرير الطبري",
+   "harakat": false
+  },
+  {
+   "slug": "tabari-tafsir-22",
+   "title": "تفسير الطبري - الجزء الثاني والعشرون",
+   "author": "الإمام ابن جرير الطبري",
+   "harakat": false
+  },
+  {
+   "slug": "tabari-tafsir-23",
+   "title": "تفسير الطبري - الجزء الثالث والعشرون",
+   "author": "الإمام ابن جرير الطبري",
+   "harakat": false
+  },
+  {
+   "slug": "tabari-tafsir-24",
+   "title": "تفسير الطبري - الجزء الرابع والعشرون",
+   "author": "الإمام ابن جرير الطبري",
+   "harakat": false
+  },
+  {
+   "slug": "tabari-tafsir-25",
+   "title": "تفسير الطبري - الجزء الخامس والعشرون",
+   "author": "الإمام ابن جرير الطبري",
+   "harakat": false
+  },
+  {
+   "slug": "tabari-tafsir-26",
+   "title": "تفسير الطبري - الجزء السادس والعشرون",
+   "author": "الإمام ابن جرير الطبري",
+   "harakat": false
+  },
+  {
+   "slug": "tabari-tafsir-27",
+   "title": "تفسير الطبري - الجزء السابع والعشرون",
+   "author": "الإمام ابن جرير الطبري",
    "harakat": false
   },
   {
@@ -8505,13 +8698,6 @@
    "title": "العلل الواردة في الأحاديث النبوية - الجزء التاسع",
    "author": "الإمام الدارقطني",
    "pdf": "العلل الواردة في الأحاديث النبوية - الجزء التاسع.pdf",
-   "harakat": false
-  },
-  {
-   "slug": "tabari-tafsir-2",
-   "title": "تفسير الطبري - الجزء الثاني",
-   "author": "الإمام ابن جرير الطبري",
-   "pdf": "تفسير الطبري - الجزء الثاني.pdf",
    "harakat": false
   },
   {
