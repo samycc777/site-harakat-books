@@ -17,7 +17,7 @@
 
 /* ===== Base / Classic Look (?look=classic for Bilal) ===== */
 :root{
- color-scheme:light;
+ color-scheme:only light;
  --font:"Lotus Linotype","Amiri",serif;
  --bg:#fbf8f1;--page:#fbf8f1;--card:#fff;
  --ink:#1d1d1b;--heading:#1d1d1b;--brown:#5a4420;--brown2:#3f2f13;--muted:#6b6556;

@@ -41,7 +41,7 @@
       var mc = document.querySelector('meta[name="theme-color"]');
       if (mc) mc.setAttribute('content', bg);
       var cs = document.querySelector('meta[name="color-scheme"]');
-      if (cs) cs.setAttribute('content', dark ? 'dark' : 'light');
+      if (cs) cs.setAttribute('content', dark ? 'dark' : 'only light');
       if (window.MashkulaNative && window.MashkulaNative.setThemeColor) {
         window.MashkulaNative.setThemeColor(bg, !!dark);
       }

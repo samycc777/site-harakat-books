@@ -134,7 +134,8 @@ def head(title, up='', path='', desc='', ld=None, noindex=False, og_title='', og
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
 {robots_meta}<title>{esc(title)}</title>
 <meta property="og:site_name" content="{NAME}">
 <meta property="og:title" content="{og_t}">
