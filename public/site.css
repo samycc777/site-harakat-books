@@ -51,6 +51,7 @@
 html{scroll-behavior:smooth;font-size:calc(100% * var(--uifs,1))}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:1.25rem;line-height:2;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button,input,textarea,select{font-family:inherit}
 :root[data-font=scheherazade] body{line-height:1.95}
 main{max-width:820px;margin:0 auto;padding:1.5rem 1rem 4rem}
 
@@ -239,14 +240,14 @@ section.recent .book .btn{font-size:.78rem;padding:.15rem .58rem;line-height:1.4
 #acct-pop button{font:inherit;font-weight:700;font-size:1rem;cursor:pointer}
 #acct-pop .gbtn{display:flex;justify-content:center;min-height:44px}
 #font-pop{position:absolute;top:calc(100% + 9px);left:0;z-index:20;width:min(312px,calc(100vw - 24px));max-height:calc(100vh - 96px);overflow-y:auto;background:var(--card);border:1px solid var(--edge);border-radius:15px;box-shadow:var(--shadow-lg);padding:8px;text-align:start}
-#font-pop .fp-hdr{font-size:14px;font-weight:700;color:var(--muted);padding:3px 10px 7px;border-bottom:1px solid var(--line);margin-bottom:6px;line-height:1.5}
-#font-pop .fp-opt{display:block;width:100%;text-align:start;background:transparent;border:1px solid transparent;border-radius:10px;padding:7px 10px;margin:2px 0;cursor:pointer;color:var(--ink);font-family:"Amiri",serif;transition:background .12s,border-color .12s}
+#font-pop .fp-hdr{font-size:15.5px;font-weight:700;color:var(--muted);padding:3px 10px 7px;border-bottom:1px solid var(--line);margin-bottom:6px;line-height:1.6}
+#font-pop .fp-opt{display:block;width:100%;text-align:start;background:transparent;border:1px solid transparent;border-radius:10px;padding:7px 10px;margin:2px 0;cursor:pointer;color:var(--ink);font-family:var(--font);transition:background .12s,border-color .12s}
 #font-pop .fp-opt:hover,#font-pop .fp-opt:focus-visible{background:var(--hover);outline:none}
 #font-pop .fp-opt[aria-checked=true]{background:var(--tint);border-color:color-mix(in srgb,var(--accent) 40%,var(--edge))}
 #font-pop .fp-top{display:flex;align-items:baseline;justify-content:space-between;gap:7px;line-height:1.45}
-#font-pop .fp-name{font-size:15px;font-weight:700;color:var(--heading)}
+#font-pop .fp-name{font-size:16px;font-weight:700;color:var(--heading)}
 #font-pop .fp-opt[aria-checked=true] .fp-name{color:var(--accent)}
-#font-pop .fp-meta{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:var(--muted);white-space:nowrap}
+#font-pop .fp-meta{display:inline-flex;align-items:center;gap:5px;font-size:13.5px;color:var(--muted);white-space:nowrap}
 #font-pop .fp-chk{color:var(--accent);font-weight:700;font-size:14px}
 #font-pop .fp-sample{display:block;font-size:18px;line-height:1.95;color:var(--ink);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #font-pop .fp-opt[data-f=amiri] .fp-sample{font-family:"Amiri",serif;font-size:18px}
@@ -256,8 +257,8 @@ section.recent .book .btn{font-size:.78rem;padding:.15rem .58rem;line-height:1.4
 #font-pop .fp-opt[data-f=kitab] .fp-sample{font-family:"Kitab","Amiri",serif;font-size:19px}
 #font-pop .fp-opt[data-f=scheherazade] .fp-sample{font-family:"Scheherazade New","Amiri",serif;font-size:20px;line-height:1.85}
 
-#size-pop{position:absolute;top:calc(100% + 9px);left:0;z-index:20;width:min(286px,calc(100vw - 24px));background:var(--card);border:1px solid var(--edge);border-radius:15px;box-shadow:var(--shadow-lg);padding:11px 12px 12px;text-align:start;font-family:"Amiri",serif}
-#size-pop .sp-hdr{font-size:14.5px;font-weight:700;color:var(--muted);padding:2px 2px 8px;border-bottom:1px solid var(--line);margin-bottom:10px;line-height:1.65}
+#size-pop{position:absolute;top:calc(100% + 9px);left:0;z-index:20;width:min(286px,calc(100vw - 24px));background:var(--card);border:1px solid var(--edge);border-radius:15px;box-shadow:var(--shadow-lg);padding:11px 12px 12px;text-align:start;font-family:var(--font)}
+#size-pop .sp-hdr{font-size:15.5px;font-weight:700;color:var(--muted);padding:2px 2px 8px;border-bottom:1px solid var(--line);margin-bottom:10px;line-height:1.65}
 #size-pop .sp-row{display:flex;align-items:center;gap:8px;margin-bottom:10px}
 #size-pop .sp-step{flex:none;width:44px;height:36px;border-radius:10px;border:1px solid var(--edge);background:var(--bg);color:var(--heading);font-family:var(--font);font-size:16px;font-weight:700;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;transition:background .12s,border-color .12s,color .12s}
 #size-pop .sp-step:hover:not(:disabled),#size-pop .sp-step:focus-visible{background:var(--hover);border-color:var(--accent);color:var(--accent)}
@@ -267,7 +268,7 @@ section.recent .book .btn{font-size:.78rem;padding:.15rem .58rem;line-height:1.4
 #size-pop .sp-val:disabled{cursor:default;opacity:.88}
 #size-pop .sp-range{display:block;width:100%;margin:2px 0 11px;accent-color:var(--accent);cursor:pointer;height:22px}
 #size-pop .sp-presets{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
-#size-pop .sp-pre{border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font-family:"Amiri",serif;font-size:13px;font-weight:700;line-height:1.65;padding:4px 2px;cursor:pointer;text-align:center;white-space:nowrap;transition:background .12s,border-color .12s,color .12s}
+#size-pop .sp-pre{border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14px;font-weight:700;line-height:1.65;padding:4px 2px;cursor:pointer;text-align:center;white-space:nowrap;transition:background .12s,border-color .12s,color .12s}
 #size-pop .sp-pre:hover,#size-pop .sp-pre:focus-visible{background:var(--hover);border-color:var(--edge);color:var(--accent)}
 #size-pop .sp-pre[aria-pressed=true]{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
 
@@ -413,7 +414,6 @@ nav.authors.kinds{display:flex;flex-wrap:wrap;justify-content:center;overflow:vi
 
 /* ===== Editorial Paper & Warm Ink Look (Default for everyone; ?look=classic keeps Bilal's classic look above) ===== */
 :root:not([data-look=classic]){
- --font-ui:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Arabic",Roboto,sans-serif;
  --bg:#f6f2ea;--page:#faf8f3;--card:#fffefb;
  --ink:#1c1915;--heading:#13110d;--brown:#124e4a;--brown2:#0b3835;--muted:#6e665a;
  --line:#e4ddd0;--edge:#cdc3b1;--accent:#124e4a;--gold:#8d6732;--hover:#ede7db;--tint:#e8f0ee;--track-bg:#ebe5d8;
@@ -443,7 +443,7 @@ nav.authors.kinds{display:flex;flex-wrap:wrap;justify-content:center;overflow:vi
 
 /* Flat editorial top bar & masthead */
 :root:not([data-look=classic]) header.topbar{padding:.25rem 0 .85rem;margin-bottom:1.65rem;border-bottom:1px solid var(--line)}
-:root:not([data-look=classic]) .home{padding:.25rem 0;border-radius:0;color:var(--muted);border:0;font-family:var(--font-ui);font-size:.94rem;font-weight:600;line-height:1.5;transition:color .14s}
+:root:not([data-look=classic]) .home{padding:.25rem 0;border-radius:0;color:var(--muted);border:0;font-size:1.08rem;font-weight:700;line-height:1.7;transition:color .14s}
 :root:not([data-look=classic]) .home-ico{color:var(--muted);transition:transform .14s,color .14s}
 :root:not([data-look=classic]) .home:hover,:root:not([data-look=classic]) .home:focus-visible{text-decoration:none;background:transparent;color:var(--heading)}
 :root:not([data-look=classic]) .home:hover .home-ico{transform:translateX(2px);color:var(--accent)}
@@ -451,8 +451,7 @@ nav.authors.kinds{display:flex;flex-wrap:wrap;justify-content:center;overflow:vi
 /* Unified quiet utility buttons across hero and topbar */
 :root:not([data-look=classic]) .top-actions{gap:4px}
 :root:not([data-look=classic]) #theme,:root:not([data-look=classic]) #font,:root:not([data-look=classic]) #fsize,:root:not([data-look=classic]) #lang,:root:not([data-look=classic]) #acct,:root:not([data-look=classic]) #offline-btn,
-:root:not([data-look=classic]) header.topbar #theme,:root:not([data-look=classic]) header.topbar #font,:root:not([data-look=classic]) header.topbar #fsize,:root:not([data-look=classic]) header.topbar #lang,:root:not([data-look=classic]) header.topbar #acct,:root:not([data-look=classic]) header.topbar #offline-btn{width:36px;height:36px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--muted);box-shadow:none;font-family:var(--font-ui);font-size:13px;font-weight:600;letter-spacing:.01em;transition:background .14s,border-color .14s,color .14s}
-:root:not([data-look=classic]) #font,:root:not([data-look=classic]) header.topbar #font{font-family:var(--font);font-size:15px;font-weight:700}
+:root:not([data-look=classic]) header.topbar #theme,:root:not([data-look=classic]) header.topbar #font,:root:not([data-look=classic]) header.topbar #fsize,:root:not([data-look=classic]) header.topbar #lang,:root:not([data-look=classic]) header.topbar #acct,:root:not([data-look=classic]) header.topbar #offline-btn{width:36px;height:36px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--muted);box-shadow:none;font-family:var(--font);font-size:15px;font-weight:700;transition:background .14s,border-color .14s,color .14s}
 :root:not([data-look=classic]) #theme svg,:root:not([data-look=classic]) #acct svg,:root:not([data-look=classic]) #offline-btn svg{width:18px;height:18px}
 :root:not([data-look=classic]) #theme:hover,:root:not([data-look=classic]) #theme:focus-visible,:root:not([data-look=classic]) #font:hover,:root:not([data-look=classic]) #font:focus-visible,:root:not([data-look=classic]) #fsize:hover,:root:not([data-look=classic]) #fsize:focus-visible,:root:not([data-look=classic]) #lang:hover,:root:not([data-look=classic]) #lang:focus-visible,:root:not([data-look=classic]) #acct:hover,:root:not([data-look=classic]) #acct:focus-visible,:root:not([data-look=classic]) #offline-btn:hover,:root:not([data-look=classic]) #offline-btn:focus-visible,
 :root:not([data-look=classic]) header.topbar #theme:hover,:root:not([data-look=classic]) header.topbar #theme:focus-visible,:root:not([data-look=classic]) header.topbar #font:hover,:root:not([data-look=classic]) header.topbar #font:focus-visible,:root:not([data-look=classic]) header.topbar #fsize:hover,:root:not([data-look=classic]) header.topbar #fsize:focus-visible,:root:not([data-look=classic]) header.topbar #lang:hover,:root:not([data-look=classic]) header.topbar #lang:focus-visible,:root:not([data-look=classic]) header.topbar #acct:hover,:root:not([data-look=classic]) header.topbar #acct:focus-visible,:root:not([data-look=classic]) header.topbar #offline-btn:hover,:root:not([data-look=classic]) header.topbar #offline-btn:focus-visible{background:var(--hover);border-color:var(--line);color:var(--heading)}
@@ -465,30 +464,30 @@ nav.authors.kinds{display:flex;flex-wrap:wrap;justify-content:center;overflow:vi
 
 :root:not([data-look=classic]) header.hero{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.65rem 1.25rem;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:.55rem 0 1.05rem;margin-bottom:1.25rem;box-shadow:none}
 :root:not([data-look=classic]) header.hero .top-actions{width:auto;align-self:center;padding:0;margin:0;border:0}
-:root:not([data-look=classic]) h1{color:var(--heading);font-size:clamp(2rem,3.6vw,2.6rem);font-weight:700;line-height:1.5;margin:.35rem 0 1.1rem;letter-spacing:-.01em}
+:root:not([data-look=classic]) h1{color:var(--heading);font-size:clamp(2rem,3.6vw,2.6rem);font-weight:700;line-height:1.5;margin:.35rem 0 1.1rem}
 :root:not([data-look=classic]) header.hero h1{order:-1;display:block;text-align:start;margin:0;font-size:clamp(1.75rem,3vw,2.25rem);line-height:1.45}
 :root:not([data-look=classic]) header.hero h1::before,:root:not([data-look=classic]) header.hero h1::after{content:none;display:none}
 :root:not([data-look=classic]) .quick-links{flex-basis:100%;justify-content:flex-start;margin:.3rem 0 0;gap:.5rem}
 :root:not([data-look=classic]) .quick-links:empty{display:none}
-:root:not([data-look=classic]) a.start{margin:0;font-family:var(--font-ui);font-size:.9rem;font-weight:600;padding:.42rem 1.1rem;line-height:1.5;border-radius:8px;box-shadow:none}
+:root:not([data-look=classic]) a.start{margin:0;font-size:1.06rem;font-weight:700;padding:.34rem 1.15rem;line-height:1.7;border-radius:8px;box-shadow:none}
 :root:not([data-look=classic]) a.start:hover{transform:none;box-shadow:none}
-:root:not([data-look=classic]) a.pill-sub{background:transparent;color:var(--ink);border:1px solid var(--edge);border-radius:7px;font-family:var(--font-ui);font-size:.86rem;font-weight:600;line-height:1.5;padding:.34rem .9rem;box-shadow:none}
+:root:not([data-look=classic]) a.pill-sub{background:transparent;color:var(--ink);border:1px solid var(--edge);border-radius:7px;font-size:1rem;font-weight:700;line-height:1.7;padding:.28rem .95rem;box-shadow:none}
 :root:not([data-look=classic]) a.pill-sub:hover,:root:not([data-look=classic]) a.pill-sub:focus-visible{background:var(--hover);border-color:var(--accent);color:var(--accent);transform:none}
 
 /* Crisp editorial segmented controls (.controls, .views) */
 :root:not([data-look=classic]) .controls{justify-content:space-between;align-items:center;gap:.6rem 1rem;margin:0 0 .85rem}
 :root:not([data-look=classic]) .views{display:inline-flex;padding:3px;border-radius:8px;background:var(--track-bg);border:1px solid var(--line);gap:2px;box-shadow:none}
-:root:not([data-look=classic]) .views button{font-family:var(--font-ui);font-size:.86rem;font-weight:500;line-height:1.5;padding:.32rem .92rem;border:0;border-radius:6px;background:transparent;color:var(--muted);transition:background .12s,color .12s}
-:root:not([data-look=classic]) .views.harakat button{font-size:.86rem;padding:.32rem .85rem}
+:root:not([data-look=classic]) .views button{font-family:var(--font);font-size:1.04rem;font-weight:400;line-height:1.65;padding:.22rem .95rem;border:0;border-radius:6px;background:transparent;color:var(--muted);transition:background .12s,color .12s}
+:root:not([data-look=classic]) .views.harakat button{font-size:1.02rem;padding:.22rem .88rem}
 :root:not([data-look=classic]) .views button:hover,:root:not([data-look=classic]) .views button:focus-visible{background:transparent;color:var(--heading)}
-:root:not([data-look=classic]) .views button[aria-pressed=true]{background:var(--card);color:var(--heading);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.07),0 0 0 1px var(--line)}
+:root:not([data-look=classic]) .views button[aria-pressed=true]{background:var(--card);color:var(--heading);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.07),0 0 0 1px var(--line)}
 :root:not([data-look=classic]) main:not(.home-page)>.views.harakat{display:flex;width:fit-content;margin:0 auto 1rem}
 
 /* Flat sticky search bar */
 :root:not([data-look=classic]) .bar{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;padding:.45rem 0 .75rem;margin:0 0 1.25rem;border-bottom:1px solid var(--line)}
 :root:not([data-look=classic]) .q-ico{inset-inline-start:.95rem;width:1.1rem;height:1.1rem;color:var(--muted);transition:color .14s}
 :root:not([data-look=classic]) .search-field:focus-within .q-ico{color:var(--accent)}
-:root:not([data-look=classic]) .bar input{font-family:var(--font-ui);font-size:.98rem;line-height:1.6;padding:.56rem 2.75rem;border:1px solid var(--edge);border-radius:8px;background:var(--card);color:var(--ink);box-shadow:none;transition:border-color .14s,box-shadow .14s}
+:root:not([data-look=classic]) .bar input{font-family:var(--font);font-size:1.12rem;line-height:1.7;padding:.46rem 2.75rem;border:1px solid var(--edge);border-radius:8px;background:var(--card);color:var(--ink);box-shadow:none;transition:border-color .14s,box-shadow .14s}
 :root:not([data-look=classic]) .bar input::placeholder{color:var(--muted);opacity:.9}
 :root:not([data-look=classic]) .bar input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 18%,transparent)}
 
@@ -496,24 +495,24 @@ nav.authors.kinds{display:flex;flex-wrap:wrap;justify-content:center;overflow:vi
 :root:not([data-look=classic]) .recents{gap:.65rem;margin:0 0 1.25rem}
 :root:not([data-look=classic]) section.recent{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:0 0 .55rem;overflow:hidden;box-shadow:none}
 :root:not([data-look=classic]) .recents section.recent{margin:0}
-:root:not([data-look=classic]) section.recent summary{padding:.52rem .9rem;transition:background .12s}
+:root:not([data-look=classic]) section.recent summary{padding:.44rem .9rem;transition:background .12s}
 :root:not([data-look=classic]) section.recent summary:hover{background:var(--hover)}
-:root:not([data-look=classic]) section.recent h2{margin:0;padding:0;border:0;font-family:var(--font-ui);font-size:.88rem;line-height:1.5;font-weight:600;color:var(--heading);text-align:start;display:flex;align-items:center;gap:.45rem}
+:root:not([data-look=classic]) section.recent h2{margin:0;padding:0;border:0;font-size:1.08rem;line-height:1.7;font-weight:700;color:var(--heading);text-align:start;display:flex;align-items:center;gap:.45rem}
 :root:not([data-look=classic]) section.recent h2::before{display:none}
-:root:not([data-look=classic]) section.recent h2 span{font-family:var(--font-ui);font-size:.86em;font-weight:500;color:var(--muted);background:transparent;padding:0;border-radius:0;opacity:1;font-variant-numeric:tabular-nums}
+:root:not([data-look=classic]) section.recent h2 span{font-size:.88em;font-weight:400;color:var(--muted);background:transparent;padding:0;border-radius:0;opacity:1;font-variant-numeric:tabular-nums}
 :root:not([data-look=classic]) section.recent summary h2::after{margin-inline-start:auto;font-size:.8em;color:var(--muted);opacity:.85}
 :root:not([data-look=classic]) section.recent details[open]>ul{border-top:1px solid var(--line);background:var(--card)}
 :root:not([data-look=classic]) section.recent .book{padding:.48rem .85rem;gap:.65rem}
-:root:not([data-look=classic]) section.recent .book h3{font-size:1.02rem;line-height:1.6}
-:root:not([data-look=classic]) section.recent .book .meta{font-size:.78rem;line-height:1.45;margin-top:0}
-:root:not([data-look=classic]) section.recent .book .btn{font-size:.76rem;padding:.18rem .58rem;line-height:1.45;border-radius:6px}
+:root:not([data-look=classic]) section.recent .book h3{font-size:1.08rem;line-height:1.7}
+:root:not([data-look=classic]) section.recent .book .meta{font-size:.92rem;line-height:1.55;margin-top:0}
+:root:not([data-look=classic]) section.recent .book .btn{font-size:.88rem;padding:.14rem .62rem;line-height:1.55;border-radius:6px}
 
 /* Printed editorial index (fihris) for authors & sciences on homepage */
 :root:not([data-look=classic]) main.home-page>nav.authors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 1.8rem;margin:.25rem 0 2.5rem;padding:0 0 1.25rem;border-bottom:1px solid var(--line)}
 :root[data-view=science]:not([data-look=classic]) main.home-page>nav.authors{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 1.4rem}
 :root:not([data-look=classic]) main.home-page>nav.authors a{display:flex;align-items:baseline;justify-content:space-between;gap:.65rem;padding:.46rem .3rem;border:0;border-bottom:1px solid color-mix(in srgb,var(--line) 72%,transparent);border-radius:0;background:transparent;color:var(--ink);font-size:1.06rem;line-height:1.65;white-space:normal;text-align:start;box-shadow:none;transition:background .12s,color .12s,border-color .12s}
 :root:not([data-look=classic]) main.home-page>nav.authors a:hover,:root:not([data-look=classic]) main.home-page>nav.authors a:focus-visible{background:var(--hover);border-bottom-color:var(--edge);color:var(--accent);transform:none;box-shadow:none}
-:root:not([data-look=classic]) main.home-page>nav.authors a span{flex:none;display:inline;padding:0;border-radius:0;background:transparent;color:var(--muted);font-family:var(--font-ui);font-size:.8rem;font-weight:500;line-height:1.4;font-variant-numeric:tabular-nums}
+:root:not([data-look=classic]) main.home-page>nav.authors a span{flex:none;display:inline;padding:0;border-radius:0;background:transparent;color:var(--muted);font-size:.92rem;font-weight:400;line-height:1.5;font-variant-numeric:tabular-nums}
 :root:not([data-look=classic]) main.home-page>nav.authors a:hover span{background:transparent;color:var(--accent)}
 
 /* Secondary author / kind jump links on subpages */
@@ -522,15 +521,15 @@ nav.authors.kinds{display:flex;flex-wrap:wrap;justify-content:center;overflow:vi
 :root:not([data-look=classic]) nav.authors.kinds{justify-content:center;margin:0 0 1.35rem}
 :root:not([data-look=classic]) main:not(.home-page) nav.authors a{display:inline-flex;align-items:baseline;gap:.35rem;padding:.26rem .8rem;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:1.02rem;line-height:1.7;box-shadow:none;transition:background .12s,border-color .12s,color .12s}
 :root:not([data-look=classic]) main:not(.home-page) nav.authors a:hover,:root:not([data-look=classic]) main:not(.home-page) nav.authors a:focus-visible{background:var(--hover);border-color:var(--edge);color:var(--accent)}
-:root:not([data-look=classic]) main:not(.home-page) nav.authors span{font-family:var(--font-ui);color:var(--muted);font-size:.82rem;font-variant-numeric:tabular-nums}
+:root:not([data-look=classic]) main:not(.home-page) nav.authors span{color:var(--muted);font-size:.94rem;font-variant-numeric:tabular-nums}
 
 /* Clean typographic section headings & flat category kickers */
 :root:not([data-look=classic]) section.v-author,:root:not([data-look=classic]) section.v-science,:root:not([data-look=classic]) section#soon,:root:not([data-look=classic]) section[id^="sh"]{margin-top:2.75rem}
 :root:not([data-look=classic]) h2{position:relative;text-align:start;font-size:1.58rem;font-weight:700;color:var(--heading);margin:0 0 .7rem;padding:0 0 .45rem;border-bottom:1.5px solid var(--edge)}
 :root:not([data-look=classic]) h2::before{content:none;display:none}
 :root:not([data-look=classic]) h2 a:hover,:root:not([data-look=classic]) h2 a:focus-visible{color:var(--accent);text-decoration:none}
-:root:not([data-look=classic]) .group h3.kind{display:block;font-family:var(--font-ui);font-size:.8rem;font-weight:600;color:var(--muted);background:transparent;border:0;padding:0;border-radius:0;margin:1.15rem 0 .4rem;line-height:1.5;letter-spacing:.01em}
-:root:not([data-look=classic]) .group.top h3.kind{font-size:.86rem;margin-top:1.5rem}
+:root:not([data-look=classic]) .group h3.kind{display:block;font-size:1rem;font-weight:700;color:var(--muted);background:transparent;border:0;padding:0;border-radius:0;margin:1.15rem 0 .4rem;line-height:1.7}
+:root:not([data-look=classic]) .group.top h3.kind{font-size:1.08rem;margin-top:1.5rem}
 :root:not([data-look=classic]) .group:first-child h3.kind{margin-top:.35rem}
 :root:not([data-look=classic]) .group h3.kind span{opacity:.85;font-weight:400;font-variant-numeric:tabular-nums}
 
@@ -541,10 +540,10 @@ nav.authors.kinds{display:flex;flex-wrap:wrap;justify-content:center;overflow:vi
 :root:not([data-look=classic]) .book:hover{background:var(--hover)}
 :root:not([data-look=classic]) .book h3{font-size:1.3rem;font-weight:700;line-height:1.9;color:var(--heading)}
 :root:not([data-look=classic]) .book h3 a:hover,:root:not([data-look=classic]) .book h3 a:focus-visible{color:var(--accent);text-decoration:none}
-:root:not([data-look=classic]) .book .meta{display:block;font-family:var(--font-ui);font-size:.84rem;line-height:1.65;color:var(--muted);margin-top:.12rem}
+:root:not([data-look=classic]) .book .meta{display:block;font-size:.98rem;line-height:1.75;color:var(--muted);margin-top:.12rem}
 :root:not([data-look=classic]) .book .meta .src{color:var(--muted);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--muted) 42%,transparent);text-underline-offset:.25em;transition:color .12s,text-decoration-color .12s}
 :root:not([data-look=classic]) .book .meta .src:hover,:root:not([data-look=classic]) .book .meta .src:focus-visible{color:var(--accent);text-decoration-color:var(--accent)}
-:root:not([data-look=classic]) .book .btn{background:transparent;color:var(--muted);border:1px solid var(--edge);border-radius:6px;font-family:var(--font-ui);font-size:.8rem;font-weight:600;padding:.28rem .8rem;line-height:1.55;transition:background .12s,color .12s,border-color .12s}
+:root:not([data-look=classic]) .book .btn{background:transparent;color:var(--muted);border:1px solid var(--edge);border-radius:6px;font-size:.94rem;font-weight:700;padding:.22rem .85rem;line-height:1.65;transition:background .12s,color .12s,border-color .12s}
 :root:not([data-look=classic]) .book .btn:hover,:root:not([data-look=classic]) .book .btn:focus-visible{background:var(--tint);color:var(--accent);border-color:var(--accent)}
 :root:not([data-look=classic]) .soon-book{padding:.75rem .45rem;border-bottom:1px solid var(--line)}
 :root:not([data-look=classic]) .soon-book .t{font-size:1.22rem;line-height:1.85}
@@ -560,14 +559,14 @@ nav.authors.kinds{display:flex;flex-wrap:wrap;justify-content:center;overflow:vi
 :root:not([data-look=classic]) .read h1{max-width:46rem;margin:.2rem auto .35rem;text-align:center;color:var(--heading);font-size:clamp(1.85rem,3.2vw,2.55rem);line-height:1.6}
 :root:not([data-look=classic]) .read .sub{max-width:42rem;margin:0 auto 1.15rem;font-size:1.05rem;line-height:1.8;color:var(--muted)}
 :root:not([data-look=classic]) .actions{gap:.5rem;margin:0 0 1.85rem;padding-bottom:1.35rem;border-bottom:1px solid var(--line)}
-:root:not([data-look=classic]) .actions .btn{border-radius:7px;padding:.36rem .95rem;font-family:var(--font-ui);font-size:.85rem;font-weight:600;line-height:1.55;box-shadow:none}
+:root:not([data-look=classic]) .actions .btn{border-radius:7px;padding:.3rem .95rem;font-size:1rem;font-weight:700;line-height:1.65;box-shadow:none}
 :root:not([data-look=classic]) .actions .btn.light{background:transparent;color:var(--ink);border-color:var(--edge)}
 :root:not([data-look=classic]) .actions .btn.light:hover,:root:not([data-look=classic]) .actions .btn.light:focus-visible{background:var(--hover);border-color:var(--accent);color:var(--accent)}
-:root:not([data-look=classic]) .actions .meta{font-family:var(--font-ui);font-size:.86rem;margin-top:.2rem;color:var(--muted)}
+:root:not([data-look=classic]) .actions .meta{font-size:1rem;margin-top:.2rem;color:var(--muted)}
 :root:not([data-look=classic]) .actions .meta .src{color:var(--accent);font-weight:600;text-decoration:none}
 :root:not([data-look=classic]) .actions .meta .src:hover{text-decoration:underline;text-underline-offset:.3em}
 :root:not([data-look=classic]) .read-tools{border-radius:7px;overflow:hidden;border:1px solid var(--edge);background:var(--card);box-shadow:none}
-:root:not([data-look=classic]) .read-tools .tool-btn{border:0;border-inline-end:1px solid var(--line);border-radius:0;padding:.34rem .75rem;font-family:var(--font-ui);font-size:.85rem;font-weight:600;line-height:1.55;background:transparent;color:var(--ink)}
+:root:not([data-look=classic]) .read-tools .tool-btn{border:0;border-inline-end:1px solid var(--line);border-radius:0;padding:.28rem .8rem;font-family:var(--font);font-size:1rem;font-weight:700;line-height:1.65;background:transparent;color:var(--ink)}
 :root:not([data-look=classic]) .read-tools .tool-btn:last-child{border-inline-end:0}
 :root:not([data-look=classic]) .read-tools .tool-btn:hover:not(:disabled),:root:not([data-look=classic]) .read-tools .tool-btn:focus-visible{background:var(--hover);color:var(--accent)}
 :root:not([data-look=classic]) .read-tools .tool-btn[aria-pressed=true]{background:var(--tint);color:var(--accent)}
@@ -582,9 +581,8 @@ nav.authors.kinds{display:flex;flex-wrap:wrap;justify-content:center;overflow:vi
 :root:not([data-look=classic]) .nref{border-color:color-mix(in srgb,var(--accent) 26%,var(--line));background:var(--tint);color:var(--accent)}
 :root:not([data-look=classic]) .nref:hover,:root:not([data-look=classic]) .nref:focus-visible,:root:not([data-look=classic]) .nref[aria-expanded=true]{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
 
-/* Crisp floating overlays & UI font on popovers */
+/* Crisp floating overlays */
 :root:not([data-look=classic]) #acct-pop,:root:not([data-look=classic]) #font-pop,:root:not([data-look=classic]) #size-pop,:root:not([data-look=classic]) #toc,:root:not([data-look=classic]) #bm-pop,:root:not([data-look=classic]) #findbar,:root:not([data-look=classic]) .note-pop,:root:not([data-look=classic]) #harakat-bar{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none;border-color:var(--edge);border-radius:10px}
-:root:not([data-look=classic]) #font-pop .fp-hdr,:root:not([data-look=classic]) #font-pop .fp-name,:root:not([data-look=classic]) #font-pop .fp-meta,:root:not([data-look=classic]) #size-pop,:root:not([data-look=classic]) #size-pop .sp-step,:root:not([data-look=classic]) #size-pop .sp-val,:root:not([data-look=classic]) #size-pop .sp-pre,:root:not([data-look=classic]) #acct-pop,:root:not([data-look=classic]) #findbar input,:root:not([data-look=classic]) #findbar .cnt,:root:not([data-look=classic]) .prog .pct,:root:not([data-look=classic]) .bm-chip,:root:not([data-look=classic]) .mode-banner,:root:not([data-look=classic]) #sel-pop button,:root:not([data-look=classic]) .off-stats,:root:not([data-look=classic]) .off-tabs button,:root:not([data-look=classic]) .off-search input{font-family:var(--font-ui)}
 :root:not([data-look=classic]) #fab button{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none;border-color:var(--edge);color:var(--muted);border-radius:10px;width:2.5rem;height:2.5rem;box-shadow:var(--shadow-sm)}
 :root:not([data-look=classic]) #fab #bmbtn.has-bm,:root:not([data-look=classic]) #fab #totop.back{background:var(--tint);border-color:color-mix(in srgb,var(--accent) 40%,var(--edge));color:var(--accent)}
 :root:not([data-look=classic]) #fab button:hover,:root:not([data-look=classic]) #fab button:focus-visible{background:var(--hover);color:var(--heading);border-color:var(--accent);transform:none}
@@ -767,8 +765,8 @@ nav.authors.kinds{display:flex;flex-wrap:wrap;justify-content:center;overflow:vi
  :root:not([data-look=classic]) header.topbar{margin-bottom:1.15rem;padding-bottom:.65rem}
  :root:not([data-look=classic]) .book{padding:.78rem .25rem;gap:.75rem}
  :root:not([data-look=classic]) .book h3{font-size:1.18rem}
- :root:not([data-look=classic]) .book .meta{font-size:.8rem}
- :root:not([data-look=classic]) .book .btn{padding:.26rem .68rem;font-size:.78rem}
+ :root:not([data-look=classic]) .book .meta{font-size:.92rem}
+ :root:not([data-look=classic]) .book .btn{padding:.22rem .72rem;font-size:.88rem}
  :root:not([data-look=classic]) .soon-book{padding:.7rem .25rem}
  :root:not([data-look=classic]) ol.order>li{padding-inline-start:3rem}
  :root:not([data-look=classic]) ol.order>li::before{inset-inline-start:.35rem;width:1.85rem;height:1.85rem;font-size:.88rem}
@@ -782,26 +780,26 @@ nav.authors.kinds{display:flex;flex-wrap:wrap;justify-content:center;overflow:vi
  :root:not([data-look=classic]) main:not(.home-page)>nav.authors{display:flex;flex-wrap:wrap;justify-content:center;overflow:visible}
  :root:not([data-look=classic]) main:not(.home-page) nav.authors a,nav.authors a{font-size:.98rem;padding:.24rem .72rem}
  :root:not([data-look=classic]) section.recent .book{padding:.36rem .7rem;gap:.5rem}
- :root:not([data-look=classic]) section.recent .book h3{font-size:.94rem}
- :root:not([data-look=classic]) section.recent .book .meta{font-size:.75rem}
- :root:not([data-look=classic]) section.recent .book .btn{padding:.14rem .5rem;font-size:.74rem}
+ :root:not([data-look=classic]) section.recent .book h3{font-size:1.02rem}
+ :root:not([data-look=classic]) section.recent .book .meta{font-size:.88rem}
+ :root:not([data-look=classic]) section.recent .book .btn{padding:.14rem .55rem;font-size:.84rem}
  #acct-pop{left:0;min-width:15rem}
  .top-actions{gap:3px}
  #theme,#font,#fsize,#lang,#acct,#offline-btn,:root:not([data-look=classic]) #theme,:root:not([data-look=classic]) #font,:root:not([data-look=classic]) #fsize,:root:not([data-look=classic]) #lang,:root:not([data-look=classic]) #acct,:root:not([data-look=classic]) #offline-btn,:root:not([data-look=classic]) header.topbar #theme,:root:not([data-look=classic]) header.topbar #font,:root:not([data-look=classic]) header.topbar #fsize,:root:not([data-look=classic]) header.topbar #lang,:root:not([data-look=classic]) header.topbar #acct,:root:not([data-look=classic]) header.topbar #offline-btn{width:33px;height:33px}
- #font,#fsize,#lang{font-size:12px}
+ #font,#fsize,#lang,:root:not([data-look=classic]) #font,:root:not([data-look=classic]) #fsize,:root:not([data-look=classic]) #lang,:root:not([data-look=classic]) header.topbar #font,:root:not([data-look=classic]) header.topbar #fsize,:root:not([data-look=classic]) header.topbar #lang{font-size:14px}
  #theme svg,#acct svg,#offline-btn svg{width:17px;height:17px}
  header.topbar{gap:6px}
- .home,:root:not([data-look=classic]) .home{font-size:14px;padding:4px 2px;gap:4px;white-space:nowrap}
+ .home,:root:not([data-look=classic]) .home{font-size:16px;padding:4px 2px;gap:4px;white-space:nowrap}
  .home-ico{width:16px;height:16px}
  #font-pop{left:0;width:min(296px,calc(100vw - 24px))}
  #size-pop{left:0;width:min(276px,calc(100vw - 24px))}
  .controls{gap:.45rem .55rem}
- :root:not([data-look=classic]) .views button,.views button{padding:.28rem .82rem;font-size:.82rem}
- :root:not([data-look=classic]) .views.harakat button,.views.harakat button{padding:.26rem .75rem;font-size:.8rem}
+ :root:not([data-look=classic]) .views button,.views button{padding:.2rem .85rem;font-size:.96rem}
+ :root:not([data-look=classic]) .views.harakat button,.views.harakat button{padding:.2rem .78rem;font-size:.94rem}
  .actions{gap:.45rem}
- .actions .btn{padding:.34rem .82rem;font-size:.82rem}
+ .actions .btn{padding:.28rem .85rem;font-size:.94rem}
  .read-tools{flex-wrap:wrap;justify-content:center;max-width:100%}
- .read-tools .tool-btn,:root:not([data-look=classic]) .read-tools .tool-btn{padding:6px 10px;font-size:13.5px;min-width:36px}
+ .read-tools .tool-btn,:root:not([data-look=classic]) .read-tools .tool-btn{padding:5px 10px;font-size:15.5px;min-width:36px}
  .note-pop{font-size:calc(1.12rem * var(--fs,1.5));line-height:1.95;padding:.65rem .85rem .75rem max(2.3rem,1.7em)}
  #fab{bottom:.85rem;left:.85rem}
  #fab button{width:2.4rem;height:2.4rem;margin-left:.4rem}
@@ -824,7 +822,7 @@ nav.authors.kinds{display:flex;flex-wrap:wrap;justify-content:center;overflow:vi
 
 /* Offline library & PWA controls (offline.js) */
 #offline-btn{position:relative}
-#offline-btn .off-badge{position:absolute;top:-.22rem;inset-inline-end:-.22rem;min-width:1.15rem;height:1.15rem;padding:0 .26rem;border-radius:999px;background:var(--accent);color:var(--btn-ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:.66rem;font-weight:700;line-height:1.15rem;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.22)}
+#offline-btn .off-badge{position:absolute;top:-.22rem;inset-inline-end:-.22rem;min-width:1.15rem;height:1.15rem;padding:0 .26rem;border-radius:999px;background:var(--accent);color:var(--btn-ink);font-family:var(--font);font-size:.76rem;font-weight:700;line-height:1.15rem;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.22)}
 #offline-btn.is-offline::after{content:"";position:absolute;bottom:.08rem;inset-inline-start:.08rem;width:.52rem;height:.52rem;border-radius:50%;background:#d97706;border:1.5px solid var(--card)}
 #offline-btn.is-busy svg{animation:off-pulse 1.1s ease-in-out infinite}
 @keyframes off-pulse{0%,100%{opacity:1}50%{opacity:.4}}
