@@ -60,6 +60,15 @@
   document.addEventListener('km:pop', function (e) { if (e.detail !== 'toc') close(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.hidden) close(true); });
 
+  function syncTocLabel() {
+    var lbl = (window.KM_I18N && window.KM_I18N.t && window.KM_I18N.t('toc')) || 'الفهرس';
+    btn.title = lbl;
+    btn.setAttribute('aria-label', lbl);
+    pop.setAttribute('aria-label', lbl);
+  }
+  syncTocLabel();
+  document.addEventListener('km:lang', syncTocLabel);
+
   // the button shows once the reader is past the title
   var on = false;
   function vis() {

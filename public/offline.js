@@ -396,8 +396,9 @@
   }
 
   // ---- UI: Homepage subtle saved marks & offline banner ----
-  function updateListMarks() {
-    var links = document.querySelectorAll('li.book h3 a[href]');
+  function updateListMarks(root) {
+    var scope = root || document;
+    var links = scope.querySelectorAll('li.book .book-title a[href], li.book h3 a[href]');
     for (var i = 0; i < links.length; i++) {
       var a = links[i];
       var href = a.getAttribute('href') || '';
@@ -419,12 +420,16 @@
         mark.remove();
       }
     }
-    applySavedFilter();
+    if (!root) applySavedFilter();
   }
 
   function applySavedFilter() {
     var home = document.querySelector('main.home-page');
     if (!home) return;
+    if (window.KM_CATALOG && window.KM_CATALOG.setSavedFilter) {
+      window.KM_CATALOG.setSavedFilter(savedFilterOnly, saved);
+      return;
+    }
     var items = home.querySelectorAll('section.v-author li.book, section.v-science li.book');
     if (!savedFilterOnly) {
       for (var i = 0; i < items.length; i++) items[i].style.display = '';
@@ -1029,8 +1034,11 @@
         if (wasOpen) openModal();
       }
     });
-    document.addEventListener('km:view', function () { setTimeout(updateListMarks, 50); });
+    document.addEventListener('km:view', function () { setTimeout(function () { updateListMarks(); }, 50); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modalEl) closeModal(); });
+    if (window.KM_CATALOG && window.KM_CATALOG.decorate) {
+      window.KM_CATALOG.decorate(updateListMarks);
+    }
 
     updateAllUI();
   }

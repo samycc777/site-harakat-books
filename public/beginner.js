@@ -136,7 +136,6 @@
   }
 
   function setDict(on) {
-    if (on && !wrapped) wrapWords();
     dictOn = on;
     if (on && practiceOn) setPractice(false);
     art.classList.toggle('dict-on', on);
@@ -147,9 +146,34 @@
     if (!banner.hidden) updateBanner();
   }
 
-  function openDictFor(sp) {
-    var vow = sp.dataset.v || sp.textContent.trim();
-    var bare = sp.dataset.b || stripHarakat(vow);
+  function wordAtPoint(x, y) {
+    var node = null, offset = 0;
+    if (document.caretPositionFromPoint) {
+      var pos = document.caretPositionFromPoint(x, y);
+      if (pos) { node = pos.offsetNode; offset = pos.offset; }
+    } else if (document.caretRangeFromPoint) {
+      var rng = document.caretRangeFromPoint(x, y);
+      if (rng) { node = rng.startContainer; offset = rng.startOffset; }
+    }
+    if (!node || node.nodeType !== 3 || !art.contains(node)) return null;
+    var p = node.parentElement;
+    if (p && p.closest('.nref, button, input, textarea, .fn, .ex-ans-panel')) return null;
+    var str = node.nodeValue || '', m;
+    AR_WORD.lastIndex = 0;
+    while ((m = AR_WORD.exec(str))) {
+      var start = m.index, end = start + m[0].length;
+      if (offset >= start && offset <= end) {
+        var wr = document.createRange();
+        wr.setStart(node, start);
+        wr.setEnd(node, end);
+        var rect = wr.getBoundingClientRect();
+        return { v: m[0], b: stripHarakat(m[0]), rect: rect };
+      }
+    }
+    return null;
+  }
+
+  function openDictFor(vow, bare, rect) {
     if (!bare) return;
     document.dispatchEvent(new CustomEvent('km:pop', { detail: 'dict' }));
     if (!dictPop) {
@@ -169,9 +193,9 @@
     var listLbl = (L === 'en' ? 'My Vocab' : L === 'fr' ? 'Mes fiches' : 'مُفْرَدَاتِي') + ' (' + list.length + ')';
 
     dictPop.innerHTML =
-      '<button type="button" class="x" aria-label="إغلاق">×</button>' +
-      '<div class="dw">' + vow + '</div>' +
-      '<div class="db">' + bare + '</div>' +
+      '<button type="button" class="x" aria-label="' + t('close_label') + '">×</button>' +
+      '<div class="dw" dir="rtl">' + vow + '</div>' +
+      '<div class="db" dir="rtl">' + bare + '</div>' +
       '<div class="dlinks">' +
         '<a target="_blank" rel="noopener" href="https://www.almaany.com/ar/dict/ar-ar/' + enc + '/">المعاني (عربي)</a>' +
         '<a target="_blank" rel="noopener" href="https://www.almaany.com/en/dict/ar-en/' + enc + '/">Almaany EN</a>' +
@@ -190,7 +214,7 @@
         cur.unshift({ v: vow, b: bare, book: bookTitle, slug: slug, t: Date.now() });
         saveVocab(cur.slice(0, 500));
       }
-      openDictFor(sp);
+      openDictFor(vow, bare, rect);
     };
     dictPop.querySelector('#d-open-v').onclick = function () {
       closeDictPop();
@@ -198,13 +222,12 @@
     };
 
     dictPop.hidden = false;
-    var r = sp.getBoundingClientRect();
     var vw = document.documentElement.clientWidth, vh = window.innerHeight;
     var w = dictPop.offsetWidth, h = dictPop.offsetHeight;
-    var left = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, vw - w - 8));
-    var below = vh - r.bottom > h + 16 || r.top < h + 16;
+    var left = Math.max(8, Math.min(rect.left + rect.width / 2 - w / 2, vw - w - 8));
+    var below = vh - rect.bottom > h + 16 || rect.top < h + 16;
     dictPop.style.left = (left + window.scrollX) + 'px';
-    dictPop.style.top = (below ? r.bottom + 8 : r.top - h - 8) + window.scrollY + 'px';
+    dictPop.style.top = (below ? rect.bottom + 8 : rect.top - h - 8) + window.scrollY + 'px';
   }
 
   function openVocabDrawer() {
@@ -278,13 +301,21 @@
   art.addEventListener('click', function (e) {
     if (!practiceOn && !dictOn) return;
     var sp = e.target.closest('span.hw');
-    if (!sp || !art.contains(sp)) return;
     if (practiceOn) {
+      if (!sp || !art.contains(sp)) return;
       var peeked = sp.classList.toggle('peek');
       sp.textContent = peeked ? sp.dataset.v : sp.dataset.b;
     } else if (dictOn) {
+      var hit = null;
+      if (sp && art.contains(sp)) {
+        var v = sp.dataset.v || sp.textContent.trim();
+        hit = { v: v, b: sp.dataset.b || stripHarakat(v), rect: sp.getBoundingClientRect() };
+      } else {
+        hit = wordAtPoint(e.clientX, e.clientY);
+      }
+      if (!hit || !hit.b) return;
       e.stopPropagation();
-      openDictFor(sp);
+      openDictFor(hit.v, hit.b, hit.rect);
     }
   });
 
@@ -350,6 +381,15 @@
 
   function hideSelPop() { if (selPop) selPop.hidden = true; }
 
+  function formatCitation(text, strip) {
+    var body = strip ? stripHarakat(text) : text;
+    var title = strip ? stripHarakat(bookTitle) : bookTitle;
+    var author = strip ? stripHarakat(bookAuthor) : bookAuthor;
+    var url = location.origin + location.pathname + (selParaNum ? '#p' + selParaNum : '');
+    var attr = title + (author ? ' — ' + author : '');
+    return '«' + body + '»\n— ' + attr + '\n' + url;
+  }
+
   function showSelPop() {
     var s = window.getSelection();
     if (!s || s.isCollapsed) { hideSelPop(); return; }
@@ -364,13 +404,24 @@
       selPop.id = 'sel-pop';
       selPop.hidden = true;
       selPop.innerHTML =
+        '<button type="button" id="sp-cite"></button>' +
+        '<button type="button" id="sp-cite-plain"></button>' +
         '<button type="button" id="sp-bm"></button>' +
         '<button type="button" id="sp-quote"></button>' +
         '<button type="button" id="sp-link"></button>';
       document.body.appendChild(selPop);
-      selPop.querySelector('#sp-bm').onmousedown = function (e) { e.preventDefault(); };
-      selPop.querySelector('#sp-quote').onmousedown = function (e) { e.preventDefault(); };
-      selPop.querySelector('#sp-link').onmousedown = function (e) { e.preventDefault(); };
+      var spBtns = selPop.querySelectorAll('button');
+      for (var bi = 0; bi < spBtns.length; bi++) spBtns[bi].onmousedown = function (e) { e.preventDefault(); };
+      selPop.querySelector('#sp-cite').onclick = function () {
+        if (navigator.clipboard) navigator.clipboard.writeText(formatCitation(selText, false)).catch(function () {});
+        this.textContent = t('copied');
+        setTimeout(hideSelPop, 900);
+      };
+      selPop.querySelector('#sp-cite-plain').onclick = function () {
+        if (navigator.clipboard) navigator.clipboard.writeText(formatCitation(selText, true)).catch(function () {});
+        this.textContent = t('copied');
+        setTimeout(hideSelPop, 900);
+      };
       selPop.querySelector('#sp-bm').onclick = function () {
         if (selParaNum && window.KM_BOOKMARK) window.KM_BOOKMARK.setPara(selParaNum - 1);
         hideSelPop();
@@ -387,6 +438,9 @@
         setTimeout(hideSelPop, 900);
       };
     }
+    selPop.querySelector('#sp-cite').textContent = t('copy_cite');
+    selPop.querySelector('#sp-cite-plain').textContent = t('copy_cite_plain');
+    selPop.querySelector('#sp-cite-plain').hidden = !DIAC.test(selText);
     selPop.querySelector('#sp-bm').textContent = t('bm_sel_btn');
     selPop.querySelector('#sp-bm').hidden = !(selParaNum && window.KM_BOOKMARK);
     selPop.querySelector('#sp-quote').textContent = t('quote_btn');
@@ -504,14 +558,19 @@
     quoteModal.innerHTML =
       '<div class="vback"></div>' +
       '<div class="vcard qcard" role="dialog">' +
-        '<div class="vhdr"><h3>' + hdr + '</h3><button type="button" class="x" aria-label="إغلاق">×</button></div>' +
+        '<div class="vhdr"><h3>' + hdr + '</h3><button type="button" class="x" aria-label="' + t('close_label') + '">×</button></div>' +
         '<div class="qimg"><img alt=""></div>' +
         '<div class="vfoot">' +
           '<a class="btn sm" id="q-dl" download="mashkula-quote.png">' + dl + '</a>' +
+          '<button type="button" class="btn light sm" id="q-copy">' + t('copy_cite') + '</button>' +
         '</div>' +
       '</div>';
     quoteModal.querySelector('img').src = dataUrl;
     quoteModal.querySelector('#q-dl').href = dataUrl;
+    quoteModal.querySelector('#q-copy').onclick = function () {
+      if (navigator.clipboard) navigator.clipboard.writeText(formatCitation(quote, false)).catch(function () {});
+      this.textContent = t('copied');
+    };
     quoteModal.hidden = false;
     var closeQ = function () { quoteModal.hidden = true; };
     quoteModal.querySelector('.vback').onclick = closeQ;

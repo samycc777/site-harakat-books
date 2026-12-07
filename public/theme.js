@@ -39,7 +39,9 @@
       var classic = root.dataset.look === 'classic';
       var bg = dark ? (classic ? '#161412' : '#151412') : (classic ? '#faf6ee' : '#f6f2ea');
       var mc = document.querySelector('meta[name="theme-color"]');
-      if (mc) mc.setAttribute('content', dark ? '#151412' : '#f6f2ea');
+      if (mc) mc.setAttribute('content', bg);
+      var cs = document.querySelector('meta[name="color-scheme"]');
+      if (cs) cs.setAttribute('content', dark ? 'dark' : 'light');
       if (window.MashkulaNative && window.MashkulaNative.setThemeColor) {
         window.MashkulaNative.setThemeColor(bg, !!dark);
       }

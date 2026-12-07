@@ -153,7 +153,8 @@
   function arN(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[d]; }); }
   var BM_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></svg>';
   function slugOf(li) {
-    var a = li.querySelector('.info h3 a');
+    if (li.dataset && li.dataset.slug) return li.dataset.slug;
+    var a = li.querySelector('.info .book-title a, .info h3 a');
     var m = a && a.getAttribute('href').match(/([a-z0-9-]+)\/$/);
     return m && m[1];
   }
@@ -179,20 +180,26 @@
     }
     return div;
   }
-  function render() {
-    var lis = document.querySelectorAll('li.book'), first = {};
-    if (!lis.length) return;
+  function decorateList(root) {
+    var lis = (root || document).querySelectorAll('li.book');
     for (var i = 0; i < lis.length; i++) {
       var li = lis[i], slug = slugOf(li), old = li.querySelector('.prog');
       if (old) old.remove();
       if (!slug) continue;
-      if (!li.closest('#reading') && (!first[slug] || li.closest('section.v-author'))) first[slug] = li;
       var e = store[slug];
       if (started(e) && ((e.p != null && (e.d || e.p > 0)) || e.b)) {
-        var a = li.querySelector('.info h3 a');
+        var a = li.querySelector('.info .book-title a, .info h3 a');
         li.querySelector('.info').appendChild(bar(e, a ? a.getAttribute('href') : ''));
       }
     }
+  }
+  function render() {
+    var lis = document.querySelectorAll('li.book'), first = {};
+    for (var i = 0; i < lis.length; i++) {
+      var li = lis[i], slug = slugOf(li);
+      if (slug && !li.closest('#reading') && (!first[slug] || li.closest('section.v-author'))) first[slug] = li;
+    }
+    decorateList(document);
     readingSection(first);
     if (window.applyFilter) window.applyFilter();
   }
@@ -201,9 +208,10 @@
     var nav = document.querySelector('nav.authors');
     var sec = document.getElementById('reading');
     if (!nav || !document.querySelector('main.home-page')) return;  // home page only
+    var cat = window.KM_CATALOG;
     var list = Object.keys(store).filter(function (s) {
       var e = store[s];
-      if (!first[s] || !started(e)) return false;
+      if ((!first[s] && !(cat && cat.has(s))) || !started(e)) return false;
       if (e.b) return true;
       return !(e.p >= 0.99) && !(e.d && !(e.p > 0));
     }).sort(function (a, b) {
@@ -215,16 +223,42 @@
     if (!sec) {
       sec = document.createElement('section');
       sec.className = 'recent'; sec.id = 'reading';
-      sec.innerHTML = '<details><summary><h2>متابعة القراءة <span></span></h2></summary><ul></ul></details>';
+      var det = document.createElement('details');
+      if (ls.get('fold-reading') !== '1') det.open = true;
+      det.addEventListener('toggle', function () {
+        if (det.open) ls.del('fold-reading'); else ls.set('fold-reading', '1');
+      });
+      det.innerHTML = '<summary><h2>' + t('continue_reading', 'مُتَابَعَةُ الْقِرَاءَةِ') + ' <span></span></h2></summary><ul></ul>';
+      sec.appendChild(det);
       var before = document.querySelector('.recents') || document.querySelector('section.recent') || nav;
       before.parentNode.insertBefore(sec, before);
+    }
+    var h2 = sec.querySelector('h2');
+    if (h2) {
+      var sp = h2.querySelector(':scope > span') || document.createElement('span');
+      h2.textContent = t('continue_reading', 'مُتَابَعَةُ الْقِرَاءَةِ') + ' ';
+      h2.appendChild(sp);
     }
     var ul = sec.querySelector('ul');
     ul.textContent = '';
     for (var i = 0; i < list.length; i++) {
-      var li = first[list[i]].cloneNode(true), from = first[list[i]].closest('section.v-author'), meta = li.querySelector('.meta');
+      var slug = list[i], li = null;
+      if (cat && cat.buildLi) {
+        li = cat.buildLi(slug, { who: true });
+      } else if (first[slug]) {
+        li = first[slug].cloneNode(true);
+        var from = first[slug].closest('section.v-author'), meta = li.querySelector('.meta');
+        if (from && meta) meta.insertBefore(document.createTextNode(from.querySelector('h2').textContent.trim() + ' · '), meta.firstChild);
+      }
+      if (!li) continue;
       li.removeAttribute('hidden');
-      if (from && meta) meta.insertBefore(document.createTextNode(from.querySelector('h2').textContent.trim() + ' · '), meta.firstChild);  // whose book
+      var e = store[slug];
+      if (started(e) && ((e.p != null && (e.d || e.p > 0)) || e.b)) {
+        var oldP = li.querySelector('.prog');
+        if (oldP) oldP.remove();
+        var a = li.querySelector('.info .book-title a, .info h3 a');
+        li.querySelector('.info').appendChild(bar(e, a ? a.getAttribute('href') : ''));
+      }
       ul.appendChild(li);
     }
     sec.querySelector('h2 > span').textContent = '(' + arN(list.length) + ')';
@@ -254,7 +288,7 @@
     } else {
       btn.innerHTML = PERSON;
     }
-    var l = user ? (user.name || 'الحساب') : 'تسجيل الدخول';
+    var l = user ? (user.name || t('account_label', 'الْحِسَابُ')) : t('sign_in', 'تَسْجِيلُ الدُّخُولِ');
     btn.setAttribute('aria-label', l); btn.title = l;
     btn.classList.toggle('in', !!user);
   }
@@ -268,23 +302,45 @@
   }
   function drawPop() {
     pop.textContent = '';
+    var lang = (window.KM_I18N && window.KM_I18N.lang) ? window.KM_I18N.lang() : 'ar';
+    var titleTxt = user ? t('account_label', 'الْحِسَابُ') : t('sign_in', 'تَسْجِيلُ الدُّخُولِ');
+    pop.setAttribute('role', 'dialog');
+    pop.setAttribute('aria-label', titleTxt);
+    var hdr = document.createElement('div');
+    hdr.className = 'acct-hdr';
+    var ttl = document.createElement('span');
+    ttl.className = 'acct-ttl';
+    ttl.textContent = titleTxt;
+    var closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'acct-x';
+    closeBtn.textContent = '×';
+    closeBtn.setAttribute('aria-label', t('close_label', 'إِغْلَاقٌ'));
+    closeBtn.onclick = function () { closePop(true); };
+    hdr.appendChild(ttl);
+    hdr.appendChild(closeBtn);
+    pop.appendChild(hdr);
     if (user) {
       var who = document.createElement('p');
       who.className = 'who';
       who.textContent = user.name || '';
       var out = document.createElement('button');
-      out.type = 'button'; out.className = 'btn light'; out.textContent = 'تسجيل الخروج';
+      out.type = 'button'; out.className = 'btn light'; out.textContent = t('sign_out', 'تَسْجِيلُ الْخُرُوجِ');
       out.onclick = function () {
         flush();
         fetch('/api/auth', { method: 'DELETE', credentials: 'same-origin' }).finally(function () { setUser(null); closePop(true); });
       };
       pop.appendChild(who); pop.appendChild(out);
     } else {
+      var hint = document.createElement('p');
+      hint.className = 'acct-hint';
+      hint.textContent = t('account_sync_hint', 'سَجِّلْ دُخُولَكَ لِمُزَامَنَةِ مَوَاضِعِ الْقِرَاءَةِ وَالْفَوَاصِلِ بَيْنَ أَجْهِزَتِكَ.');
+      pop.appendChild(hint);
       var g = document.createElement('div');
       g.className = 'gbtn';
       pop.appendChild(g);
       withGis(function () {
-        google.accounts.id.renderButton(g, { type: 'standard', theme: 'outline', size: 'large', shape: 'pill', text: 'signin_with', locale: 'ar', width: 240 });
+        google.accounts.id.renderButton(g, { type: 'standard', theme: 'outline', size: 'large', shape: 'pill', text: 'signin_with', locale: lang, width: 240 });
       });
     }
   }
@@ -424,6 +480,8 @@
     });
     document.addEventListener('km:lang', function () {
       syncLabel();
+      drawButton();
+      if (pop && !pop.hidden) drawPop();
       render();
     });
     syncLabel();
@@ -432,6 +490,9 @@
 
   function start() {
     toTop();
+    if (window.KM_CATALOG && window.KM_CATALOG.decorate) {
+      window.KM_CATALOG.decorate(decorateList);
+    }
     render();
     setupButton();
     sync();

@@ -1,8 +1,8 @@
 // Service Worker for mashkula.com (stamped by scripts/sync.py)
-const SHELL_VERSION = 'a9ac709570';
+const SHELL_VERSION = '77dbfc8bee';
 const SHELL_CACHE = 'km-shell-' + SHELL_VERSION;
 const BOOKS_CACHE = 'km-books-v1';
-const SHELL_ASSETS = ["/", "/catalog.json", "/manifest.webmanifest", "/site.css?v=5743599d", "/account.js?v=060a40a6", "/beginner.js?v=bf14ec03", "/exercises.js?v=81e054a9", "/i18n.js?v=42de763b", "/notes.js?v=31cbc238", "/offline.js?v=f88adcae", "/progress.js?v=e6d2e846", "/reader.js?v=64519568", "/report.js?v=ddb5b1d9", "/theme.js?v=c95d918d", "/toc.js?v=c0e04dc1", "/fonts/Amiri-Bold-rare.woff2", "/fonts/Amiri-Bold.woff2", "/fonts/Amiri-Regular-rare.woff2", "/fonts/Amiri-Regular.woff2", "/fonts/Kitab-Bold.woff2", "/fonts/Kitab-Regular.woff2", "/fonts/LotusLinotype-Light.woff2?v=3", "/fonts/ScheherazadeNew-Bold.woff2", "/fonts/ScheherazadeNew-Regular.woff2", "/fonts/ThuluthDecorated.woff2", "/fonts/UthmanTahaNaskh-Bold.woff2", "/fonts/UthmanTahaNaskh-Regular.woff2", "/fonts/XBZar-Bold.woff2", "/fonts/XBZar-Regular.woff2", "/icons/apple-touch-icon.png", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/icon-maskable-512.png", "/icons/icon.svg"];
+const SHELL_ASSETS = ["/", "/catalog.json", "/manifest.webmanifest", "/site.css?v=f9a8577c", "/account.js?v=b4fd0ac6", "/beginner.js?v=77bb8ca9", "/exercises.js?v=81e054a9", "/i18n.js?v=b902f7ea", "/notes.js?v=31cbc238", "/offline.js?v=7bcd3b79", "/progress.js?v=e6d2e846", "/reader.js?v=3b2f6542", "/report.js?v=ddb5b1d9", "/theme.js?v=e592d062", "/toc.js?v=9a358a81", "/fonts/Amiri-Bold-rare.woff2", "/fonts/Amiri-Bold.woff2", "/fonts/Amiri-Regular-rare.woff2", "/fonts/Amiri-Regular.woff2", "/fonts/Kitab-Bold.woff2", "/fonts/Kitab-Regular.woff2", "/fonts/LotusLinotype-Light.woff2?v=3", "/fonts/ScheherazadeNew-Bold.woff2", "/fonts/ScheherazadeNew-Regular.woff2", "/fonts/ThuluthDecorated.woff2", "/fonts/UthmanTahaNaskh-Bold.woff2", "/fonts/UthmanTahaNaskh-Regular.woff2", "/fonts/XBZar-Bold.woff2", "/fonts/XBZar-Regular.woff2", "/icons/apple-touch-icon.png", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/icon-maskable-512.png", "/icons/icon.svg"];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -100,7 +100,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Static shell assets (fonts, CSS, JS, icons, manifest): cache-first with ignoreSearch fallback
+  // Static shell assets (fonts, CSS, JS, icons, manifest): exact cache-first, fetch new ?v= hashes online, ignoreSearch fallback only offline
   if (
     path.startsWith('/fonts/') ||
     path.startsWith('/icons/') ||
@@ -110,15 +110,15 @@ self.addEventListener('fetch', (event) => {
   ) {
     event.respondWith(
       caches.open(SHELL_CACHE).then(async (cache) => {
-        let hit = await cache.match(req);
-        if (!hit) hit = await cache.match(req, { ignoreSearch: true });
+        const hit = await cache.match(req);
         if (hit) return hit;
         try {
           const res = await fetch(req);
           if (res && res.ok) cache.put(req, res.clone());
           return res;
         } catch (_) {
-          return new Response('', { status: 504 });
+          const fallback = await cache.match(req, { ignoreSearch: true });
+          return fallback || new Response('', { status: 504 });
         }
       })
     );

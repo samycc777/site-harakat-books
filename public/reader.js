@@ -89,13 +89,27 @@
     tools.appendChild(bFindTop);
     var meta = actions.querySelector('.meta');
     if (meta) actions.insertBefore(tools, meta); else actions.appendChild(tools);
+    var syncToolsLang = function () {
+      var tr = function (k, fb) { return (window.KM_I18N && window.KM_I18N.t && window.KM_I18N.t(k) !== k) ? window.KM_I18N.t(k) : fb; };
+      bInc.textContent = tr('fsize_inc_btn', 'أ+');
+      bInc.setAttribute('aria-label', tr('fsize_inc', 'تكبير الخط')); bInc.title = tr('fsize_inc', 'تكبير الخط');
+      bDec.textContent = tr('fsize_dec_btn', 'أ−');
+      bDec.setAttribute('aria-label', tr('fsize_dec', 'تصغير الخط')); bDec.title = tr('fsize_dec', 'تصغير الخط');
+      var fl = tr('find_book', 'بحث في الكتاب');
+      bFindTop.setAttribute('aria-label', fl); bFindTop.title = fl + ' (/)';
+      if (fabBtn) { fabBtn.setAttribute('aria-label', fl); fabBtn.title = fl + ' (/)'; }
+      if (input) { input.placeholder = fl; input.setAttribute('aria-label', fl); }
+    };
+    document.addEventListener('km:lang', syncToolsLang);
     syncFsButtons();
+    syncToolsLang();
   }
 
   // ---- Floating search button in .fab ----
   var fabBtn = document.createElement('button');
   fabBtn.id = 'findbtn'; fabBtn.type = 'button';
-  fabBtn.setAttribute('aria-label', 'بحث في الكتاب'); fabBtn.title = 'بحث في الكتاب (/)';
+  var _fl = (window.KM_I18N && window.KM_I18N.t && window.KM_I18N.t('find_book') !== 'find_book') ? window.KM_I18N.t('find_book') : 'بحث في الكتاب';
+  fabBtn.setAttribute('aria-label', _fl); fabBtn.title = _fl + ' (/)';
   fabBtn.innerHTML = SEARCH_SVG;
   fabBtn.onclick = function () { openFind(fabBtn); };
   var fab = (window.KM && window.KM.fab) ? window.KM.fab() : document.body;
@@ -296,12 +310,14 @@
     if (bar) return;
     bar = document.createElement('div');
     bar.id = 'findbar'; bar.hidden = true; bar.setAttribute('role', 'search');
+    var _fl2 = (window.KM_I18N && window.KM_I18N.t && window.KM_I18N.t('find_book') !== 'find_book') ? window.KM_I18N.t('find_book') : 'بحث في الكتاب';
+    var _cl2 = (window.KM_I18N && window.KM_I18N.t && window.KM_I18N.t('close_label') !== 'close_label') ? window.KM_I18N.t('close_label') : 'إغلاق';
     bar.innerHTML =
-      '<input type="search" placeholder="بحث في الكتاب" aria-label="بحث في الكتاب" autocomplete="off">' +
+      '<input type="search" dir="auto" placeholder="' + _fl2 + '" aria-label="' + _fl2 + '" autocomplete="off">' +
       '<span class="cnt" aria-live="polite"></span>' +
-      '<button type="button" class="nav prev" aria-label="السابق" title="السابق (Shift+Enter)" disabled>▲</button>' +
-      '<button type="button" class="nav next" aria-label="التالي" title="التالي (Enter)" disabled>▼</button>' +
-      '<button type="button" class="x" aria-label="إغلاق" title="إغلاق (Esc)">×</button>';
+      '<button type="button" class="nav prev" aria-label="▲" title="Shift+Enter" disabled>▲</button>' +
+      '<button type="button" class="nav next" aria-label="▼" title="Enter" disabled>▼</button>' +
+      '<button type="button" class="x" aria-label="' + _cl2 + '" title="' + _cl2 + ' (Esc)">×</button>';
     document.body.appendChild(bar);
     input = bar.querySelector('input');
     cntEl = bar.querySelector('.cnt');

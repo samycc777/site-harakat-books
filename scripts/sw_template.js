@@ -100,7 +100,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Static shell assets (fonts, CSS, JS, icons, manifest): cache-first with ignoreSearch fallback
+  // Static shell assets (fonts, CSS, JS, icons, manifest): exact cache-first, fetch new ?v= hashes online, ignoreSearch fallback only offline
   if (
     path.startsWith('/fonts/') ||
     path.startsWith('/icons/') ||
@@ -110,15 +110,15 @@ self.addEventListener('fetch', (event) => {
   ) {
     event.respondWith(
       caches.open(SHELL_CACHE).then(async (cache) => {
-        let hit = await cache.match(req);
-        if (!hit) hit = await cache.match(req, { ignoreSearch: true });
+        const hit = await cache.match(req);
         if (hit) return hit;
         try {
           const res = await fetch(req);
           if (res && res.ok) cache.put(req, res.clone());
           return res;
         } catch (_) {
-          return new Response('', { status: 504 });
+          const fallback = await cache.match(req, { ignoreSearch: true });
+          return fallback || new Response('', { status: 504 });
         }
       })
     );

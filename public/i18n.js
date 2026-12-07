@@ -122,7 +122,25 @@
       off_saved_count: 'مَحْفُوظٌ',
       off_native_storage: 'تَخْزِينٌ دَائِمٌ عَلَى الْجِهَازِ',
       off_persist_storage: 'تَخْزِينٌ ثَابِتٌ',
-      off_err_offline: 'تَعَذَّرَ التَّحْمِيلُ — تَحَقَّقْ مِنَ الِاتِّصَالِ بِالْإِنْتَرْنِت'
+      off_err_offline: 'تَعَذَّرَ التَّحْمِيلُ — تَحَقَّقْ مِنَ الِاتِّصَالِ بِالْإِنْتَرْنِت',
+      search_clear: 'مَسْحٌ',
+      continue_reading: 'مُتَابَعَةُ الْقِرَاءَةِ',
+      recently_added: 'أُضِيفَتْ حَدِيثًا',
+      recently_vowelled: 'شُكِّلَتْ حَدِيثًا',
+      coming_soon: 'قَرِيبًا',
+      sign_in: 'تَسْجِيلُ الدُّخُولِ',
+      sign_out: 'تَسْجِيلُ الْخُرُوجِ',
+      account_label: 'الْحِسَابُ',
+      account_sync_hint: 'سَجِّلْ دُخُولَكَ لِمُزَامَنَةِ مَوَاضِعِ الْقِرَاءَةِ وَالْفَوَاصِلِ بَيْنَ أَجْهِزَتِكَ.',
+      close_label: 'إِغْلَاقٌ',
+      copy_cite: 'نَسْخٌ بِالْمَصْدَرِ',
+      copy_cite_plain: 'نَسْخٌ بِدُونِ تَشْكِيلٍ',
+      report_ph: 'مَا الْخَطَأُ؟',
+      report_send: 'إِرْسَالٌ',
+      report_cancel: 'إِلْغَاءٌ',
+      report_ok: 'تَمَّ الْإِرْسَالُ',
+      report_fail: 'تَعَذَّرَ الْإِرْسَالُ',
+      footer_note: 'كُتُبٌ مَشْكُولَةٌ — مَكْتَبَةٌ مَجَّانِيَّةٌ لِكُتُبِ السَّلَفِ الصَّالِحِ وَعُلَمَاءِ أَهْلِ السُّنَّةِ بِالشَّكْلِ الْكَامِلِ'
     },
     en: {
       start_pill: 'Where to Start?',
@@ -134,10 +152,10 @@
       by_kind: 'By Type',
       by_science: 'By Science',
       h_all: 'All',
-      h_yes: 'With Harakat',
+      h_yes: 'Vocalized',
       h_no: 'Unvocalized',
-      search_home: 'Search book or author (Arabic)…\u200E',
-      search_author: 'Search book (Arabic)…\u200E',
+      search_home: 'Search book or author (Arabic)…',
+      search_author: 'Search book (Arabic)…',
       no_results: 'No results found',
       dl_pdf: 'PDF',
       source: 'Source',
@@ -236,7 +254,25 @@
       off_saved_count: 'saved',
       off_native_storage: 'Permanent device storage',
       off_persist_storage: 'Persistent storage',
-      off_err_offline: 'Download failed — check your internet connection'
+      off_err_offline: 'Download failed — check your internet connection',
+      search_clear: 'Clear',
+      continue_reading: 'Continue Reading',
+      recently_added: 'Recently Added',
+      recently_vowelled: 'Recently Vocalized',
+      coming_soon: 'Coming Soon',
+      sign_in: 'Sign in',
+      sign_out: 'Sign out',
+      account_label: 'Account',
+      account_sync_hint: 'Sign in to sync reading progress and bookmarks across devices.',
+      close_label: 'Close',
+      copy_cite: 'Copy + Citation',
+      copy_cite_plain: 'No Harakat',
+      report_ph: 'Describe the typo or harakah issue…',
+      report_send: 'Send',
+      report_cancel: 'Cancel',
+      report_ok: 'Sent ✓',
+      report_fail: 'Could not send',
+      footer_note: 'Mashkula — Free classical Arabic library with full harakat for students of knowledge.'
     },
     fr: {
       start_pill: 'Par où commencer ?',
@@ -248,10 +284,10 @@
       by_kind: 'Par type',
       by_science: 'Par science',
       h_all: 'Tous',
-      h_yes: 'Avec harakat',
+      h_yes: 'Vocalisés',
       h_no: 'Sans harakat',
-      search_home: 'Rechercher un livre ou un auteur (arabe)…\u200E',
-      search_author: 'Rechercher un livre (arabe)…\u200E',
+      search_home: 'Rechercher un livre ou un auteur (arabe)…',
+      search_author: 'Rechercher un livre (arabe)…',
       no_results: 'Aucun résultat',
       dl_pdf: 'PDF',
       source: 'Source',
@@ -350,7 +386,25 @@
       off_saved_count: 'enregistrés',
       off_native_storage: 'Stockage permanent',
       off_persist_storage: 'Stockage persistant',
-      off_err_offline: 'Échec du téléchargement — vérifiez votre connexion'
+      off_err_offline: 'Échec du téléchargement — vérifiez votre connexion',
+      search_clear: 'Effacer',
+      continue_reading: 'Continuer la lecture',
+      recently_added: 'Ajoutés récemment',
+      recently_vowelled: 'Vocalisés récemment',
+      coming_soon: 'Bientôt',
+      sign_in: 'Connexion',
+      sign_out: 'Déconnexion',
+      account_label: 'Compte',
+      account_sync_hint: 'Connectez-vous pour synchroniser votre progression et vos marque-pages.',
+      close_label: 'Fermer',
+      copy_cite: 'Copier + source',
+      copy_cite_plain: 'Sans harakat',
+      report_ph: 'Décrivez l’erreur ou la harakah…',
+      report_send: 'Envoyer',
+      report_cancel: 'Annuler',
+      report_ok: 'Envoyé ✓',
+      report_fail: 'Échec de l’envoi',
+      footer_note: 'Mashkula — Bibliothèque arabe gratuite avec harakat complètes pour les étudiants en science.'
     }
   };
 
@@ -370,7 +424,10 @@
   function applyLang(lang) {
     if (!STR[lang]) lang = 'ar';
     cur = lang;
-    document.documentElement.dataset.uiLang = lang;
+    var root = document.documentElement;
+    root.dataset.uiLang = lang;
+    root.lang = lang;
+    root.dir = lang === 'ar' ? 'rtl' : 'ltr';
     try {
       if (lang === 'ar') localStorage.removeItem('lang');
       else localStorage.setItem('lang', lang);
@@ -408,11 +465,47 @@
       ['.harakat button[data-h="1"]', 'h_yes'],
       ['.harakat button[data-h="0"]', 'h_no'],
       ['#none', 'no_results'],
-      ['#report-open', 'report_open']
+      ['#report-open', 'report_open'],
+      ['#report-form button[type="submit"]', 'report_send'],
+      ['#report-cancel', 'report_cancel'],
+      ['.report .msg.ok', 'report_ok'],
+      ['.report .msg.fail', 'report_fail'],
+      ['section#soon > h2', 'coming_soon']
     ];
     for (var k = 0; k < mapSel.length; k++) {
       var el2 = document.querySelector(mapSel[k][0]);
       if (el2) el2.textContent = t(mapSel[k][1]);
+    }
+
+    // Translate headings with preserved count <span> children
+    var headingMap = [
+      ['section#new h2', 'recently_added'],
+      ['section#vowelled h2', 'recently_vowelled'],
+      ['section#reading h2', 'continue_reading']
+    ];
+    for (var hm = 0; hm < headingMap.length; hm++) {
+      var hEl = document.querySelector(headingMap[hm][0]);
+      if (hEl) {
+        var sp = hEl.querySelector(':scope > span');
+        var spClone = sp ? sp.cloneNode(true) : null;
+        hEl.textContent = t(headingMap[hm][1]) + (spClone ? ' ' : '');
+        if (spClone) hEl.appendChild(spClone);
+      }
+    }
+
+    var repTa = document.querySelector('#report-form textarea');
+    if (repTa) repTa.placeholder = t('report_ph');
+
+    var sfCnt = document.querySelector('.sf-counts');
+    if (sfCnt) {
+      var nb = parseInt(sfCnt.dataset.books || '0', 10);
+      var na = parseInt(sfCnt.dataset.authors || '0', 10);
+      if (lang === 'en') sfCnt.textContent = nb.toLocaleString('en-US') + ' books · ' + na.toLocaleString('en-US') + ' authors';
+      else if (lang === 'fr') sfCnt.textContent = nb.toLocaleString('fr-FR') + ' livres · ' + na.toLocaleString('fr-FR') + ' auteurs';
+      else {
+        var arD = function (n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }); };
+        sfCnt.textContent = arD(nb) + ' كِتَابًا · ' + arD(na) + ' مُؤَلِّفًا';
+      }
     }
 
     var q = document.getElementById('q');
@@ -422,11 +515,17 @@
       q.placeholder = ph;
       q.setAttribute('aria-label', ph);
     }
+    var qClr = document.getElementById('q-clear');
+    if (qClr) {
+      var cLbl = t('search_clear');
+      qClr.setAttribute('aria-label', cLbl);
+      qClr.title = cLbl;
+    }
 
     // Book & list PDF button labels and book source buttons
     var pdfBtns = document.querySelectorAll('.actions a.btn[download], .book a.btn[download]');
     for (var p = 0; p < pdfBtns.length; p++) pdfBtns[p].textContent = t('dl_pdf');
-    var srcBtns = document.querySelectorAll('.actions a.btn.light[target="_blank"]');
+    var srcBtns = document.querySelectorAll('.actions a.btn.light[target="_blank"], .book .meta a.src[target="_blank"]');
     for (var s = 0; s < srcBtns.length; s++) {
       var sb = srcBtns[s];
       if (!sb.dataset.arOrig) sb.dataset.arOrig = sb.textContent.trim();
