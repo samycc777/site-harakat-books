@@ -2,13 +2,19 @@
 const SHELL_VERSION = '__SHELL_VERSION__';
 const SHELL_CACHE = 'km-shell-' + SHELL_VERSION;
 const BOOKS_CACHE = 'km-books-v1';
+// VerbAce dictionary (/verbace.js + /dict/*): runtime-cached on demand, NEVER precached on install
+const DICT_CACHE = 'km-dict-v1';
+const ON_DEMAND = (url) => {
+  const p = String(url).split('?')[0];
+  return p === '/verbace.js' || p.startsWith('/dict/');
+};
 const SHELL_ASSETS = __SHELL_ASSETS__;
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(SHELL_CACHE).then(async (cache) => {
       await Promise.allSettled(
-        SHELL_ASSETS.map((url) =>
+        SHELL_ASSETS.filter((url) => !ON_DEMAND(url)).map((url) =>
           fetch(url, { cache: 'reload' }).then((res) => {
             if (res && res.ok) return cache.put(url, res);
           })
@@ -96,6 +102,36 @@ self.addEventListener('fetch', (event) => {
           return res;
         })
         .catch(() => caches.match('/catalog.json'))
+    );
+    return;
+  }
+
+  // VerbAce dictionary shards (/dict/ix, /dict/e): immutable-ish, cache-first, filled lazily on lookup
+  if (path.startsWith('/dict/') && path !== '/dict/meta.json') {
+    event.respondWith(
+      caches.open(DICT_CACHE).then(async (cache) => {
+        const hit = await cache.match(url.pathname);
+        if (hit) return hit;
+        const res = await fetch(req);
+        if (res && res.ok) cache.put(url.pathname, res.clone());
+        return res;
+      })
+    );
+    return;
+  }
+
+  // /verbace.js and /dict/meta.json: stale-while-revalidate (instant + offline-capable, refreshed in background)
+  if (path === '/verbace.js' || path === '/dict/meta.json') {
+    event.respondWith(
+      caches.open(DICT_CACHE).then(async (cache) => {
+        const hit = await cache.match(url.pathname);
+        const net = fetch(req).then((res) => {
+          if (res && res.ok) cache.put(url.pathname, res.clone());
+          return res;
+        });
+        if (hit) { net.catch(() => {}); return hit; }
+        return net;
+      })
     );
     return;
   }

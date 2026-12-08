@@ -367,7 +367,7 @@
   });
 
   // ---- 3. Selection Mini-Toolbar: Copy Passage Link (#pN) + Shareable Quote Card PNG ----
-  var selPop = null, quoteModal = null, selText = '', selParaNum = null;
+  var selPop = null, quoteModal = null, selText = '', selParaNum = null, selRect = null;
 
   function paraNumberOf(node) {
     var el = node.nodeType === 1 ? node : node.parentElement;
@@ -390,12 +390,45 @@
     return '«' + body + '»\n— ' + attr + '\n' + url;
   }
 
+  // VerbAce Tarjamah: lazy-load /verbace.js on first use (zero cost on page load)
+  var verbacePromise = null;
+  function ensureVerbace() {
+    if (window.KM_VERBACE && window.KM_VERBACE.showCard) return Promise.resolve(window.KM_VERBACE);
+    if (!verbacePromise) {
+      verbacePromise = new Promise(function (resolve, reject) {
+        var sc = document.createElement('script');
+        sc.src = '/verbace.js';
+        sc.async = true;
+        sc.onload = function () {
+          if (window.KM_VERBACE && window.KM_VERBACE.showCard) resolve(window.KM_VERBACE); else reject(new Error('KM_VERBACE missing'));
+        };
+        sc.onerror = function () { reject(new Error('verbace.js failed to load')); };
+        document.head.appendChild(sc);
+      });
+      verbacePromise.catch(function () { verbacePromise = null; });
+    }
+    return verbacePromise;
+  }
+
+  // 1-3 Arabic words, >= 2 Arabic letters, no Latin letters/digits
+  function isTrSel(txt) {
+    if (/[A-Za-z0-9\u0660-\u0669]/.test(txt)) return false;
+    var words = txt.match(/[\u0621-\u064A\u0671][\u0621-\u064A\u064B-\u065F\u0670\u0640\u0671]*/g);
+    if (!words || words.length > 3) return false;
+    var letters = stripHarakat(words.join('')).replace(/[\u0640]/g, '');
+    return letters.length >= 2;
+  }
+
   function showSelPop() {
     var s = window.getSelection();
     if (!s || s.isCollapsed) { hideSelPop(); return; }
     var txt = String(s).replace(/\s+/g, ' ').trim();
-    if (txt.length < 8 || txt.length > 520) { hideSelPop(); return; }
+    if (txt.length > 520) { hideSelPop(); return; }
+    // Short Arabic selections (1-3 words, >= 2 Arabic letters) open the popover with the Tarjamah button, even if < 8 chars
+    var trOk = isTrSel(txt);
+    if (txt.length < 8 && !trOk) { hideSelPop(); return; }
     if (!art.contains(s.anchorNode) || !art.contains(s.focusNode)) { hideSelPop(); return; }
+    var quoteOk = txt.length >= 8;
     selText = txt;
     selParaNum = paraNumberOf(s.anchorNode);
 
@@ -404,6 +437,7 @@
       selPop.id = 'sel-pop';
       selPop.hidden = true;
       selPop.innerHTML =
+        '<button type="button" id="sp-tr"></button>' +
         '<button type="button" id="sp-cite"></button>' +
         '<button type="button" id="sp-cite-plain"></button>' +
         '<button type="button" id="sp-bm"></button>' +
@@ -412,6 +446,23 @@
       document.body.appendChild(selPop);
       var spBtns = selPop.querySelectorAll('button');
       for (var bi = 0; bi < spBtns.length; bi++) spBtns[bi].onmousedown = function (e) { e.preventDefault(); };
+      selPop.querySelector('#sp-tr').onclick = function () {
+        // Capture the rect BEFORE hiding the popover / any selection change
+        var sel = window.getSelection();
+        var rect = null;
+        try { if (sel && sel.rangeCount && !sel.isCollapsed) rect = sel.getRangeAt(0).getBoundingClientRect(); } catch (_) {}
+        if (!rect || (!rect.width && !rect.height)) rect = selRect;
+        var word = selText;
+        var btn = this;
+        hideSelPop();
+        ensureVerbace().then(function (v) { v.showCard(word, rect); }).catch(function () {
+          if (selPop) {
+            btn.textContent = t('tr_fail');
+            selPop.hidden = false;
+            setTimeout(hideSelPop, 1600);
+          }
+        });
+      };
       selPop.querySelector('#sp-cite').onclick = function () {
         if (navigator.clipboard) navigator.clipboard.writeText(formatCitation(selText, false)).catch(function () {});
         this.textContent = t('copied');
@@ -438,18 +489,23 @@
         setTimeout(hideSelPop, 900);
       };
     }
+    selPop.querySelector('#sp-tr').textContent = t('tr_btn');
+    selPop.querySelector('#sp-tr').hidden = !trOk;
     selPop.querySelector('#sp-cite').textContent = t('copy_cite');
+    selPop.querySelector('#sp-cite').hidden = !quoteOk;
     selPop.querySelector('#sp-cite-plain').textContent = t('copy_cite_plain');
-    selPop.querySelector('#sp-cite-plain').hidden = !DIAC.test(selText);
+    selPop.querySelector('#sp-cite-plain').hidden = !quoteOk || !DIAC.test(selText);
     selPop.querySelector('#sp-bm').textContent = t('bm_sel_btn');
-    selPop.querySelector('#sp-bm').hidden = !(selParaNum && window.KM_BOOKMARK);
+    selPop.querySelector('#sp-bm').hidden = !quoteOk || !(selParaNum && window.KM_BOOKMARK);
     selPop.querySelector('#sp-quote').textContent = t('quote_btn');
+    selPop.querySelector('#sp-quote').hidden = !quoteOk;
     selPop.querySelector('#sp-link').textContent = t('copy_link');
-    selPop.querySelector('#sp-link').hidden = !selParaNum;
+    selPop.querySelector('#sp-link').hidden = !quoteOk || !selParaNum;
 
     var range = s.getRangeAt(0);
     var r = range.getBoundingClientRect();
     if (!r.width && !r.height) { hideSelPop(); return; }
+    selRect = { left: r.left, top: r.top, right: r.right, bottom: r.bottom, width: r.width, height: r.height, x: r.x, y: r.y };
     selPop.hidden = false;
     var w = selPop.offsetWidth, h = selPop.offsetHeight;
     var vw = document.documentElement.clientWidth;

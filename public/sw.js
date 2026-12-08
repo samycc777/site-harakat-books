@@ -1,14 +1,20 @@
 // Service Worker for mashkula.com (stamped by scripts/sync.py)
-const SHELL_VERSION = 'f484df5fb2';
+const SHELL_VERSION = 'f7f11998a5';
 const SHELL_CACHE = 'km-shell-' + SHELL_VERSION;
 const BOOKS_CACHE = 'km-books-v1';
-const SHELL_ASSETS = ["/", "/catalog.json", "/manifest.webmanifest", "/site.css?v=409b14af", "/account.js?v=b4fd0ac6", "/beginner.js?v=77bb8ca9", "/exercises.js?v=81e054a9", "/i18n.js?v=b902f7ea", "/notes.js?v=31cbc238", "/offline.js?v=cc70a556", "/progress.js?v=e6d2e846", "/reader.js?v=b5c27aa5", "/report.js?v=ddb5b1d9", "/theme.js?v=4f6be029", "/toc.js?v=9a358a81", "/fonts/Amiri-Bold-rare.woff2", "/fonts/Amiri-Bold.woff2", "/fonts/Amiri-Regular-rare.woff2", "/fonts/Amiri-Regular.woff2", "/fonts/Kitab-Bold.woff2", "/fonts/Kitab-Regular.woff2", "/fonts/LotusLinotype-Light.woff2?v=3", "/fonts/ScheherazadeNew-Bold.woff2", "/fonts/ScheherazadeNew-Regular.woff2", "/fonts/ThuluthDecorated.woff2", "/fonts/UthmanTahaNaskh-Bold.woff2", "/fonts/UthmanTahaNaskh-Regular.woff2", "/fonts/XBZar-Bold.woff2", "/fonts/XBZar-Regular.woff2", "/icons/apple-touch-icon.png", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/icon-maskable-512.png", "/icons/icon.svg"];
+// VerbAce dictionary (/verbace.js + /dict/*): runtime-cached on demand, NEVER precached on install
+const DICT_CACHE = 'km-dict-v1';
+const ON_DEMAND = (url) => {
+  const p = String(url).split('?')[0];
+  return p === '/verbace.js' || p.startsWith('/dict/');
+};
+const SHELL_ASSETS = ["/", "/catalog.json", "/manifest.webmanifest", "/site.css?v=409b14af", "/account.js?v=b4fd0ac6", "/beginner.js?v=1dc0eb5b", "/exercises.js?v=81e054a9", "/i18n.js?v=c183187b", "/notes.js?v=31cbc238", "/offline.js?v=cc70a556", "/progress.js?v=e6d2e846", "/reader.js?v=b5c27aa5", "/report.js?v=ddb5b1d9", "/theme.js?v=4f6be029", "/toc.js?v=9a358a81", "/fonts/Amiri-Bold-rare.woff2", "/fonts/Amiri-Bold.woff2", "/fonts/Amiri-Regular-rare.woff2", "/fonts/Amiri-Regular.woff2", "/fonts/Kitab-Bold.woff2", "/fonts/Kitab-Regular.woff2", "/fonts/LotusLinotype-Light.woff2?v=3", "/fonts/ScheherazadeNew-Bold.woff2", "/fonts/ScheherazadeNew-Regular.woff2", "/fonts/ThuluthDecorated.woff2", "/fonts/UthmanTahaNaskh-Bold.woff2", "/fonts/UthmanTahaNaskh-Regular.woff2", "/fonts/XBZar-Bold.woff2", "/fonts/XBZar-Regular.woff2", "/icons/apple-touch-icon.png", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/icon-maskable-512.png", "/icons/icon.svg"];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(SHELL_CACHE).then(async (cache) => {
       await Promise.allSettled(
-        SHELL_ASSETS.map((url) =>
+        SHELL_ASSETS.filter((url) => !ON_DEMAND(url)).map((url) =>
           fetch(url, { cache: 'reload' }).then((res) => {
             if (res && res.ok) return cache.put(url, res);
           })
@@ -96,6 +102,36 @@ self.addEventListener('fetch', (event) => {
           return res;
         })
         .catch(() => caches.match('/catalog.json'))
+    );
+    return;
+  }
+
+  // VerbAce dictionary shards (/dict/ix, /dict/e): immutable-ish, cache-first, filled lazily on lookup
+  if (path.startsWith('/dict/') && path !== '/dict/meta.json') {
+    event.respondWith(
+      caches.open(DICT_CACHE).then(async (cache) => {
+        const hit = await cache.match(url.pathname);
+        if (hit) return hit;
+        const res = await fetch(req);
+        if (res && res.ok) cache.put(url.pathname, res.clone());
+        return res;
+      })
+    );
+    return;
+  }
+
+  // /verbace.js and /dict/meta.json: stale-while-revalidate (instant + offline-capable, refreshed in background)
+  if (path === '/verbace.js' || path === '/dict/meta.json') {
+    event.respondWith(
+      caches.open(DICT_CACHE).then(async (cache) => {
+        const hit = await cache.match(url.pathname);
+        const net = fetch(req).then((res) => {
+          if (res && res.ok) cache.put(url.pathname, res.clone());
+          return res;
+        });
+        if (hit) { net.catch(() => {}); return hit; }
+        return net;
+      })
     );
     return;
   }

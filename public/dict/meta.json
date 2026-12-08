@@ -1,0 +1,9 @@
+{
+  "source": "VerbAce Arabic-English 2.6.6",
+  "entries": 78879,
+  "ixKeys": 77034,
+  "engKeys": 75525,
+  "ixShards": 256,
+  "entryShards": 256,
+  "engShards": 64
+}

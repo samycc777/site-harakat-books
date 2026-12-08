@@ -1074,7 +1074,7 @@ page = head(NAME, '', '', HOME_META_DESC, HOME_LD,
 open(os.path.join(PUB, 'index.html'), 'w', encoding='utf8').write(page)
 
 # Generate public/catalog.json (compact offline catalog for PWA & Android APK) and stamp public/sw.js
-_js_files = sorted(f for f in os.listdir(PUB) if f.endswith('.js') and f != 'sw.js')
+_js_files = sorted(f for f in os.listdir(PUB) if f.endswith('.js') and f not in ('sw.js', 'verbace.js'))
 _font_files = sorted(f for f in os.listdir(os.path.join(PUB, 'fonts')) if f.endswith('.woff2'))
 _icon_files = sorted(f for f in os.listdir(os.path.join(PUB, 'icons')) if f.endswith(('.png', '.svg'))) if os.path.isdir(os.path.join(PUB, 'icons')) else []
 _shell_assets = (
