@@ -10,6 +10,7 @@ except ImportError:
     PdfReader = None
 from years import years_to_words
 from extra_pages import write_dev_pages
+from build_og import book_og_spec, author_og_spec, ensure_og_images
 
 def pdf_page_count(path):
     if PdfReader is not None:
@@ -115,7 +116,7 @@ GOOGLE = '<meta name="google-site-verification" content="tHSDV-91DVQ5bg7mw8HwDJM
 OG_ALT = 'كُتُبٌ مَشْكُولَةٌ — كُتُبُ السَّلَفِ الصَّالِحِ وَعُلَمَاءِ أَهْلِ السُّنَّةِ بِالشَّكْلِ الْكَامِلِ'
 
 
-def head(title, up='', path='', desc='', ld=None, noindex=False, og_title='', og_desc=''):
+def head(title, up='', path='', desc='', ld=None, noindex=False, og_title='', og_desc='', og_img='', og_alt=''):
     """<head> shared by every page; up = '../' for the book pages; path = page folder ('' = home).
     Search engines get the canonical URL, a description (book title, author, the book's own subtitle:
     no text of ours) and, on book pages, schema.org Book data."""
@@ -126,7 +127,9 @@ def head(title, up='', path='', desc='', ld=None, noindex=False, og_title='', og
     desc = esc(desc or title)
     og_t = esc(og_title) if og_title else esc(title)
     og_d = esc(og_desc) if og_desc else desc
-    og_img = f"{SITE}/og-preview.jpg"
+    og_img = og_img or f"{SITE}/og-preview.jpg"
+    og_alt = esc(og_alt) if og_alt else OG_ALT
+    is_book = isinstance(ld, dict) and ld.get('@type') == 'Book'
     ld = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n' if ld else ''
     robots_meta = '<meta name="robots" content="noindex, nofollow">\n' if noindex else ''
     return f'''<!doctype html>
@@ -141,14 +144,14 @@ def head(title, up='', path='', desc='', ld=None, noindex=False, og_title='', og
 <meta property="og:title" content="{og_t}">
 <meta property="og:description" content="{og_d}">
 <meta property="og:url" content="{url}">
-<meta property="og:type" content="{'book' if (isinstance(ld, dict) and ld.get('@type') == 'Book') else 'website'}">
+<meta property="og:type" content="{'book' if is_book else 'website'}">
 <meta property="og:locale" content="ar_AR">
 <meta property="og:image" content="{og_img}">
 <meta property="og:image:secure_url" content="{og_img}">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{OG_ALT}">
+<meta property="og:image:alt" content="{og_alt}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{og_t}">
 <meta name="twitter:description" content="{og_d}">
@@ -242,7 +245,7 @@ REPORT = '''  <div class="report" hidden>
   </div>'''
 
 
-def write_book_page(b, pages, urls, fname, aslug):
+def write_book_page(b, pages, urls, fname, aslug, og_img=''):
     sub, body = book_text(b)
     if b.get('harakat') is not False:  # years in words (vowelled), website only; never in an unvowelled book
         sub, body = years_to_words(sub), years_to_words(body)
@@ -259,7 +262,8 @@ def write_book_page(b, pages, urls, fname, aslug):
     ex_js = f'<script src="{asset("../", "exercises.js")}" defer></script>\n' if b.get('exercises') else ''
     pdf_btn = f'    <a class="btn" href="../pdf/{b["slug"]}.pdf" download="{fname}">تحميل PDF</a>\n' if pages else ''
     pg_txt = f'، {ar(pages)} صفحة' if pages else ''
-    page = head(f"{b['title']} — {b['author']} | {NAME}", '../', b['slug'], desc, ld) + f'''<body>
+    page = head(f"{b['title']} — {b['author']} | {NAME}", '../', b['slug'], desc, ld,
+                og_img=og_img, og_alt=f"{b['title']} — {b['author']} | {NAME}") + f'''<body>
 <main class="read">
   <header class="topbar" id="top">
   {HOME_LINK}
@@ -814,6 +818,7 @@ CAT_SCIENCES = list(SCI['order']) + [OTHER]
 CAT_SCI_IDX = {s: idx for idx, s in enumerate(CAT_SCIENCES)}
 CAT_AUTHORS = []
 CAT_BOOKS = []
+OG_SPECS = []
 AUTHOR_VIEWS = '<div class="views" role="group"><button type="button" data-aview="kind">حسب النوع</button><button type="button" data-aview="science">حسب العلم</button></div>'
 for i, author in enumerate(data['authors']):
     aslug = author_slug(i, author)
@@ -841,18 +846,21 @@ for i, author in enumerate(data['authors']):
     for pages, b in mine_b:
         fname = esc(b['title'].replace('؟', '').replace('/', ' ') + '.pdf')
         urls = sources(b)
-        html_size = write_book_page(b, pages, urls, fname, aslug)
+        sci = SCI['books'].get(b['slug'])
+        if sci not in SCI['order']:
+            print(f"warning: {b['slug']} has no subject in sciences.json: listed under «{OTHER}»"); sci = OTHER
+        base_kind = kind(b, urls)
+        b_og = book_og_spec(b['slug'], b['title'], b['author'], sci, base_kind, pages, b.get('harakat') is not False)
+        OG_SPECS.append(b_og)
+        html_size = write_book_page(b, pages, urls, fname, aslug, og_img=f"{SITE}/og/{b['slug']}.jpg?v={b_og['hash']}")
         INFO[b['slug']] = (pages, fname, urls)
-        k = IN_GROUP.get((author, b['slug'])) or kind(b, urls)
+        k = IN_GROUP.get((author, b['slug'])) or base_kind
         items.append((k, b['slug']))
         sub_items.append((k, book_item(b, pages, fname, urls, '../')))
         HOME_BOOKS[b['slug']] = [b['title'], HOME_AUTHOR_IDX[author], pages or 0, [u.strip() for u in urls], 1 if b.get('harakat') is False else 0]
         for key, times in (('a', ADDED), ('v', VOWELLED)):
             if b['slug'] in times:
                 recent[key].append((times[b['slug']], book_item(b, pages, fname, urls, who=True).replace('<li class="book', f'<li data-t="{times[b["slug"]]}" class="book', 1)))
-        sci = SCI['books'].get(b['slug'])
-        if sci not in SCI['order']:
-            print(f"warning: {b['slug']} has no subject in sciences.json: listed under «{OTHER}»"); sci = OTHER
         by_sci.setdefault(sci, []).append((author, b['slug']))
         author_by_sci.setdefault(sci, []).append(b['slug'])
         entry = {'s': b['slug'], 't': b['title'], 'a': author_cat_idx, 'c': CAT_SCI_IDX[sci], 'b': html_size}
@@ -897,7 +905,12 @@ for i, author in enumerate(data['authors']):
                 'url': f'{SITE}/{aslug}/',
             },
         }
-        apage = head(f'{author} | {NAME}', '../', aslug, f"{NAME}: مؤلفات {author} ({len(items)} كتابا)", author_ld) + f'''<body>
+        vow_count = sum(1 for _, bb in mine_b if bb.get('harakat') is not False)
+        top_scis = [s for s, _ in sorted(((s, len(sl)) for s, sl in author_by_sci.items() if s != OTHER), key=lambda x: (-x[1], x[0]))]
+        a_og = author_og_spec(aslug, author, len(items), vow_count, top_scis)
+        OG_SPECS.append(a_og)
+        apage = head(f'{author} | {NAME}', '../', aslug, f"{NAME}: مؤلفات {author} ({len(items)} كتابا)", author_ld,
+                     og_img=f"{SITE}/og/{aslug}.jpg?v={a_og['hash']}", og_alt=f"مُؤَلَّفَاتُ {author} | {NAME}") + f'''<body>
 <main>
   <header class="topbar" id="top">
   {HOME_LINK}
@@ -1104,6 +1117,7 @@ _sw_out = _sw_tpl.replace('__SHELL_VERSION__', _ver_h).replace(
 )
 open(os.path.join(PUB, 'sw.js'), 'w', encoding='utf8').write(_sw_out)
 
+ensure_og_images(OG_SPECS)
 open(os.path.join(PUB, 'sitemap.xml'), 'w', encoding='utf8').write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join(f'<url><loc>{u}</loc></url>\n' for u in sorted(set(URLS))) + '</urlset>\n')
