@@ -269,9 +269,14 @@
       }
     }
     if (scroll && targetEl) {
-      var rect = targetEl.getBoundingClientRect();
-      var barH = bar ? bar.offsetHeight + 18 : 64;
-      window.scrollTo({ top: window.scrollY + rect.top - Math.max(barH, innerHeight * 0.25), behavior: 'auto' });
+      var pad = Math.max(bar ? bar.offsetHeight + 18 : 64, innerHeight * 0.25);
+      window.scrollTo({ top: window.scrollY + targetEl.getBoundingClientRect().top - pad, behavior: 'auto' });
+      requestAnimationFrame(function () {
+        var r2 = targetEl.getBoundingClientRect();
+        if (r2.top < 48 || r2.bottom > innerHeight - 32) {
+          window.scrollTo({ top: window.scrollY + r2.top - pad, behavior: 'auto' });
+        }
+      });
     }
   }
 

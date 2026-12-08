@@ -287,19 +287,21 @@
     var btn = document.getElementById('offline-btn');
     if (!btn) return;
     var lbl = t('off_btn_title', 'الْمَكْتَبَةُ دُونَ إِنْتَرْنِت');
-    btn.title = lbl;
-    btn.setAttribute('aria-label', lbl);
+    var n = savedCount();
+    var fullLbl = n > 0 ? (lbl + ' (' + fmtNum(n) + ')') : lbl;
+    btn.title = fullLbl;
+    btn.setAttribute('aria-label', fullLbl);
     btn.classList.toggle('is-offline', !navigator.onLine);
     btn.classList.toggle('is-busy', !!job.active);
     var badge = btn.querySelector('.off-badge');
-    var n = savedCount();
     if (n > 0) {
       if (!badge) {
         badge = document.createElement('span');
         badge.className = 'off-badge';
+        badge.setAttribute('aria-hidden', 'true');
         btn.appendChild(badge);
       }
-      badge.textContent = fmtNum(n);
+      badge.textContent = n > 99 ? (fmtNum(99) + '+') : fmtNum(n);
     } else if (badge) {
       badge.remove();
     }
