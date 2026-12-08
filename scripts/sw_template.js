@@ -9,6 +9,9 @@ const ON_DEMAND = (url) => {
   return p === '/verbace.js' || p.startsWith('/dict/');
 };
 const SHELL_ASSETS = __SHELL_ASSETS__;
+const SHELL_BY_PATH = new Map(
+  SHELL_ASSETS.map((u) => [String(u).split('?')[0], u])
+);
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -136,7 +139,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Static shell assets (fonts, CSS, JS, icons, manifest): exact cache-first, fetch new ?v= hashes online, ignoreSearch fallback only offline
+  // Static shell assets (fonts, CSS, JS, icons, manifest): exact cache-first; upgrade old ?v= hashes from offline-cached pages to current SHELL_CACHE; fetch newer ?v= hashes online
   if (
     path.startsWith('/fonts/') ||
     path.startsWith('/icons/') ||
@@ -148,12 +151,27 @@ self.addEventListener('fetch', (event) => {
       caches.open(SHELL_CACHE).then(async (cache) => {
         const hit = await cache.match(req);
         if (hit) return hit;
+        const currentUrl = SHELL_BY_PATH.get(path);
+        if (currentUrl && req.referrer) {
+          try {
+            const refUrl = new URL(req.referrer);
+            if (refUrl.origin === self.location.origin) {
+              const booksCache = await caches.open(BOOKS_CACHE);
+              if (await booksCache.match(canonicalPageUrl(refUrl))) {
+                const latest = await cache.match(currentUrl);
+                if (latest) return latest;
+              }
+            }
+          } catch (_) {}
+        }
         try {
           const res = await fetch(req);
           if (res && res.ok) cache.put(req, res.clone());
           return res;
         } catch (_) {
-          const fallback = await cache.match(req, { ignoreSearch: true });
+          const fallback =
+            (currentUrl && (await cache.match(currentUrl))) ||
+            (await cache.match(req, { ignoreSearch: true }));
           return fallback || new Response('', { status: 504 });
         }
       })
@@ -197,16 +215,31 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Book & author pages: serve from BOOKS_CACHE immediately if saved, else network with offline fallback
+  // Book & author pages: serve from BOOKS_CACHE immediately if saved (revalidating in background when online), else network with offline fallback
+  let revalidateDone;
+  const revalidatePromise = new Promise((resolve) => { revalidateDone = resolve; });
+  event.waitUntil(revalidatePromise);
   event.respondWith(
     caches.open(BOOKS_CACHE).then(async (cache) => {
       const cached = await cache.match(key);
-      if (cached) return cached;
+      if (cached) {
+        fetch(req, { cache: 'no-cache' })
+          .then((res) => {
+            if (res && res.ok) return cache.put(key, res);
+          })
+          .catch(() => {})
+          .finally(revalidateDone);
+        return cached;
+      }
+      revalidateDone();
       try {
         return await fetch(req);
       } catch (_) {
         return offlineFallbackResponse();
       }
+    }).catch((err) => {
+      revalidateDone();
+      throw err;
     })
   );
 });
