@@ -49,29 +49,101 @@
   var timer;
   function save() { clearTimeout(timer); timer = setTimeout(store, 300); }
 
-  var moved = false, goingBack = false;
+  function instantScroll(y) {
+    var root = document.documentElement, prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    window.scrollTo({ top: Math.max(0, y), left: 0, behavior: 'instant' });
+    root.style.scrollBehavior = prev;
+  }
+
+  var moved = false, userActed = false, goingBack = false;
+  var backTimer = null, rafId = 0;
+  var loaded = document.readyState === 'complete';
+  var fontsReady = !(document.fonts && document.fonts.ready) || document.fonts.status === 'loaded';
+  var settled = loaded && fontsReady;
+
+  function cancelRestore() {
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    clearTimeout(backTimer);
+    goingBack = false;
+  }
+  function checkSettled() {
+    if (loaded && fontsReady && !rafId && !goingBack) settled = true;
+  }
+  function markUserMove() {
+    if (moved) return;
+    userActed = true;
+    moved = true;
+    cancelRestore();
+  }
+
   function restore() {
-    if (moved || location.hash) return;
+    if (moved) { checkSettled(); return; }
+    if (location.hash) { settled = true; return; }
     var e = KM.get(slug);
     var src = e && (e.s || e.b);
     var m = src && src.match(/^(\d+):([\d.]+)$/);
-    if (!m) return;
-    var p = paras[Math.min(+m[1], paras.length - 1)], r = p.getBoundingClientRect();
+    if (!m) { settled = true; return; }
+    var p = paras[Math.min(+m[1], paras.length - 1)], frac = +m[2];
+    cancelRestore();
     goingBack = true;
-    window.scrollTo(0, window.scrollY + r.top + r.height * +m[2]);
-    setTimeout(function () { goingBack = false; drawBar(); }, 100);
+
+    var r0 = p.getBoundingClientRect();
+    instantScroll(window.scrollY + r0.top + r0.height * frac);
+    var tries = 0, stable = 0;
+    function settle() {
+      rafId = 0;
+      if (moved) { cancelRestore(); return; }
+      var r = p.getBoundingClientRect();
+      var diff = r.top + r.height * frac;
+      if (Math.abs(diff) <= 1.5) {
+        stable++;
+      } else {
+        var before = window.scrollY;
+        instantScroll(before + diff);
+        stable = Math.abs(window.scrollY - before) < 1 ? stable + 1 : 0;
+      }
+      if (++tries < 8 && stable < 2) {
+        rafId = requestAnimationFrame(settle);
+      } else {
+        drawBar();
+        backTimer = setTimeout(function () {
+          goingBack = false;
+          drawBar();
+          checkSettled();
+        }, 120);
+      }
+    }
+    rafId = requestAnimationFrame(settle);
   }
 
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   restore();
   // Fonts arriving late change the layout: go back again unless the reader has already scrolled.
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(restore);
-  window.addEventListener('load', restore);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { fontsReady = true; restore(); });
+  }
+  if (!loaded) {
+    window.addEventListener('load', function () { loaded = true; restore(); });
+    setTimeout(function () { if (!settled && !goingBack && !rafId) settled = true; }, 3000);
+  }
   // the place from the account (another device) arrived after the page opened
   document.addEventListener('km:reading', restore);
+  document.addEventListener('km:jump', markUserMove);
+  window.addEventListener('hashchange', markUserMove);
+  window.addEventListener('wheel', markUserMove, { passive: true });
+  window.addEventListener('touchmove', markUserMove, { passive: true });
+  window.addEventListener('keydown', function (ev) {
+    var t = ev.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+    if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp' || ev.key === 'PageDown' || ev.key === 'PageUp' || ev.key === 'Home' || ev.key === 'End' || ev.key === ' ') {
+      markUserMove();
+    }
+  });
   window.addEventListener('scroll', function () {
     drawBar();
     if (goingBack) return;
+    if (!settled && !userActed) return;
     moved = true;
     save();
   }, { passive: true });

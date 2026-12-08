@@ -109,8 +109,15 @@
     };
     var restoreAnchor = function (anc) {
       if (!anc) return;
-      var r = anc.el.getBoundingClientRect();
-      window.scrollTo(0, window.scrollY + r.top + r.height * anc.f);
+      var snap = function () {
+        var r = anc.el.getBoundingClientRect();
+        var prev = root.style.scrollBehavior;
+        root.style.scrollBehavior = 'auto';
+        window.scrollTo({ top: Math.max(0, window.scrollY + r.top + r.height * anc.f), left: 0, behavior: 'instant' });
+        root.style.scrollBehavior = prev;
+      };
+      snap();
+      requestAnimationFrame(snap);
     };
     var fbtn = document.getElementById('font');
     if (fbtn) {

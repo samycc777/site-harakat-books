@@ -252,7 +252,10 @@
       if (b) { e.stopPropagation(); open(b); }
     });
     document.addEventListener('click', function (e) {
-      if (pop && !pop.hidden && !pop.contains(e.target)) close(false);
+      if (pop && !pop.hidden && !pop.contains(e.target)) {
+        if (e.target && e.target.closest && e.target.closest('#sel-pop, #quote-modal, verbace-card')) return;
+        close(false);
+      }
     });
     document.addEventListener('km:pop', function (e) { if (e.detail !== 'note') close(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(true); });

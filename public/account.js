@@ -452,14 +452,31 @@
 
     b.onclick = function () {
       if (backMode) {
+        var anc = savedAnchor;
         var targetY = savedY;
-        if (savedAnchor && savedAnchor.el && savedAnchor.el.isConnected) {
-          var r = savedAnchor.el.getBoundingClientRect();
-          targetY = Math.max(0, scrollY + r.top + r.height * savedAnchor.f);
-        }
         clearBack();
-        settleJump(650);
-        scrollTo({ top: targetY, behavior: 'smooth' });
+        if (anc && anc.el && anc.el.isConnected) {
+          settleJump(300);
+          var root = document.documentElement, tries = 0, stable = 0;
+          var snap = function () {
+            var r = anc.el.getBoundingClientRect();
+            var diff = r.top + r.height * anc.f, before = scrollY;
+            var prev = root.style.scrollBehavior;
+            root.style.scrollBehavior = 'auto';
+            scrollTo({ top: Math.max(0, before + diff), left: 0, behavior: 'instant' });
+            root.style.scrollBehavior = prev;
+            return Math.abs(diff) <= 1.5 || Math.abs(scrollY - before) < 1;
+          };
+          snap();
+          (function step() {
+            if (!anc.el.isConnected) return;
+            stable = snap() ? stable + 1 : 0;
+            if (++tries < 6 && stable < 2) requestAnimationFrame(step);
+          })();
+        } else {
+          settleJump(650);
+          scrollTo({ top: targetY, behavior: 'smooth' });
+        }
       } else {
         savedY = scrollY;
         savedAnchor = captureAnchor();

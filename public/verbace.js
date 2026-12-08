@@ -1167,7 +1167,10 @@
   }, true);
 
   document.addEventListener('keydown', function (e) {
-    if (visible && (e.key === 'Escape' || e.key === 'Esc')) hideCard();
+    if (visible && (e.key === 'Escape' || e.key === 'Esc')) {
+      e.stopPropagation();
+      hideCard();
+    }
   }, true);
 
   window.addEventListener('resize', function () { if (visible) place(); });

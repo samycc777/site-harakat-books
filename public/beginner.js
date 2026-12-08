@@ -427,7 +427,10 @@
     // Short Arabic selections (1-3 words, >= 2 Arabic letters) open the popover with the Tarjamah button, even if < 8 chars
     var trOk = isTrSel(txt);
     if (txt.length < 8 && !trOk) { hideSelPop(); return; }
-    if (!art.contains(s.anchorNode) || !art.contains(s.focusNode)) { hideSelPop(); return; }
+    var inArt = art.contains(s.anchorNode) && art.contains(s.focusNode);
+    var noteBody = !inArt ? document.querySelector('.note-pop:not([hidden]) .body') : null;
+    var inNote = !!(noteBody && noteBody.contains(s.anchorNode) && noteBody.contains(s.focusNode));
+    if (!inArt && !inNote) { hideSelPop(); return; }
     var quoteOk = txt.length >= 8;
     selText = txt;
     selParaNum = paraNumberOf(s.anchorNode);

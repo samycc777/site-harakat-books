@@ -55,9 +55,37 @@
     }
     syncFsButtons();
     if (anc) {
-      var r = anc.el.getBoundingClientRect();
-      window.scrollTo(0, window.scrollY + r.top + r.height * anc.f);
+      var r0 = anc.el.getBoundingClientRect();
+      instantScroll(window.scrollY + r0.top + r0.height * anc.f);
+      requestAnimationFrame(function () {
+        var r = anc.el.getBoundingClientRect();
+        instantScroll(window.scrollY + r.top + r.height * anc.f);
+      });
     }
+  }
+  function instantScroll(y) {
+    var prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    window.scrollTo({ top: Math.max(0, y), left: 0, behavior: 'instant' });
+    root.style.scrollBehavior = prev;
+  }
+  function settleToEl(el, pad, onDone) {
+    var tries = 0, stable = 0;
+    function jump() {
+      var r = el.getBoundingClientRect();
+      var diff = r.top - pad;
+      var before = window.scrollY;
+      instantScroll(before + diff);
+      return Math.abs(diff) <= 1.5 || Math.abs(window.scrollY - before) < 1;
+    }
+    jump();
+    function step() {
+      if (!el.isConnected) { if (onDone) onDone(); return; }
+      stable = jump() ? stable + 1 : 0;
+      if (++tries < 6 && stable < 2) requestAnimationFrame(step);
+      else if (onDone) onDone();
+    }
+    requestAnimationFrame(step);
   }
   function syncFsButtons() {
     if (bDec) bDec.disabled = idx <= 0;
@@ -270,13 +298,7 @@
     }
     if (scroll && targetEl) {
       var pad = Math.max(bar ? bar.offsetHeight + 18 : 64, innerHeight * 0.25);
-      window.scrollTo({ top: window.scrollY + targetEl.getBoundingClientRect().top - pad, behavior: 'auto' });
-      requestAnimationFrame(function () {
-        var r2 = targetEl.getBoundingClientRect();
-        if (r2.top < 48 || r2.bottom > innerHeight - 32) {
-          window.scrollTo({ top: window.scrollY + r2.top - pad, behavior: 'auto' });
-        }
-      });
+      settleToEl(targetEl, pad);
     }
   }
 
@@ -387,12 +409,12 @@
   }
   function scrollToPin() {
     if (!pinTarget || pinMoved) return;
-    var r = pinTarget.getBoundingClientRect();
     var pad = Math.min(72, Math.round(innerHeight * 0.12));
     pinJumping = true;
     clearTimeout(pinTimer);
-    window.scrollTo(0, Math.max(0, window.scrollY + r.top - pad));
-    pinTimer = setTimeout(function () { pinJumping = false; }, 140);
+    settleToEl(pinTarget, pad, function () {
+      pinTimer = setTimeout(function () { pinJumping = false; }, 140);
+    });
   }
   function applyPin() {
     clearPin();
@@ -649,8 +671,11 @@
       var target = markerEl || bm.el;
       var r = target.getBoundingClientRect();
       var pad = Math.min(92, Math.round(innerHeight * 0.14));
-      var y = Math.max(0, window.scrollY + r.top - pad);
-      window.scrollTo({ top: y, behavior: smooth ? 'smooth' : 'auto' });
+      if (smooth && Math.abs(r.top) <= innerHeight * 1.5) {
+        window.scrollTo({ top: Math.max(0, window.scrollY + r.top - pad), behavior: 'smooth' });
+      } else {
+        settleToEl(target, pad);
+      }
       bm.el.classList.remove('bm-pulse');
       void bm.el.offsetWidth;
       bm.el.classList.add('bm-pulse');
@@ -860,13 +885,13 @@
       var bm = readBm();
       if (!bm || !bm.el) return;
       var target = markerEl || bm.el;
-      var r = target.getBoundingClientRect();
       var pad = Math.min(92, Math.round(innerHeight * 0.14));
       bmHashJumping = true;
       clearTimeout(bmHashTimer);
-      window.scrollTo(0, Math.max(0, window.scrollY + r.top - pad));
       bm.el.classList.add('bm-pulse');
-      bmHashTimer = setTimeout(function () { bmHashJumping = false; }, 160);
+      settleToEl(target, pad, function () {
+        bmHashTimer = setTimeout(function () { bmHashJumping = false; }, 160);
+      });
     }
     function checkBmHash() {
       if (location.hash.toLowerCase() === '#bm') {
