@@ -23,7 +23,7 @@
  --ink:#1d1d1b;--heading:#1d1d1b;--brown:#5a4420;--brown2:#3f2f13;--muted:#6b6556;
  --line:#e3dac6;--edge:#c9b88f;--accent:#8a6d3b;--hover:#f1e8d4;--tint:#f1e8d4;--track-bg:#efe6d2;
  --btn:#5a4420;--btn2:#3f2f13;--btn-ink:#fff;
- --quran:#2c6b45;--ex-ok:#237a47;--ex-bad:#b83333;
+ --rep:#1f5fa8;--quran:#2c6b45;--ex-ok:#237a47;--ex-bad:#b83333;
  --shadow-xs:0 1px 2px rgba(15,23,42,.04);
  --shadow-sm:0 1px 3px rgba(15,23,42,.06);
  --shadow-md:0 6px 20px rgba(15,23,42,.1);
@@ -40,7 +40,7 @@
  --ink:#e8e4dc;--heading:#f3efe6;--brown:#d9b97a;--brown2:#f0d49b;--muted:#a3a3a3;
  --line:#333333;--edge:#474747;--accent:#b8955a;--hover:#2d2d2d;--tint:#2c2820;--track-bg:#2a2a2b;
  --btn:#b8955a;--btn2:#d9b97a;--btn-ink:#1e1e1e;
- --quran:#a9dbb8;--ex-ok:#5fd08c;--ex-bad:#f07272;
+ --rep:#8ab8ec;--quran:#a9dbb8;--ex-ok:#5fd08c;--ex-bad:#f07272;
  --shadow-xs:0 1px 2px rgba(0,0,0,.22);
  --shadow-sm:0 2px 6px rgba(0,0,0,.26);
  --shadow-md:0 8px 24px rgba(0,0,0,.38);
@@ -136,6 +136,7 @@ main.read{max-width:none;padding:1.5rem clamp(1rem,2vw,2rem) 5.5rem}
 .text b{color:var(--brown)}
 .text u{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:.32em;text-decoration-skip-ink:none}
 .text .quran{color:var(--quran)}
+.text .rep{color:var(--rep)}
 .text .fn{color:var(--muted);font-size:.82em;border-top:1px solid var(--line);margin:1em 0 1.4em;padding-top:.4em}
 .text .fn p{margin:.2em 0}
 .text .bayt{display:flex;flex-wrap:wrap;justify-content:center;gap:.2em 2.5em;margin:.65em 0;text-align:center}
@@ -433,7 +434,7 @@ nav.authors.kinds{display:flex;flex-wrap:wrap;justify-content:center;overflow:vi
  --ink:#1c1915;--heading:#13110d;--brown:#124e4a;--brown2:#0b3835;--muted:#6e665a;
  --line:#e4ddd0;--edge:#cdc3b1;--accent:#124e4a;--gold:#8d6732;--hover:#ede7db;--tint:#e8f0ee;--track-bg:#ebe5d8;
  --btn:#124e4a;--btn2:#0b3835;--btn-ink:#faf8f3;
- --quran:#176647;--ex-ok:#177245;--ex-bad:#b83227;
+ --rep:#1f5fa8;--quran:#176647;--ex-ok:#177245;--ex-bad:#b83227;
  --shadow-xs:0 1px 2px rgba(24,18,10,.04);
  --shadow-sm:0 2px 6px rgba(24,18,10,.06);
  --shadow-md:0 8px 22px rgba(24,18,10,.09);
@@ -444,7 +445,7 @@ nav.authors.kinds{display:flex;flex-wrap:wrap;justify-content:center;overflow:vi
  --ink:#e5dfd5;--heading:#f3eee6;--brown:#c9a66b;--brown2:#dcbe88;--muted:#989083;
  --line:#2b2722;--edge:#3e3830;--accent:#c9a66b;--gold:#b48e54;--hover:#25221e;--tint:rgba(201,166,107,.12);--track-bg:#1c1a17;
  --btn:#c9a66b;--btn2:#dcbe88;--btn-ink:#161411;
- --quran:#82b895;--ex-ok:#6cbf88;--ex-bad:#e0756b;
+ --rep:#8ab8ec;--quran:#82b895;--ex-ok:#6cbf88;--ex-bad:#e0756b;
  --shadow-xs:0 1px 2px rgba(0,0,0,.22);
  --shadow-sm:0 2px 8px rgba(0,0,0,.28);
  --shadow-md:0 8px 24px rgba(0,0,0,.38);
@@ -945,6 +946,7 @@ nav.authors.kinds{display:flex;flex-wrap:wrap;justify-content:center;overflow:vi
  .group>ul,section.recent{border:0!important;box-shadow:none!important}
  .text{font-size:12pt!important;line-height:2!important}
  .text .quran{color:#1b4d2e!important}
+ .text .rep{color:#1f4f8f!important}
  .actions{border-bottom:1px solid #bbb;padding-bottom:.6rem;margin-bottom:1rem}
  section.v-author,section.v-science,article.text > *{content-visibility:visible!important}
  .nref{border-color:#999!important;background:none!important;color:#000!important}

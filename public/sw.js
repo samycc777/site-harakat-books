@@ -1,5 +1,5 @@
 // Service Worker for mashkula.com (stamped by scripts/sync.py)
-const SHELL_VERSION = '28c7b2fee0';
+const SHELL_VERSION = '3683ea5e09';
 const SHELL_CACHE = 'km-shell-' + SHELL_VERSION;
 const BOOKS_CACHE = 'km-books-v1';
 // VerbAce dictionary (/verbace.js + /dict/*): runtime-cached on demand, NEVER precached on install
@@ -8,7 +8,7 @@ const ON_DEMAND = (url) => {
   const p = String(url).split('?')[0];
   return p === '/verbace.js' || p.startsWith('/dict/');
 };
-const SHELL_ASSETS = ["/", "/catalog.json", "/manifest.webmanifest", "/site.css?v=409b14af", "/account.js?v=c461b647", "/beginner.js?v=d95f4fff", "/exercises.js?v=81e054a9", "/i18n.js?v=c183187b", "/notes.js?v=c096fe16", "/offline.js?v=cc70a556", "/progress.js?v=97a78fbb", "/reader.js?v=926dc864", "/report.js?v=ddb5b1d9", "/theme.js?v=db7a0148", "/toc.js?v=27ed3828", "/fonts/Amiri-Bold-rare.woff2", "/fonts/Amiri-Bold.woff2", "/fonts/Amiri-Regular-rare.woff2", "/fonts/Amiri-Regular.woff2", "/fonts/Kitab-Bold.woff2", "/fonts/Kitab-Regular.woff2", "/fonts/LotusLinotype-Light.woff2?v=3", "/fonts/ScheherazadeNew-Bold.woff2", "/fonts/ScheherazadeNew-Regular.woff2", "/fonts/ThuluthDecorated.woff2", "/fonts/UthmanTahaNaskh-Bold.woff2", "/fonts/UthmanTahaNaskh-Regular.woff2", "/fonts/XBZar-Bold.woff2", "/fonts/XBZar-Regular.woff2", "/icons/apple-touch-icon.png", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/icon-maskable-512.png", "/icons/icon.svg"];
+const SHELL_ASSETS = ["/", "/catalog.json", "/manifest.webmanifest", "/site.css?v=2f9cbfa2", "/account.js?v=c461b647", "/beginner.js?v=d95f4fff", "/exercises.js?v=81e054a9", "/i18n.js?v=c183187b", "/notes.js?v=c096fe16", "/offline.js?v=cc70a556", "/progress.js?v=97a78fbb", "/reader.js?v=926dc864", "/report.js?v=ddb5b1d9", "/theme.js?v=db7a0148", "/toc.js?v=27ed3828", "/fonts/Amiri-Bold-rare.woff2", "/fonts/Amiri-Bold.woff2", "/fonts/Amiri-Regular-rare.woff2", "/fonts/Amiri-Regular.woff2", "/fonts/Kitab-Bold.woff2", "/fonts/Kitab-Regular.woff2", "/fonts/LotusLinotype-Light.woff2?v=3", "/fonts/ScheherazadeNew-Bold.woff2", "/fonts/ScheherazadeNew-Regular.woff2", "/fonts/ThuluthDecorated.woff2", "/fonts/UthmanTahaNaskh-Bold.woff2", "/fonts/UthmanTahaNaskh-Regular.woff2", "/fonts/XBZar-Bold.woff2", "/fonts/XBZar-Regular.woff2", "/icons/apple-touch-icon.png", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/icon-maskable-512.png", "/icons/icon.svg"];
 const SHELL_BY_PATH = new Map(
   SHELL_ASSETS.map((u) => [String(u).split('?')[0], u])
 );
