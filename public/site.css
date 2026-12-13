@@ -284,6 +284,9 @@ section.recent .book .btn{font-size:.78rem;padding:.15rem .58rem;line-height:1.4
 .prog .pct{font-size:.85rem;color:var(--muted)}
 .prog.done .track i{background:var(--quran)}
 .prog.done .pct{color:var(--quran);font-weight:700}
+.prog-clear{flex:none;width:1.4rem;height:1.4rem;margin:-.2rem 0;margin-inline-start:-.25rem;border-radius:50%;border:1px solid transparent;background:none;color:var(--muted);font:inherit;font-size:1.05rem;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;opacity:.7;transition:opacity .14s,background .14s,color .14s,border-color .14s}
+.prog-clear:hover,.prog-clear:focus-visible{opacity:1;background:color-mix(in srgb,var(--ex-bad) 12%,transparent);color:var(--ex-bad);border-color:color-mix(in srgb,var(--ex-bad) 36%,var(--line))}
+@media(pointer:coarse){.prog-clear{width:1.75rem;height:1.75rem;margin:-.35rem 0;margin-inline-start:-.2rem;opacity:.85}}
 #readbar{position:fixed;top:0;right:0;left:0;height:3px;z-index:30;pointer-events:none}
 #readbar i{display:block;height:100%;width:0;background:var(--accent);transition:width .15s linear}
 

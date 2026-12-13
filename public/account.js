@@ -99,6 +99,18 @@
     clearBookmark: function (slug) {
       KM.setBookmark(slug, '', null);
     },
+    clearProgress: function (slug) {
+      if (!slug || !store[slug]) return;
+      var prev = store[slug];
+      var next = { s: '', p: 0, d: 0, t: Date.now() };
+      if (prev.bt !== undefined) {
+        next.b = prev.b; next.bp = prev.bp; next.bt = prev.bt;
+      }
+      store[slug] = next; save();
+      if (user) { dirty[slug] = 1; scheduleFlush(2000); }
+      render();
+      document.dispatchEvent(new CustomEvent('km:reading', { detail: { slug: slug } }));
+    },
     flush: flush,
     signedIn: function () { return !!user; },
     render: render,
@@ -159,7 +171,7 @@
     return m && m[1];
   }
   function started(e) { return e && (e.d || e.p > 0 || (e.p == null && e.s) || e.b); }
-  function bar(e, href) {
+  function bar(e, href, slug) {
     var hasP = e.p != null && (e.d || e.p > 0);
     var full = !hasP ? null : (e.p >= 0.99 || (e.d && !(e.p > 0)) ? 1 : e.p);
     var div = document.createElement('div');
@@ -167,6 +179,21 @@
     if (full != null) {
       var pct = Math.max(1, Math.round(full * 100));
       div.innerHTML = '<span class="track"><i style="width:' + pct + '%"></i></span><span class="pct">' + (full === 1 ? '✓' : arN(pct) + '٪') + '</span>';
+      if (full === 1 && slug) {
+        var clr = document.createElement('button');
+        clr.type = 'button';
+        clr.className = 'prog-clear';
+        var clrLbl = t('done_remove', 'إِزَالَةُ عَلَامَةِ الْإِتْمَامِ');
+        clr.setAttribute('aria-label', clrLbl);
+        clr.title = clrLbl;
+        clr.textContent = '×';
+        clr.onclick = function (ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          KM.clearProgress(slug);
+        };
+        div.appendChild(clr);
+      }
     }
     if (e.b && href) {
       var a = document.createElement('a');
@@ -189,7 +216,7 @@
       var e = store[slug];
       if (started(e) && ((e.p != null && (e.d || e.p > 0)) || e.b)) {
         var a = li.querySelector('.info .book-title a, .info h3 a');
-        li.querySelector('.info').appendChild(bar(e, a ? a.getAttribute('href') : ''));
+        li.querySelector('.info').appendChild(bar(e, a ? a.getAttribute('href') : '', slug));
       }
     }
   }
@@ -257,7 +284,7 @@
         var oldP = li.querySelector('.prog');
         if (oldP) oldP.remove();
         var a = li.querySelector('.info .book-title a, .info h3 a');
-        li.querySelector('.info').appendChild(bar(e, a ? a.getAttribute('href') : ''));
+        li.querySelector('.info').appendChild(bar(e, a ? a.getAttribute('href') : '', slug));
       }
       ul.appendChild(li);
     }
