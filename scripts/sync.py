@@ -224,11 +224,21 @@ def book_text(b):
         body = re.search(r'class="cover".*?</section>\n(.*)\n</body>', page, re.S)
         if not body: raise SystemExit(f"{slug}: no text in {b['html']}")
         return '', body.group(1)
-    page = open(os.path.join(BOOKS, slug, 'index.html'), encoding='utf8').read()
-    sub = re.search(r'<p class="sub">(.*?)</p>', page)
-    body = re.search(r'<section>\n(.*)\n</section>', page, re.S)
-    if not body: raise SystemExit(f'{slug}: no text in books/{slug}/index.html (run build.py there)')
-    return (sub.group(1) if sub else ''), body.group(1)
+    src_html = os.path.join(BOOKS, slug, 'index.html')
+    if os.path.exists(src_html):
+        page = open(src_html, encoding='utf8').read()
+        sub = re.search(r'<p class="sub">(.*?)</p>', page)
+        body = re.search(r'<section>\n(.*)\n</section>', page, re.S)
+        if not body: raise SystemExit(f'{slug}: no text in books/{slug}/index.html (run build.py there)')
+        return (sub.group(1) if sub else ''), body.group(1)
+    pub_html = os.path.join(PUB, slug, 'index.html')
+    if os.path.exists(pub_html):
+        page = open(pub_html, encoding='utf8').read()
+        sub = re.search(r'<p class="sub">(.*?)</p>', page)
+        body = re.search(r'<article class="text">\n(.*)\n  </article>', page, re.S)
+        if not body: raise SystemExit(f'{slug}: no text in public/{slug}/index.html')
+        return (sub.group(1) if sub else ''), body.group(1)
+    raise FileNotFoundError(src_html)
 
 
 # «إبلاغ عن خطأ»: public/report.js shows it once functions/api/report.js has its GitHub token;
