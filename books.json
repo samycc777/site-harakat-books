@@ -113,7 +113,11 @@
   "الشيخ مالك بن سالم بن مطر المهذري",
   "الشيخ عبد الرحمن بن عوف كوني",
   "مجمع اللغة العربية بالقاهرة",
-  "د. البشير عصام المراكشي"
+  "د. البشير عصام المراكشي",
+  "أمل بنت ناصر الخريف",
+  "د. وضحى بنت مسفر القحطاني",
+  "ملاك بنت إبراهيم الجهني",
+  "د. فؤاد بن عبد الكريم العبد الكريم"
  ],
  "author_slugs": {
   "الشيخ ربيع بن هادي المدخلي": "rabee",
@@ -229,7 +233,11 @@
   "الإمام وكيع بن الجراح": "waki",
   "الشيخ عبد الرزاق بن عبد المحسن البدر": "abd-ar-razzaq-al-badr",
   "مجمع اللغة العربية بالقاهرة": "majma-al-lughah-al-arabiyyah",
-  "د. البشير عصام المراكشي": "marrakushi"
+  "د. البشير عصام المراكشي": "marrakushi",
+  "أمل بنت ناصر الخريف": "khurayf",
+  "د. وضحى بنت مسفر القحطاني": "qahtani",
+  "ملاك بنت إبراهيم الجهني": "juhani",
+  "د. فؤاد بن عبد الكريم العبد الكريم": "abd-al-karim"
  },
  "books": [
   {
@@ -12573,6 +12581,46 @@
    "kind": "book",
    "harakat": false,
    "source": "https://archive.org/details/20250405_20250405_0942"
+  },
+  {
+   "slug": "khurayf-mafhum-al-niswiyyah",
+   "title": "مفهوم النسوية: دراسة نقدية في ضوء الإسلام",
+   "author": "أمل بنت ناصر الخريف",
+   "kind": "book",
+   "harakat": false,
+   "source": "https://archive.org/details/library-elhamma-8222021"
+  },
+  {
+   "slug": "qahtani-al-niswiyyah-fi-daw-manhaj-al-naqd",
+   "title": "النسوية في ضوء منهج النقد الإسلامي",
+   "author": "د. وضحى بنت مسفر القحطاني",
+   "kind": "book",
+   "harakat": false,
+   "source": "https://dawa.center/storage/files/5e358c8a920aa.pdf"
+  },
+  {
+   "slug": "juhani-qadaya-al-marah-al-hijab",
+   "title": "قضايا المرأة في الخطاب النسوي المعاصر: الحجاب أنموذجا",
+   "author": "ملاك بنت إبراهيم الجهني",
+   "kind": "book",
+   "harakat": false,
+   "source": "https://archive.org/details/20220122_20220122_1429"
+  },
+  {
+   "slug": "abd-al-karim-al-udwan-ala-al-marah",
+   "title": "العدوان على المرأة في المؤتمرات الدولية",
+   "author": "د. فؤاد بن عبد الكريم العبد الكريم",
+   "kind": "book",
+   "harakat": false,
+   "source": "https://archive.org/details/235Pdf172"
+  },
+  {
+   "slug": "abd-al-karim-qadaya-al-marah-fi-al-mutamarat",
+   "title": "قضايا المرأة في المؤتمرات الدولية: دراسة نقدية في ضوء الإسلام",
+   "author": "د. فؤاد بن عبد الكريم العبد الكريم",
+   "kind": "book",
+   "harakat": false,
+   "source": "https://archive.org/details/0979ZPdf"
   }
  ]
 }
