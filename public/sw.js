@@ -1,5 +1,5 @@
 // Service Worker for mashkula.com (stamped by scripts/sync.py)
-const SHELL_VERSION = '8082a66227';
+const SHELL_VERSION = 'a8ffc42a28';
 const SHELL_CACHE = 'km-shell-' + SHELL_VERSION;
 const BOOKS_CACHE = 'km-books-v1';
 // VerbAce dictionary (/verbace.js + /dict/*): runtime-cached on demand, NEVER precached on install

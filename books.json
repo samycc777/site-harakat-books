@@ -11138,7 +11138,9 @@
    "title": "شَرْحُ قَطْرِ النَّدَى وَبَلِّ الصَّدَى",
    "author": "الإمام ابن هشام الأنصاري",
    "pdf": "شرح قطر الندى وبل الصدى.pdf",
-   "source": "https://shamela.ws/book/6970",
+   "source": [
+    "https://shamela.ws/book/6970"
+   ],
    "kind": "book"
   },
   {
@@ -11208,7 +11210,9 @@
    "author": "الشيخ ربيع بن هادي المدخلي",
    "pdf": "النكت على كتاب ابن الصلاح 1.pdf",
    "kind": "book",
-   "source": "https://rabee.net/book/%d8%a7%d9%84%d9%86%d9%83%d8%aa-%d8%b9%d9%84%d9%89-%d9%83%d8%aa%d8%a7%d8%a8-%d8%a7%d8%a8%d9%86-%d8%a7%d9%84%d8%b5%d9%84%d8%a7%d8%ad/"
+   "source": [
+    "https://rabee.net/book/%d8%a7%d9%84%d9%86%d9%83%d8%aa-%d8%b9%d9%84%d9%89-%d9%83%d8%aa%d8%a7%d8%a8-%d8%a7%d8%a8%d9%86-%d8%a7%d9%84%d8%b5%d9%84%d8%a7%d8%ad/"
+   ]
   },
   {
    "slug": "salih-al-ash-shaykh-sharh-al-waraqat",
@@ -11216,7 +11220,9 @@
    "author": "الشيخ صالح بن عبد العزيز آل الشيخ",
    "pdf": "شرح متن الورقات للجويني - صالح آل الشيخ.pdf",
    "kind": "book",
-   "source": "https://saleh.af.org.sa/sites/default/files/books/024.pdf"
+   "source": [
+    "https://saleh.af.org.sa/sites/default/files/books/024.pdf"
+   ]
   },
   {
    "slug": "ibn-barjas-ahkam-as-salam",
@@ -12580,7 +12586,10 @@
    "author": "د. البشير عصام المراكشي",
    "kind": "book",
    "harakat": false,
-   "source": "https://archive.org/details/20250405_20250405_0942"
+   "source": [
+    "https://archive.org/details/20250405_20250405_0942"
+   ],
+   "pdf": "marrakushi-jinayat-al-niswiyyah.pdf"
   },
   {
    "slug": "khurayf-mafhum-al-niswiyyah",
@@ -12588,7 +12597,10 @@
    "author": "أمل بنت ناصر الخريف",
    "kind": "book",
    "harakat": false,
-   "source": "https://archive.org/details/library-elhamma-8222021"
+   "source": [
+    "https://archive.org/details/library-elhamma-8222021"
+   ],
+   "pdf": "khurayf-mafhum-al-niswiyyah.pdf"
   },
   {
    "slug": "qahtani-al-niswiyyah-fi-daw-manhaj-al-naqd",
@@ -12596,7 +12608,10 @@
    "author": "د. وضحى بنت مسفر القحطاني",
    "kind": "book",
    "harakat": false,
-   "source": "https://dawa.center/storage/files/5e358c8a920aa.pdf"
+   "source": [
+    "https://dawa.center/storage/files/5e358c8a920aa.pdf"
+   ],
+   "pdf": "qahtani-al-niswiyyah-fi-daw-manhaj-al-naqd.pdf"
   },
   {
    "slug": "juhani-qadaya-al-marah-al-hijab",
@@ -12604,7 +12619,10 @@
    "author": "ملاك بنت إبراهيم الجهني",
    "kind": "book",
    "harakat": false,
-   "source": "https://archive.org/details/20220122_20220122_1429"
+   "source": [
+    "https://archive.org/details/20220122_20220122_1429"
+   ],
+   "pdf": "juhani-qadaya-al-marah-al-hijab.pdf"
   },
   {
    "slug": "abd-al-karim-al-udwan-ala-al-marah",
@@ -12612,7 +12630,10 @@
    "author": "د. فؤاد بن عبد الكريم العبد الكريم",
    "kind": "book",
    "harakat": false,
-   "source": "https://archive.org/details/235Pdf172"
+   "source": [
+    "https://archive.org/details/235Pdf172"
+   ],
+   "pdf": "abd-al-karim-al-udwan-ala-al-marah.pdf"
   },
   {
    "slug": "abd-al-karim-qadaya-al-marah-fi-al-mutamarat",
@@ -12620,7 +12641,10 @@
    "author": "د. فؤاد بن عبد الكريم العبد الكريم",
    "kind": "book",
    "harakat": false,
-   "source": "https://archive.org/details/0979ZPdf"
+   "source": [
+    "https://archive.org/details/0979ZPdf"
+   ],
+   "pdf": "abd-al-karim-qadaya-al-marah-fi-al-mutamarat.pdf"
   }
  ]
 }
