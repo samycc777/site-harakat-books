@@ -42,8 +42,7 @@ Add them one by one later (media-harakat-books, then books.json). Remove a line 
   - النسوية في ضوء منهج النقد الإسلامي — وضحى بنت مسفر القحطاني — https://dawa.center/storage/files/5e358c8a920aa.pdf
   - قضايا المرأة في الخطاب النسوي المعاصر: الحجاب أنموذجا — https://dawa.center/storage/files/5e382fdfefc24.pdf
   - العدوان على المرأة في المؤتمرات الدولية — فؤاد بن عبد الكريم العبد الكريم — https://dawa.center/storage/files/5e2c25606c876.pdf
-  - قضايا المرأة في المؤتمرات الدولية: دراسة نقدية في ضوء الإسلام — فؤاد بن عبد الكريم العبد الكريم — https://shamela.ws/book/95660 / https://ebook.univeyes.com/172005
+  - قضايا المرأة في المؤتمرات الدولية: دراسة نقدية في ضوء الإسلام — فؤاد بن عبد الكريم العبد الكريم — https://archive.org/details/0979ZPdf / https://ebook.univeyes.com/172005
   - الاتجاه النسوي في الفكر المعاصر: دراسة نقدية — سامية بنت مضحي العنزي (مركز باحثات) — https://yarab.yabesh.ir/yarab/handle/yad/409826?show=full
-  - جناية النسوية على المرأة والمجتمع — ترجمة وتعليق د. البشير عصام المراكشي (مركز دلائل) — https://www.scribd.com/document/1011787942/
   - الخطاب النسوي التأويلي: قراءة نقدية — د. نورة بنت عبدالله الشهري (مركز باحثات — ورقي)
   - الذكورية في الخطاب النسوي: دراسة تحليلية نقدية — د. رزان بنت علي العقلاء (مركز باحثات — ورقي / https://oasis.uqu.edu.sa/ar/node/53688/printable/print)
