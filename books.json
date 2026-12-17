@@ -121,7 +121,8 @@
   "د. فؤاد بن عبد الكريم العبد الكريم",
   "د. نفوسة زكريا سعيد",
   "د. عبد الرحمن رأفت الباشا",
-  "د. محمد محمد حسين"
+  "د. محمد محمد حسين",
+  "الشيخ بكر بن عبد الله أبو زيد"
  ],
  "author_slugs": {
   "الشيخ ربيع بن هادي المدخلي": "rabee",
@@ -245,7 +246,8 @@
   "الشيخ إبراهيم بن صالح المحيميد": "al-muhaymid",
   "د. نفوسة زكريا سعيد": "nafusa-zakariyya-said",
   "د. عبد الرحمن رأفت الباشا": "abd-al-rahman-rafat-al-basha",
-  "د. محمد محمد حسين": "muhammad-muhammad-husayn"
+  "د. محمد محمد حسين": "muhammad-muhammad-husayn",
+  "الشيخ بكر بن عبد الله أبو زيد": "bakr-abu-zayd"
  },
  "books": [
   {
@@ -12708,6 +12710,30 @@
     "https://archive.org/details/2256.Pdf"
    ],
    "pdf": "husayn-husununa-muhaddadah.pdf"
+  },
+  {
+   "slug": "bakr-al-madaris-al-alamiyyah",
+   "title": "المدارس العالمية الأجنبية الاستعمارية تاريخها ومخاطرها",
+   "author": "الشيخ بكر بن عبد الله أبو زيد",
+   "kind": "book",
+   "harakat": false,
+   "pdf_inline": true,
+   "source": [
+    "https://archive.org/details/alfirdwsiy2018_gmail_1579_201809"
+   ],
+   "pdf": "bakr-al-madaris-al-alamiyyah.pdf"
+  },
+  {
+   "slug": "bakr-al-ibtal-li-nazariyyat-al-khalt",
+   "title": "الإبطال لنظرية الخلط بين دين الإسلام وغيره من الأديان",
+   "author": "الشيخ بكر بن عبد الله أبو زيد",
+   "kind": "book",
+   "harakat": false,
+   "pdf_inline": true,
+   "source": [
+    "https://archive.org/details/alabadiaschool_gmail_20190202_0736"
+   ],
+   "pdf": "bakr-al-ibtal-li-nazariyyat-al-khalt.pdf"
   }
  ]
 }
