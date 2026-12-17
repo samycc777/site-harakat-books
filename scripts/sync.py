@@ -271,10 +271,7 @@ def write_book_page(b, pages, urls, fname, aslug, og_img=''):
     desc = '، '.join(x for x in (b['title'], b['author'], plain(sub)) if x)
     ex_js = f'<script src="{asset("../", "exercises.js")}" defer></script>\n' if b.get('exercises') else ''
     if pages:
-        if b.get('pdf_inline'):
-            pdf_btn = f'    <a class="btn" href="../pdf/{b["slug"]}.pdf" target="_blank" rel="noopener">فتح PDF</a>\n'
-        else:
-            pdf_btn = f'    <a class="btn" href="../pdf/{b["slug"]}.pdf" download="{fname}">تحميل PDF</a>\n'
+        pdf_btn = f'    <a class="btn" href="../pdf/{b["slug"]}.pdf" target="_blank" rel="noopener">فتح PDF</a>\n'
     else:
         pdf_btn = ''
     pg_txt = f'، {ar(pages)} صفحة' if pages else ''
@@ -509,7 +506,7 @@ HOME_SEARCH = """<script>
   function buildLi(slug, opts) {
     const b = BOOKS[slug];
     if (!b) return null;
-    const [title, aIdx, pages, urls, nh, inlinePdf] = b;
+    const [title, aIdx, pages, urls, nh] = b;
     const li = document.createElement('li');
     li.className = 'book' + (nh ? ' nh' : '');
     li.dataset.slug = slug;
@@ -555,14 +552,9 @@ HOME_SEARCH = """<script>
       const pdf = document.createElement('a');
       pdf.className = 'btn';
       pdf.href = 'pdf/' + slug + '.pdf';
-      if (inlinePdf) {
-        pdf.target = '_blank';
-        pdf.rel = 'noopener';
-        pdf.textContent = tr('open_pdf', 'فتح PDF');
-      } else {
-        pdf.setAttribute('download', title.replace(/؟/g, '').replace(/\\//g, ' ') + '.pdf');
-        pdf.textContent = tr('dl_pdf', 'تحميل PDF');
-      }
+      pdf.target = '_blank';
+      pdf.rel = 'noopener';
+      pdf.textContent = tr('open_pdf', 'فتح PDF');
       li.appendChild(pdf);
     }
     return li;
@@ -825,10 +817,7 @@ def book_item(b, pages, fname, urls, up='', who=False):
     nh = ' nh' if b.get('harakat') is False else ''
     meta = ' · '.join(x for x in (esc(b["author"]) if who else '', f'{ar(pages)} صفحة' if pages else '', links) if x)
     if pages:
-        if b.get('pdf_inline'):
-            pdf_btn = f'<a class="btn" href="{up}pdf/{b["slug"]}.pdf" target="_blank" rel="noopener">فتح PDF</a>'
-        else:
-            pdf_btn = f'<a class="btn" href="{up}pdf/{b["slug"]}.pdf" download="{fname}">تحميل PDF</a>'
+        pdf_btn = f'<a class="btn" href="{up}pdf/{b["slug"]}.pdf" target="_blank" rel="noopener">فتح PDF</a>'
     else:
         pdf_btn = ''
     return f'<li class="book{nh}" data-slug="{esc(b["slug"])}"><div class="info"><div class="book-title"><a href="{up}{b["slug"]}/" dir="rtl">{esc(b["title"])}</a></div><span class="meta">{meta}</span></div>{pdf_btn}</li>'
@@ -886,7 +875,6 @@ for i, author in enumerate(data['authors']):
         items.append((k, b['slug']))
         sub_items.append((k, book_item(b, pages, fname, urls, '../')))
         hb = [b['title'], HOME_AUTHOR_IDX[author], pages or 0, [u.strip() for u in urls], 1 if b.get('harakat') is False else 0]
-        if b.get('pdf_inline'): hb.append(1)
         HOME_BOOKS[b['slug']] = hb
         for key, times in (('a', ADDED), ('v', VOWELLED)):
             if b['slug'] in times:

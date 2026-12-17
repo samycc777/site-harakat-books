@@ -534,11 +534,14 @@
       qClr.title = cLbl;
     }
 
-    // Book & list PDF button labels and book source buttons
-    var pdfBtns = document.querySelectorAll('.actions a.btn[download], .book a.btn[download]');
-    for (var p = 0; p < pdfBtns.length; p++) pdfBtns[p].textContent = t('dl_pdf');
-    var openPdfBtns = document.querySelectorAll('.actions a.btn[href$=".pdf"]:not([download]), .book a.btn[href$=".pdf"]:not([download])');
-    for (var op = 0; op < openPdfBtns.length; op++) openPdfBtns[op].textContent = t('open_pdf');
+    // Book & list PDF button labels and book source buttons (all PDFs open inline)
+    var pdfBtns = document.querySelectorAll('.actions a.btn[href$=".pdf"], .book a.btn[href$=".pdf"]');
+    for (var p = 0; p < pdfBtns.length; p++) {
+      pdfBtns[p].removeAttribute('download');
+      pdfBtns[p].target = '_blank';
+      pdfBtns[p].rel = 'noopener';
+      pdfBtns[p].textContent = t('open_pdf');
+    }
     var srcBtns = document.querySelectorAll('.actions a.btn.light[target="_blank"], .book .meta a.src[target="_blank"]');
     for (var s = 0; s < srcBtns.length; s++) {
       var sb = srcBtns[s];
@@ -577,7 +580,7 @@
         ql.appendChild(a);
       });
     }
-    var pdfBtn = document.querySelector('main.read .actions a.btn[download]');
+    var pdfBtn = document.querySelector('main.read .actions a.btn[href$=".pdf"], main.read .actions a.btn[download]');
     var actionsEl = document.querySelector('main.read .actions');  // books without a PDF have no pdfBtn
     if (actionsEl && !document.querySelector('main.read .actions [data-dev-act]')) {
       var slug = location.pathname.replace(/^\/|\/$/g, '');

@@ -27,6 +27,7 @@
 
 /pdf/*
   Cache-Control: public, max-age=604800
+  Content-Disposition: inline
 
 /og/*
   Cache-Control: public, max-age=2592000
