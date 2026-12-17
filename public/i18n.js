@@ -26,6 +26,7 @@
       search_author: 'ابحث عن كتاب',
       no_results: 'لا توجد نتائج',
       dl_pdf: 'تحميل PDF',
+      open_pdf: 'فتح PDF',
       source: 'المصدر',
       print_btn: 'الطَّبْعَةُ الْوَرَقِيَّةُ',
       sponsor_btn: 'اكْفُلْ تَشْكِيلَ هَذَا الْكِتَابِ',
@@ -161,6 +162,7 @@
       search_author: 'Search book (Arabic)…',
       no_results: 'No results found',
       dl_pdf: 'PDF',
+      open_pdf: 'PDF',
       source: 'Source',
       print_btn: 'Print Edition',
       sponsor_btn: 'Sponsor Harakat',
@@ -296,6 +298,7 @@
       search_author: 'Rechercher un livre (arabe)…',
       no_results: 'Aucun résultat',
       dl_pdf: 'PDF',
+      open_pdf: 'PDF',
       source: 'Source',
       print_btn: 'Édition imprimée',
       sponsor_btn: 'Parrainer les harakat',
@@ -534,6 +537,8 @@
     // Book & list PDF button labels and book source buttons
     var pdfBtns = document.querySelectorAll('.actions a.btn[download], .book a.btn[download]');
     for (var p = 0; p < pdfBtns.length; p++) pdfBtns[p].textContent = t('dl_pdf');
+    var openPdfBtns = document.querySelectorAll('.actions a.btn[href$=".pdf"]:not([download]), .book a.btn[href$=".pdf"]:not([download])');
+    for (var op = 0; op < openPdfBtns.length; op++) openPdfBtns[op].textContent = t('open_pdf');
     var srcBtns = document.querySelectorAll('.actions a.btn.light[target="_blank"], .book .meta a.src[target="_blank"]');
     for (var s = 0; s < srcBtns.length; s++) {
       var sb = srcBtns[s];
