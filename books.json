@@ -12746,6 +12746,150 @@
     "https://archive.org/details/alfirdwsiy2018_gmail_1579_201809"
    ],
    "pdf": "bakr-athar-al-madaris-ala-al-lughah.pdf"
+  },
+  {
+   "slug": "rabee-at-taqwa-wa-atharuha",
+   "title": "التقوى وآثارها وأوصاف المتقين وجزاؤهم",
+   "author": "الشيخ ربيع بن هادي المدخلي",
+   "kind": "book",
+   "harakat": false,
+   "pdf_inline": true,
+   "source": [
+    "https://www.mimham.net/kut-2516"
+   ],
+   "pdf": "rabee-at-taqwa-wa-atharuha.pdf"
+  },
+  {
+   "slug": "rabee-al-istiqamah-wa-atharuha",
+   "title": "الاستقامة وأثرها على المسلمين",
+   "author": "الشيخ ربيع بن هادي المدخلي",
+   "kind": "book",
+   "harakat": false,
+   "pdf_inline": true,
+   "source": [
+    "https://www.mimham.net/kut-2543"
+   ],
+   "pdf": "rabee-al-istiqamah-wa-atharuha.pdf"
+  },
+  {
+   "slug": "rabee-az-zuhd-fid-dunya",
+   "title": "الزهد في الدنيا والرغبة في الآخرة",
+   "author": "الشيخ ربيع بن هادي المدخلي",
+   "kind": "book",
+   "harakat": false,
+   "pdf_inline": true,
+   "source": [
+    "https://archive.org/details/hzrvan_20180823_1359"
+   ],
+   "pdf": "rabee-az-zuhd-fid-dunya.pdf"
+  },
+  {
+   "slug": "rabee-min-sifat-al-abrar-wal-muttaqin",
+   "title": "من صفات الأبرار والمتقين",
+   "author": "الشيخ ربيع بن هادي المدخلي",
+   "kind": "book",
+   "harakat": false,
+   "pdf_inline": true,
+   "source": [
+    "https://www.mimham.net/kut-2582"
+   ],
+   "pdf": "rabee-min-sifat-al-abrar-wal-muttaqin.pdf"
+  },
+  {
+   "slug": "rabee-al-kadhib-wa-atharuhu",
+   "title": "الكذب وآثاره السيئة وموقف الإسلام منه ومن أهله",
+   "author": "الشيخ ربيع بن هادي المدخلي",
+   "kind": "book",
+   "harakat": false,
+   "pdf_inline": true,
+   "source": [
+    "https://www.mimham.net/kut-1178"
+   ],
+   "pdf": "rabee-al-kadhib-wa-atharuhu.pdf"
+  },
+  {
+   "slug": "rabee-maratib-al-hidayah-mafasid-al-kadhib",
+   "title": "مراتب الهداية ومفاسد الكذب",
+   "author": "الشيخ ربيع بن هادي المدخلي",
+   "kind": "book",
+   "harakat": false,
+   "pdf_inline": true,
+   "source": [
+    "https://www.mimham.net/kut-2510"
+   ],
+   "pdf": "rabee-maratib-al-hidayah-mafasid-al-kadhib.pdf"
+  },
+  {
+   "slug": "rabee-al-masiyah-wa-atharuha",
+   "title": "المعصية وأثرها السيئ على الأمة",
+   "author": "الشيخ ربيع بن هادي المدخلي",
+   "kind": "book",
+   "harakat": false,
+   "pdf_inline": true,
+   "source": [
+    "https://www.mimham.net/kut-2563"
+   ],
+   "pdf": "rabee-al-masiyah-wa-atharuha.pdf"
+  },
+  {
+   "slug": "rabee-at-tahdhir-min-al-fitan",
+   "title": "التحذير من الفتن",
+   "author": "الشيخ ربيع بن هادي المدخلي",
+   "kind": "book",
+   "harakat": false,
+   "pdf_inline": true,
+   "source": [
+    "https://www.mimham.net/kut-719"
+   ],
+   "pdf": "rabee-at-tahdhir-min-al-fitan.pdf"
+  },
+  {
+   "slug": "rabee-al-makhraj-min-al-fitan",
+   "title": "المخرج من الفتن",
+   "author": "الشيخ ربيع بن هادي المدخلي",
+   "kind": "book",
+   "harakat": false,
+   "pdf_inline": true,
+   "source": [
+    "https://www.mimham.net/kut-2562"
+   ],
+   "pdf": "rabee-al-makhraj-min-al-fitan.pdf"
+  },
+  {
+   "slug": "rabee-asbab-an-nasr-wat-tamkin",
+   "title": "أسباب النصر والتمكين وأسباب النهوض بالأمة الإسلامية",
+   "author": "الشيخ ربيع بن هادي المدخلي",
+   "kind": "book",
+   "harakat": false,
+   "pdf_inline": true,
+   "source": [
+    "https://www.mimham.net/kut-370"
+   ],
+   "pdf": "rabee-asbab-an-nasr-wat-tamkin.pdf"
+  },
+  {
+   "slug": "rabee-shumuliyyat-ar-risalah-al-muhammadiyyah",
+   "title": "شمولية وكمال الرسالة المحمدية",
+   "author": "الشيخ ربيع بن هادي المدخلي",
+   "kind": "book",
+   "harakat": false,
+   "pdf_inline": true,
+   "source": [
+    "https://www.mimham.net/kut-2575"
+   ],
+   "pdf": "rabee-shumuliyyat-ar-risalah-al-muhammadiyyah.pdf"
+  },
+  {
+   "slug": "rabee-makanat-as-sunnah-wat-tahdhir-min-al-ghuluw",
+   "title": "مكانة السنة والتحذير من مظاهر الغلو",
+   "author": "الشيخ ربيع بن هادي المدخلي",
+   "kind": "book",
+   "harakat": false,
+   "pdf_inline": true,
+   "source": [
+    "https://www.mimham.net/kut-2581"
+   ],
+   "pdf": "rabee-makanat-as-sunnah-wat-tahdhir-min-al-ghuluw.pdf"
   }
  ]
 }
