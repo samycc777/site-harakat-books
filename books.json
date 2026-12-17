@@ -12962,6 +12962,42 @@
     "https://rabee.net"
    ],
    "pdf": "rabee-ahadith-ash-shafaah-wal-bitaqah.pdf"
+  },
+  {
+   "slug": "rabee-makanat-as-sahabah-fil-islam",
+   "title": "مكانة الصحابة في الإسلام",
+   "author": "الشيخ ربيع بن هادي المدخلي",
+   "kind": "book",
+   "harakat": false,
+   "pdf_inline": true,
+   "source": [
+    "https://www.mimham.net/kut-523"
+   ],
+   "pdf": "rabee-makanat-as-sahabah-fil-islam.pdf"
+  },
+  {
+   "slug": "rabee-inna-allaha-yarda-lakum-thalathan",
+   "title": "إن الله يرضى لكم ثلاثا ويسخط لكم ثلاثا",
+   "author": "الشيخ ربيع بن هادي المدخلي",
+   "kind": "book",
+   "harakat": false,
+   "pdf_inline": true,
+   "source": [
+    "https://www.mimham.net/kut-610"
+   ],
+   "pdf": "rabee-inna-allaha-yarda-lakum-thalathan.pdf"
+  },
+  {
+   "slug": "rabee-an-nukat-ala-ibn-as-salah-2",
+   "title": "النكت على كتاب ابن الصلاح (المجلد الثاني)",
+   "author": "الشيخ ربيع بن هادي المدخلي",
+   "kind": "book",
+   "harakat": false,
+   "pdf_inline": true,
+   "source": [
+    "https://archive.org/details/FP1309"
+   ],
+   "pdf": "rabee-an-nukat-ala-ibn-as-salah-2.pdf"
   }
  ]
 }
