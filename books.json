@@ -118,7 +118,9 @@
   "أمل بنت ناصر الخريف",
   "د. وضحى بنت مسفر القحطاني",
   "ملاك بنت إبراهيم الجهني",
-  "د. فؤاد بن عبد الكريم العبد الكريم"
+  "د. فؤاد بن عبد الكريم العبد الكريم",
+  "د. نفوسة زكريا سعيد",
+  "د. عبد الرحمن رأفت الباشا"
  ],
  "author_slugs": {
   "الشيخ ربيع بن هادي المدخلي": "rabee",
@@ -239,7 +241,9 @@
   "د. وضحى بنت مسفر القحطاني": "qahtani",
   "ملاك بنت إبراهيم الجهني": "juhani",
   "د. فؤاد بن عبد الكريم العبد الكريم": "abd-al-karim",
-  "الشيخ إبراهيم بن صالح المحيميد": "al-muhaymid"
+  "الشيخ إبراهيم بن صالح المحيميد": "al-muhaymid",
+  "د. نفوسة زكريا سعيد": "nafusa-zakariyya-said",
+  "د. عبد الرحمن رأفت الباشا": "abd-al-rahman-rafat-al-basha"
  },
  "books": [
   {
@@ -12654,6 +12658,39 @@
    "author": "الشيخ إبراهيم بن صالح المحيميد",
    "harakat": false,
    "kind": "book"
+  },
+  {
+   "slug": "shakir-abatil-wa-asmar",
+   "title": "أباطيل وأسمار",
+   "author": "الشيخ محمود بن محمد شاكر",
+   "kind": "book",
+   "harakat": false,
+   "source": [
+    "https://archive.org/details/abofehr"
+   ],
+   "pdf": "shakir-abatil-wa-asmar.pdf"
+  },
+  {
+   "slug": "nafusa-tarikh-al-dawah-ila-al-ammiyyah",
+   "title": "تاريخ الدعوة إلى العامية وآثارها في مصر",
+   "author": "د. نفوسة زكريا سعيد",
+   "kind": "book",
+   "harakat": false,
+   "source": [
+    "https://archive.org/details/moharram1000_gmail_1964"
+   ],
+   "pdf": "nafusa-tarikh-al-dawah-ila-al-ammiyyah.pdf"
+  },
+  {
+   "slug": "al-basha-al-udwan-ala-al-arabiyyah",
+   "title": "العدوان على العربية عدوان على الإسلام",
+   "author": "د. عبد الرحمن رأفت الباشا",
+   "kind": "book",
+   "harakat": false,
+   "source": [
+    "https://archive.org/details/20191016_20191016_0952"
+   ],
+   "pdf": "al-basha-al-udwan-ala-al-arabiyyah.pdf"
   }
  ]
 }
