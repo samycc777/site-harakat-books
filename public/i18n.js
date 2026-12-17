@@ -27,6 +27,7 @@
       no_results: 'لا توجد نتائج',
       dl_pdf: 'تحميل PDF',
       open_pdf: 'فتح PDF',
+      orig_pdf: 'PDF الأصلي',
       source: 'المصدر',
       print_btn: 'الطَّبْعَةُ الْوَرَقِيَّةُ',
       sponsor_btn: 'اكْفُلْ تَشْكِيلَ هَذَا الْكِتَابِ',
@@ -163,6 +164,7 @@
       no_results: 'No results found',
       dl_pdf: 'PDF',
       open_pdf: 'PDF',
+      orig_pdf: 'Original PDF',
       source: 'Source',
       print_btn: 'Print Edition',
       sponsor_btn: 'Sponsor Harakat',
@@ -299,6 +301,7 @@
       no_results: 'Aucun résultat',
       dl_pdf: 'PDF',
       open_pdf: 'PDF',
+      orig_pdf: 'PDF original',
       source: 'Source',
       print_btn: 'Édition imprimée',
       sponsor_btn: 'Parrainer les harakat',
@@ -540,9 +543,9 @@
       pdfBtns[p].removeAttribute('download');
       pdfBtns[p].target = '_blank';
       pdfBtns[p].rel = 'noopener';
-      pdfBtns[p].textContent = t('open_pdf');
+      pdfBtns[p].textContent = pdfBtns[p].hasAttribute('data-orig-pdf') ? t('orig_pdf') : t('open_pdf');
     }
-    var srcBtns = document.querySelectorAll('.actions a.btn.light[target="_blank"], .book .meta a.src[target="_blank"]');
+    var srcBtns = document.querySelectorAll('.actions a.btn.light[target="_blank"]:not([data-orig-pdf]), .book .meta a.src[target="_blank"]');
     for (var s = 0; s < srcBtns.length; s++) {
       var sb = srcBtns[s];
       if (!sb.dataset.arOrig) sb.dataset.arOrig = sb.textContent.trim();

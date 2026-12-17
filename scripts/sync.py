@@ -274,6 +274,7 @@ def write_book_page(b, pages, urls, fname, aslug, og_img=''):
         pdf_btn = f'    <a class="btn" href="../pdf/{b["slug"]}.pdf" target="_blank" rel="noopener">فتح PDF</a>\n'
     else:
         pdf_btn = ''
+    orig_pdf_btn = f'    <a class="btn light" data-orig-pdf href="../pdf/{esc(b["orig_pdf"])}" target="_blank" rel="noopener">PDF الأصلي</a>\n' if b.get('orig_pdf') else ''
     pg_txt = f'، {ar(pages)} صفحة' if pages else ''
     page = head(f"{b['title']} — {b['author']} | {NAME}", '../', b['slug'], desc, ld,
                 og_img=og_img, og_alt=f"{b['title']} — {b['author']} | {NAME}") + f'''<body>
@@ -285,7 +286,7 @@ def write_book_page(b, pages, urls, fname, aslug, og_img=''):
   <h1>{esc(b['title'])}</h1>
   <p class="sub">{sub}</p>
   <div class="actions">
-{pdf_btn}    {src_links}
+{pdf_btn}{orig_pdf_btn}    {src_links}
     <span class="meta"><a class="src" href="../{aslug}/">{esc(b['author'])}</a>{pg_txt}</span>
   </div>
   <article class="text">
