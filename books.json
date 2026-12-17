@@ -14,6 +14,7 @@
   "الإمام ابن أبي عاصم",
   "الإمام عبد الله بن أحمد بن حنبل",
   "الإمام النسائي",
+  "أبو بكر محمد بن خلف بن المرزبان",
   "الإمام ابن جرير الطبري",
   "الإمام أبو بكر الخلال",
   "الإمام أبو جعفر الطحاوي",
@@ -247,7 +248,8 @@
   "د. نفوسة زكريا سعيد": "nafusa-zakariyya-said",
   "د. عبد الرحمن رأفت الباشا": "abd-al-rahman-rafat-al-basha",
   "د. محمد محمد حسين": "muhammad-muhammad-husayn",
-  "الشيخ بكر بن عبد الله أبو زيد": "bakr-abu-zayd"
+  "الشيخ بكر بن عبد الله أبو زيد": "bakr-abu-zayd",
+  "أبو بكر محمد بن خلف بن المرزبان": "ibn-al-marzuban"
  },
  "books": [
   {
@@ -13070,6 +13072,18 @@
     "https://rabee.net/%d9%85%d9%83%d8%a7%d9%86%d8%a9-%d8%a7%d9%84%d8%b5%d9%91%d9%8e%d8%ad%d8%a7%d8%a8%d8%a9-%d8%b1%d8%b6%d9%8a-%d8%a7%d9%84%d9%84%d9%87-%d8%b9%d9%86%d9%87%d9%85-%d9%81%d9%8a-%d8%a7%d9%84%d9%82%d8%b1%d8%a2-2/"
    ],
    "pdf": "rabee-makanat-as-sahabah-fil-quran-was-sunnah-2.pdf"
+  },
+  {
+   "slug": "ibn-al-marzuban-al-muruah",
+   "title": "المروءة وما جاء في ذلك عن النبي صلى الله عليه وسلم وعن الصحابة والتابعين",
+   "author": "أبو بكر محمد بن خلف بن المرزبان",
+   "kind": "book",
+   "harakat": false,
+   "pdf_inline": true,
+   "source": [
+    "https://archive.org/details/20201115_20201115_0418"
+   ],
+   "pdf": "ibn-al-marzuban-al-muruah.pdf"
   }
  ]
 }
