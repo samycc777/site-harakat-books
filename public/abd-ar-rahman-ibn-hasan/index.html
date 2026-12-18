@@ -47,7 +47,7 @@
   <div class="controls"><div class="views" role="group"><button type="button" data-aview="kind">حسب النوع</button><button type="button" data-aview="science">حسب العلم</button></div></div>
   <div class="bar"><div class="search-field"><svg class="q-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" dir="auto" placeholder="ابحث عن كتاب" aria-label="ابحث عن كتاب" autocomplete="off"><button id="q-clear" type="button" hidden aria-label="مسح" title="مسح">×</button></div></div>
   <nav class="authors kinds va-kind"><a data-s="k-book" href="#k-book">كتب <span>(٦)</span></a><a data-s="k-fatwa" href="#k-fatwa">فتاوى وفوائد <span>(٢)</span></a></nav>
-  <nav class="authors kinds va-science"><a data-s="sc-1" href="#sc-1">العقيدة <span>(٢)</span></a><a data-s="sc-9" href="#sc-9">الفقه <span>(١)</span></a><a data-s="sc-14" href="#sc-14">الردود <span>(٥)</span></a></nav>
+  <nav class="authors kinds va-science"><a data-s="sc-1" href="#sc-1">العقيدة <span>(٢)</span></a><a data-s="sc-9" href="#sc-9">الفقه <span>(١)</span></a><a data-s="sc-15" href="#sc-15">الردود <span>(٥)</span></a></nav>
   <section class="va-kind">
 <div class="group top" id="k-book">
 <h3 class="kind">كتب <span>(٦)</span></h3>
@@ -71,7 +71,7 @@
   <section class="va-science" id="author-sci"></section>
   <p id="none" hidden>لا توجد نتائج</p>
 </main>
-<script id="author-sci-data" type="application/json">[["sc-1","العقيدة",["abd-ar-rahman-ibn-hasan-al-iman-war-radd-ala-ahl-al-bida","abd-ar-rahman-ibn-hasan-rasail-wa-fatawa"]],["sc-9","الفقه",["abd-ar-rahman-ibn-hasan-masail-wa-fatawa-najdiyyah"]],["sc-14","الردود",["abd-ar-rahman-ibn-hasan-al-maqamat","abd-ar-rahman-ibn-hasan-al-mawrid-al-adhb-az-zulal","abd-ar-rahman-ibn-hasan-bayan-kalimat-at-tawhid","abd-ar-rahman-ibn-hasan-bayan-al-mahajjah","abd-ar-rahman-ibn-hasan-kashf-ma-alqahu-iblis"]]]</script>
+<script id="author-sci-data" type="application/json">[["sc-1","العقيدة",["abd-ar-rahman-ibn-hasan-al-iman-war-radd-ala-ahl-al-bida","abd-ar-rahman-ibn-hasan-rasail-wa-fatawa"]],["sc-9","الفقه",["abd-ar-rahman-ibn-hasan-masail-wa-fatawa-najdiyyah"]],["sc-15","الردود",["abd-ar-rahman-ibn-hasan-al-maqamat","abd-ar-rahman-ibn-hasan-al-mawrid-al-adhb-az-zulal","abd-ar-rahman-ibn-hasan-bayan-kalimat-at-tawhid","abd-ar-rahman-ibn-hasan-bayan-al-mahajjah","abd-ar-rahman-ibn-hasan-kashf-ma-alqahu-iblis"]]]</script>
 <script>
 const norm = t => t.replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').toLowerCase();
 const arN = n => '(' + String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]) + ')';

@@ -46,7 +46,7 @@
   <h1>الإمام أحمد بن حنبل</h1>
   <div class="controls"><div class="views" role="group"><button type="button" data-aview="kind">حسب النوع</button><button type="button" data-aview="science">حسب العلم</button></div></div>
   <div class="bar"><div class="search-field"><svg class="q-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" dir="auto" placeholder="ابحث عن كتاب" aria-label="ابحث عن كتاب" autocomplete="off"><button id="q-clear" type="button" hidden aria-label="مسح" title="مسح">×</button></div></div>
-  <nav class="authors kinds va-science"><a data-s="sc-1" href="#sc-1">العقيدة <span>(٣)</span></a><a data-s="sc-7" href="#sc-7">الحديث <span>(١)</span></a><a data-s="sc-8" href="#sc-8">علوم الحديث وأصوله <span>(٥)</span></a><a data-s="sc-9" href="#sc-9">الفقه <span>(٣)</span></a><a data-s="sc-17" href="#sc-17">تزكية النفس <span>(١)</span></a></nav>
+  <nav class="authors kinds va-science"><a data-s="sc-1" href="#sc-1">العقيدة <span>(٣)</span></a><a data-s="sc-7" href="#sc-7">الحديث <span>(١)</span></a><a data-s="sc-8" href="#sc-8">علوم الحديث وأصوله <span>(٥)</span></a><a data-s="sc-9" href="#sc-9">الفقه <span>(٣)</span></a><a data-s="sc-18" href="#sc-18">تزكية النفس <span>(١)</span></a></nav>
   <section class="va-kind">
 <div class="group top" id="k-book">
 <h3 class="kind">كتب <span>(١٣)</span></h3>
@@ -70,7 +70,7 @@
   <section class="va-science" id="author-sci"></section>
   <p id="none" hidden>لا توجد نتائج</p>
 </main>
-<script id="author-sci-data" type="application/json">[["sc-1","العقيدة",["ahmad-usul-as-sunnah","ahmad-ar-radd-ala-al-jahmiyyah","ahmad-fadail-as-sahabah"]],["sc-7","الحديث",["ahmad-al-ashribah"]],["sc-8","علوم الحديث وأصوله",["ahmad-sualat-al-athram","ahmad-al-asami-wal-kuna","ahmad-sualat-abi-dawud","ahmad-al-ilal-riwayat-al-marrudhi","ahmad-al-ilal-riwayat-abdullah"]],["sc-9","الفقه",["ahmad-masail-abi-dawud","ahmad-masail-salih","ahmad-masail-abdullah"]],["sc-17","تزكية النفس",["ahmad-az-zuhd"]]]</script>
+<script id="author-sci-data" type="application/json">[["sc-1","العقيدة",["ahmad-usul-as-sunnah","ahmad-ar-radd-ala-al-jahmiyyah","ahmad-fadail-as-sahabah"]],["sc-7","الحديث",["ahmad-al-ashribah"]],["sc-8","علوم الحديث وأصوله",["ahmad-sualat-al-athram","ahmad-al-asami-wal-kuna","ahmad-sualat-abi-dawud","ahmad-al-ilal-riwayat-al-marrudhi","ahmad-al-ilal-riwayat-abdullah"]],["sc-9","الفقه",["ahmad-masail-abi-dawud","ahmad-masail-salih","ahmad-masail-abdullah"]],["sc-18","تزكية النفس",["ahmad-az-zuhd"]]]</script>
 <script>
 const norm = t => t.replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').toLowerCase();
 const arN = n => '(' + String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]) + ')';
