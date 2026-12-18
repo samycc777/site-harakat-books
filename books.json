@@ -13325,6 +13325,30 @@
     "https://shrajhi.com.sa/books/113/"
    ],
    "pdf": "rajihi-sharh-risalat-ahl-al-qasim.pdf"
+  },
+  {
+   "slug": "rajihi-al-ianah-ala-taqrib-ash-sharh-wal-ibanah-1",
+   "title": "الإعانة على تقريب الشرح والإبانة لابن بطة (الجزء الأول)",
+   "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+   "kind": "book",
+   "harakat": false,
+   "pdf_inline": true,
+   "source": [
+    "https://shrajhi.com.sa/books/91/"
+   ],
+   "pdf": "rajihi-al-ianah-ala-taqrib-ash-sharh-wal-ibanah-1.pdf"
+  },
+  {
+   "slug": "rajihi-al-ianah-ala-taqrib-ash-sharh-wal-ibanah-2",
+   "title": "الإعانة على تقريب الشرح والإبانة لابن بطة (الجزء الثاني)",
+   "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+   "kind": "book",
+   "harakat": false,
+   "pdf_inline": true,
+   "source": [
+    "https://shrajhi.com.sa/books/91/"
+   ],
+   "pdf": "rajihi-al-ianah-ala-taqrib-ash-sharh-wal-ibanah-2.pdf"
   }
  ]
 }
