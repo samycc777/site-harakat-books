@@ -13205,6 +13205,66 @@
     "https://shrajhi.com.sa/books/41/"
    ],
    "pdf": "rajihi-at-taliqat-ala-al-qaidah-al-marrakushiyyah.pdf"
+  },
+  {
+   "slug": "rajihi-sharh-al-aqidah-al-wasitiyyah",
+   "title": "شرح العقيدة الواسطية لشيخ الإسلام ابن تيمية",
+   "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+   "kind": "book",
+   "harakat": false,
+   "pdf_inline": true,
+   "source": [
+    "https://archive.org/details/Mbujjdi20fdg_di"
+   ],
+   "pdf": "rajihi-sharh-al-aqidah-al-wasitiyyah.pdf"
+  },
+  {
+   "slug": "rajihi-an-nafahat-al-miskiyyah-al-hamawiyyah",
+   "title": "النفحات المسكية في التعليق على الفتوى الحموية لشيخ الإسلام ابن تيمية",
+   "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+   "kind": "book",
+   "harakat": false,
+   "pdf_inline": true,
+   "source": [
+    "https://archive.org/details/VnuLs371_9hngd"
+   ],
+   "pdf": "rajihi-an-nafahat-al-miskiyyah-al-hamawiyyah.pdf"
+  },
+  {
+   "slug": "rajihi-sharh-risalat-al-ubudiyyah",
+   "title": "شرح رسالة العبودية لشيخ الإسلام ابن تيمية",
+   "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+   "kind": "book",
+   "harakat": false,
+   "pdf_inline": true,
+   "source": [
+    "https://archive.org/details/Su_ejAR38uj_Gjmg5205520"
+   ],
+   "pdf": "rajihi-sharh-risalat-al-ubudiyyah.pdf"
+  },
+  {
+   "slug": "rajihi-at-taliq-ala-masail-aqadiyyah-ibn-taymiyyah",
+   "title": "التعليق على مسائل عقدية من مجموع فتاوى شيخ الإسلام ابن تيمية",
+   "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+   "kind": "book",
+   "harakat": false,
+   "pdf_inline": true,
+   "source": [
+    "https://shrajhi.com.sa/books/40/"
+   ],
+   "pdf": "rajihi-at-taliq-ala-masail-aqadiyyah-ibn-taymiyyah.pdf"
+  },
+  {
+   "slug": "rajihi-sharh-al-lumah-fi-al-ajwibah-as-sabah",
+   "title": "شرح اللمعة في الأجوبة السبعة لشيخ الإسلام ابن تيمية",
+   "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+   "kind": "book",
+   "harakat": false,
+   "pdf_inline": true,
+   "source": [
+    "https://shrajhi.com.sa/books/71/"
+   ],
+   "pdf": "rajihi-sharh-al-lumah-fi-al-ajwibah-as-sabah.pdf"
   }
  ]
 }
