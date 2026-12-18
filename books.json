@@ -13370,6 +13370,42 @@
         "https://shrajhi.com.sa/books/42/"
       ],
       "pdf": "rajihi-at-taliqat-al-milah-muqaddimat-ibn-as-salah.pdf"
+    },
+    {
+      "slug": "rajihi-wujub-at-tawakkul-wa-khatar-at-tatayyur",
+      "title": "وجوب التوكل وخطر التطير",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "pdf_inline": true,
+      "source": [
+        "https://shrajhi.com.sa/books/105/"
+      ],
+      "pdf": "rajihi-wujub-at-tawakkul-wa-khatar-at-tatayyur.pdf"
+    },
+    {
+      "slug": "rajihi-ubudiyyat-al-muslim-ind-al-masaib",
+      "title": "عبودية المسلم عند المصائب",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "pdf_inline": true,
+      "source": [
+        "https://shrajhi.com.sa/books/101/"
+      ],
+      "pdf": "rajihi-ubudiyyat-al-muslim-ind-al-masaib.pdf"
+    },
+    {
+      "slug": "rajihi-al-idah-wat-tabyin-sifat-al-muminin",
+      "title": "الإيضاح والتبيين لبعض صفات المؤمنين",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "pdf_inline": true,
+      "source": [
+        "https://shrajhi.com.sa/books/30/"
+      ],
+      "pdf": "rajihi-al-idah-wat-tabyin-sifat-al-muminin.pdf"
     }
   ]
 }
