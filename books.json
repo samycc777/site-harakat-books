@@ -13370,6 +13370,30 @@
         "https://archive.org/details/0-2009_202302"
       ],
       "pdf": "dabba-minhat-dhi-al-jalal.pdf"
+    },
+    {
+      "slug": "rajihi-al-ifham-bulugh-al-maram-1",
+      "title": "الإفهام في شرح بلوغ المرام من أدلة الأحكام لابن حجر العسقلاني (الجزء الأول)",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "pdf_inline": true,
+      "source": [
+        "https://archive.org/details/efsbm"
+      ],
+      "pdf": "rajihi-al-ifham-bulugh-al-maram-1.pdf"
+    },
+    {
+      "slug": "rajihi-al-ifham-bulugh-al-maram-2",
+      "title": "الإفهام في شرح بلوغ المرام من أدلة الأحكام لابن حجر العسقلاني (الجزء الثاني)",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "pdf_inline": true,
+      "source": [
+        "https://archive.org/details/efsbm"
+      ],
+      "pdf": "rajihi-al-ifham-bulugh-al-maram-2.pdf"
     }
   ]
 }
