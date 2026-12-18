@@ -998,12 +998,12 @@ for key, sid, label in (('a', 'new', 'أُضيفت حديثًا'), ('v', 'vowell
     if lis:
         _rec.append(f'  <section class="recent" id="{sid}">\n    <details><summary><h2>{label} <span>({ar(len(lis))})</span></h2></summary>\n    <ul>\n' + '\n'.join(lis) + '\n    </ul>\n    </details>\n  </section>')
 RECENTS_HTML = ('  <div class="recents">\n' + '\n'.join(_rec) + '\n  </div>\n') if _rec else ''
-# keeps only books done on the viewer's today (the page may be days old), before SEARCH counts;
+# keeps only books done in the last 48 hours (avoids midnight drop-off), before SEARCH counts;
 # recent sections start folded by default
 RECENT = """<script>
 for (const sec of document.querySelectorAll('section.recent')) {
-  const today = new Date().toDateString();
-  for (const li of sec.querySelectorAll('li[data-t]')) if (new Date(li.dataset.t * 1000).toDateString() !== today) li.remove();
+  const cutoff = Date.now() - 48 * 3600 * 1000;
+  for (const li of sec.querySelectorAll('li[data-t]')) if (li.dataset.t * 1000 < cutoff) li.remove();
   const n = sec.querySelectorAll('li.book').length, c = sec.querySelector('h2 > span');
   if (!n) { sec.remove(); continue; }
   if (c) c.textContent = '(' + String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]) + ')';
