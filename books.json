@@ -13121,6 +13121,90 @@
     "https://shrajhi.com.sa/books/121/"
    ],
    "pdf": "rajihi-al-ibhaj-sharh-mansak-al-hajj.pdf"
+  },
+  {
+   "slug": "rajihi-sharh-al-qawaid-al-arba",
+   "title": "شرح القواعد الأربع",
+   "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+   "kind": "book",
+   "harakat": false,
+   "pdf_inline": true,
+   "source": [
+    "https://shrajhi.com.sa/books/120/"
+   ],
+   "pdf": "rajihi-sharh-al-qawaid-al-arba.pdf"
+  },
+  {
+   "slug": "rajihi-sharh-al-usul-ath-thalathah",
+   "title": "شرح الأصول الثلاثة",
+   "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+   "kind": "book",
+   "harakat": false,
+   "pdf_inline": true,
+   "source": [
+    "https://shrajhi.com.sa/books/109/"
+   ],
+   "pdf": "rajihi-sharh-al-usul-ath-thalathah.pdf"
+  },
+  {
+   "slug": "rajihi-at-tandid-bi-sharh-kitab-at-tawhid",
+   "title": "التنضيد بشرح كتاب التوحيد",
+   "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+   "kind": "book",
+   "harakat": false,
+   "pdf_inline": true,
+   "source": [
+    "https://shrajhi.com.sa/books/110/"
+   ],
+   "pdf": "rajihi-at-tandid-bi-sharh-kitab-at-tawhid.pdf"
+  },
+  {
+   "slug": "rajihi-sharh-usul-as-sunnah-imam-ahmad",
+   "title": "شرح أصول السنة للإمام أحمد بن حنبل",
+   "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+   "kind": "book",
+   "harakat": false,
+   "pdf_inline": true,
+   "source": [
+    "https://shrajhi.com.sa/books/75/"
+   ],
+   "pdf": "rajihi-sharh-usul-as-sunnah-imam-ahmad.pdf"
+  },
+  {
+   "slug": "rajihi-sharh-usul-as-sunnah-al-humaydi",
+   "title": "شرح أصول السنة لأبي بكر الحميدي",
+   "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+   "kind": "book",
+   "harakat": false,
+   "pdf_inline": true,
+   "source": [
+    "https://shrajhi.com.sa/books/74/"
+   ],
+   "pdf": "rajihi-sharh-usul-as-sunnah-al-humaydi.pdf"
+  },
+  {
+   "slug": "rajihi-al-irshad-bi-sharh-al-iqtisad",
+   "title": "الإرشاد بشرح الاقتصاد في الاعتقاد",
+   "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+   "kind": "book",
+   "harakat": false,
+   "pdf_inline": true,
+   "source": [
+    "https://shrajhi.com.sa/books/125/"
+   ],
+   "pdf": "rajihi-al-irshad-bi-sharh-al-iqtisad.pdf"
+  },
+  {
+   "slug": "rajihi-at-taliqat-ala-al-qaidah-al-marrakushiyyah",
+   "title": "التعليقات الإيضاحية على القاعدة المراكشية لشيخ الإسلام ابن تيمية",
+   "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+   "kind": "book",
+   "harakat": false,
+   "pdf_inline": true,
+   "source": [
+    "https://shrajhi.com.sa/books/41/"
+   ],
+   "pdf": "rajihi-at-taliqat-ala-al-qaidah-al-marrakushiyyah.pdf"
   }
  ]
 }
