@@ -13300,66 +13300,6 @@
       "pdf": "rajihi-al-ianah-ala-taqrib-ash-sharh-wal-ibanah-2.pdf"
     },
     {
-      "slug": "rajihi-mukhtasar-fi-ahkam-as-siyam",
-      "title": "مختصر في أحكام الصيام",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "pdf_inline": true,
-      "source": [
-        "https://shrajhi.com.sa/books/70/"
-      ],
-      "pdf": "rajihi-mukhtasar-fi-ahkam-as-siyam.pdf"
-    },
-    {
-      "slug": "rajihi-al-iman-haqiqatuhu-wa-nawaqiduhu",
-      "title": "الإيمان حقيقته ونواقضه",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "pdf_inline": true,
-      "source": [
-        "https://shrajhi.com.sa/books/33/"
-      ],
-      "pdf": "rajihi-al-iman-haqiqatuhu-wa-nawaqiduhu.pdf"
-    },
-    {
-      "slug": "rajihi-at-tawhid-al-haqq",
-      "title": "التوحيد الحق",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "pdf_inline": true,
-      "source": [
-        "https://shrajhi.com.sa/books/99/"
-      ],
-      "pdf": "rajihi-at-tawhid-al-haqq.pdf"
-    },
-    {
-      "slug": "rajihi-fusul-fi-at-tarbiyah",
-      "title": "فصول في التربية",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "pdf_inline": true,
-      "source": [
-        "https://shrajhi.com.sa/books/49/"
-      ],
-      "pdf": "rajihi-fusul-fi-at-tarbiyah.pdf"
-    },
-    {
-      "slug": "rajihi-durus-fi-ramadan",
-      "title": "دروس في رمضان",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "pdf_inline": true,
-      "source": [
-        "https://shrajhi.com.sa/books/48/"
-      ],
-      "pdf": "rajihi-durus-fi-ramadan.pdf"
-    },
-    {
       "slug": "rajihi-at-taliqat-al-milah-muqaddimat-ibn-as-salah",
       "title": "التعليقات الملاح على تهذيب مقدمة ابن الصلاح",
       "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
@@ -13370,42 +13310,6 @@
         "https://shrajhi.com.sa/books/42/"
       ],
       "pdf": "rajihi-at-taliqat-al-milah-muqaddimat-ibn-as-salah.pdf"
-    },
-    {
-      "slug": "rajihi-wujub-at-tawakkul-wa-khatar-at-tatayyur",
-      "title": "وجوب التوكل وخطر التطير",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "pdf_inline": true,
-      "source": [
-        "https://shrajhi.com.sa/books/105/"
-      ],
-      "pdf": "rajihi-wujub-at-tawakkul-wa-khatar-at-tatayyur.pdf"
-    },
-    {
-      "slug": "rajihi-ubudiyyat-al-muslim-ind-al-masaib",
-      "title": "عبودية المسلم عند المصائب",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "pdf_inline": true,
-      "source": [
-        "https://shrajhi.com.sa/books/101/"
-      ],
-      "pdf": "rajihi-ubudiyyat-al-muslim-ind-al-masaib.pdf"
-    },
-    {
-      "slug": "rajihi-al-idah-wat-tabyin-sifat-al-muminin",
-      "title": "الإيضاح والتبيين لبعض صفات المؤمنين",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "pdf_inline": true,
-      "source": [
-        "https://shrajhi.com.sa/books/30/"
-      ],
-      "pdf": "rajihi-al-idah-wat-tabyin-sifat-al-muminin.pdf"
     }
   ]
 }
