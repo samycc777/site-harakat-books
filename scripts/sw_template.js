@@ -18,7 +18,7 @@ self.addEventListener('install', (event) => {
     caches.open(SHELL_CACHE).then(async (cache) => {
       await Promise.allSettled(
         SHELL_ASSETS.filter((url) => !ON_DEMAND(url)).map((url) =>
-          fetch(url, { cache: 'reload' }).then((res) => {
+          fetch(url).then((res) => {
             if (res && res.ok) return cache.put(url, res);
           })
         )
@@ -90,6 +90,20 @@ self.addEventListener('fetch', (event) => {
     path.startsWith('/dev/') ||
     path === '/sw.js'
   ) {
+    return;
+  }
+
+  // Content-hashed homepage data JSON (/data/*): immutable, cache-first in SHELL_CACHE
+  if (path.startsWith('/data/')) {
+    event.respondWith(
+      caches.open(SHELL_CACHE).then(async (cache) => {
+        const hit = await cache.match(url.pathname);
+        if (hit) return hit;
+        const res = await fetch(req);
+        if (res && res.ok) cache.put(url.pathname, res.clone());
+        return res;
+      })
+    );
     return;
   }
 

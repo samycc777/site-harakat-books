@@ -15,6 +15,11 @@ from build_og import book_og_spec, author_og_spec, ensure_og_images
 def pdf_page_count(path):
     if PdfReader is not None:
         return len(PdfReader(path).pages)
+    if shutil.which('pdfinfo'):
+        out = subprocess.check_output(['pdfinfo', path], text=True, errors='ignore')
+        m = re.search(r'^Pages:\s*(\d+)', out, re.M)
+        if m:
+            return int(m.group(1))
     raw = open(path, 'rb').read()
     return max(1, len(re.findall(rb'/Type\s*/Page(?![a-zA-Z])', raw)))
 
@@ -116,7 +121,31 @@ GOOGLE = '<meta name="google-site-verification" content="tHSDV-91DVQ5bg7mw8HwDJM
 OG_ALT = 'كُتُبٌ مَشْكُولَةٌ — كُتُبُ السَّلَفِ الصَّالِحِ وَعُلَمَاءِ أَهْلِ السُّنَّةِ بِالشَّكْلِ الْكَامِلِ'
 
 
-def head(title, up='', path='', desc='', ld=None, noindex=False, og_title='', og_desc='', og_img='', og_alt=''):
+THEME_INIT = (
+    '<script>(function(){var r=document.documentElement,l=localStorage;try{'
+    'var m=location.search.match(/[?&]look=(classic|paper)\\b/);'
+    'if(m){if(m[1]==="classic")l.setItem("look","classic");else l.removeItem("look");history.replaceState(null,"",location.pathname+location.hash)}'
+    'if(l.getItem("look")==="classic")r.dataset.look="classic"}catch(e){}'
+    'try{var dm=location.search.match(/[?&]dev=(1|0)\\b/);'
+    'if(dm){if(dm[1]==="1")l.setItem("dev","1");else l.removeItem("dev");var u=new URLSearchParams(location.search);u.delete("dev");var qs=u.toString();history.replaceState(null,"",location.pathname+(qs?"?"+qs:"")+location.hash)}'
+    'if(l.getItem("dev")==="1")r.dataset.dev="1"}catch(e){}'
+    'var F={amiri:1,zar:1,uthman:1,kitab:1,scheherazade:1};try{'
+    'var fs=parseFloat(l.getItem("fs"));if(fs>=.8&&fs<=2.25)r.style.setProperty("--fs",String(fs));'
+    'var uf=parseFloat(l.getItem("uifs"));if(uf>=.8&&uf<=1.6)r.style.setProperty("--uifs",String(uf));'
+    'var sf=l.getItem("font");if(sf&&F[sf])r.dataset.font=sf}catch(e){}'
+    'try{l.removeItem("palette");var d=l.getItem("theme")==="dark";'
+    'if(d)r.dataset.theme="dark";else delete r.dataset.theme;delete r.dataset.palette;'
+    'var bg=d?(r.dataset.look==="classic"?"#161412":"#151412"):(r.dataset.look==="classic"?"#faf6ee":"#f6f2ea");'
+    'var mc=document.querySelector(\'meta[name="theme-color"]\');if(mc)mc.setAttribute("content",bg);'
+    'var cs=document.querySelector(\'meta[name="color-scheme"]\');if(cs)cs.setAttribute("content",d?"dark":"only light");'
+    'if(window.MashkulaNative&&window.MashkulaNative.setThemeColor)window.MashkulaNative.setThemeColor(bg,d)}catch(e){}'
+    'try{if(l.getItem("view")==="science")r.dataset.view="science"}catch(e){}'
+    'try{if(l.getItem("aview")==="science")r.dataset.aview="science"}catch(e){}'
+    '})();</script>'
+)
+
+
+def head(title, up='', path='', desc='', ld=None, noindex=False, og_title='', og_desc='', og_img='', og_alt='', extra_head=''):
     """<head> shared by every page; up = '../' for the book pages; path = page folder ('' = home).
     Search engines get the canonical URL, a description (book title, author, the book's own subtitle:
     no text of ours) and, on book pages, schema.org Book data."""
@@ -161,14 +190,15 @@ def head(title, up='', path='', desc='', ld=None, noindex=False, og_title='', og
 <link rel="canonical" href="{url}">
 <meta name="theme-color" content="#f6f2ea">
 <link rel="manifest" href="/manifest.webmanifest">
-{GOOGLE if not path else ''}{ld}<script src="{asset(up, 'theme.js')}"></script>
+{GOOGLE if not path else ''}{ld}{THEME_INIT}
+<script src="{asset(up, 'theme.js')}" defer></script>
 <script src="{asset(up, 'i18n.js')}" defer></script>
 <script src="{asset(up, 'account.js')}" defer></script>
 <script src="{asset(up, 'offline.js')}" defer></script>
 <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preload" href="/fonts/LotusLinotype-Light.woff2?v=3" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{asset(up, 'site.css')}">
+{extra_head}<link rel="stylesheet" href="{asset(up, 'site.css')}">
 </head>
 '''
 
@@ -467,17 +497,14 @@ HOME_SEARCH = """<script>
   const arDig = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
   const arN = n => '(' + arDig(n) + ')';
   const count = (el, n) => { const s = el && el.querySelector(':scope > span'); if (s) s.textContent = arN(n); };
-  const rawEl = document.getElementById('home-data');
+  const rawEl = document.getElementById('home-data-link') || document.getElementById('home-data');
   if (!rawEl) return;
-  const HD = JSON.parse(rawEl.textContent);
-  const AUTHORS = HD.a, BOOKS = HD.b;
+  let AUTHORS = [], BOOKS = null, SLUGS = [], AV_LIST = [], SV_LIST = [];
   const NORM = Object.create(null);
-  for (const slug in BOOKS) {
-    const b = BOOKS[slug];
-    NORM[slug] = norm(b[0] + ' ' + (AUTHORS[b[1]] || ''));
-  }
-  const AV_MAP = new Map(HD.av.map(x => [x[0], x[1]]));
-  const SV_MAP = new Map(HD.sv.map(x => [x[0], x[1]]));
+  const AV_MAP = new Map();
+  const SV_MAP = new Map();
+  let ready = false;
+  const pendingEnsure = [];
 
   const decorators = [];
   let savedOnly = false, savedSet = null;
@@ -487,7 +514,7 @@ HOME_SEARCH = """<script>
 
   let curWords = [], curSearching = false, curSig = '';
   const okSlug = slug => {
-    const b = BOOKS[slug];
+    const b = BOOKS && BOOKS[slug];
     if (!b) return false;
     if (savedOnly && (!savedSet || !savedSet[slug])) return false;
     const nh = !!b[4];
@@ -568,7 +595,7 @@ HOME_SEARCH = """<script>
   }
 
   function renderSection(sec) {
-    if (!sec || sec.hidden || sec.dataset.sig === curSig) return;
+    if (!ready || !sec || sec.hidden || sec.dataset.sig === curSig) return;
     clearSection(sec);
     const sid = sec.id;
     const isSci = sec.classList.contains('v-science');
@@ -583,8 +610,8 @@ HOME_SEARCH = """<script>
         slugs = groups[i][1];
       } else {
         label = groups[i][0];
-        cls = groups[i][1];
-        slugs = groups[i][2];
+        cls = 'sub';
+        slugs = groups[i][1];
       }
       const matched = [];
       for (let j = 0; j < slugs.length; j++) if (okSlug(slugs[j])) matched.push(slugs[j]);
@@ -639,6 +666,7 @@ HOME_SEARCH = """<script>
   };
 
   function apply() {
+    if (!ready) return;
     const raw = q.value;
     curWords = norm(raw).split(/\\s+/).filter(Boolean);
     curSearching = curWords.length > 0;
@@ -674,12 +702,12 @@ HOME_SEARCH = """<script>
     }
 
     const counts = Object.create(null);
-    const activeData = sciMode ? HD.sv : HD.av;
+    const activeData = sciMode ? SV_LIST : AV_LIST;
     for (let i = 0; i < activeData.length; i++) {
       const sid = activeData[i][0], groups = activeData[i][1];
       let n = 0;
       for (let g = 0; g < groups.length; g++) {
-        const slugs = sciMode ? groups[g][1] : groups[g][2];
+        const slugs = groups[g][1];
         for (let k = 0; k < slugs.length; k++) if (okSlug(slugs[k])) n++;
       }
       counts[sid] = n;
@@ -753,24 +781,64 @@ HOME_SEARCH = """<script>
   });
 
   window.KM_CATALOG = {
-    has: slug => !!BOOKS[slug],
-    buildLi: buildLi,
-    ensure: id => { const s = document.getElementById(id); if (s) renderSection(s); },
+    has: slug => !!(BOOKS && BOOKS[slug]),
+    buildLi: (slug, opts) => (BOOKS ? buildLi(slug, opts) : null),
+    ensure: id => { if (!ready) { pendingEnsure.push(id); return; } const s = document.getElementById(id); if (s) renderSection(s); },
     decorate: fn => {
       decorators.push(fn);
-      for (const sec of document.querySelectorAll('section.v-author[data-sig], section.v-science[data-sig]')) {
-        try { fn(sec); } catch (e) {}
+      if (ready) {
+        for (const sec of document.querySelectorAll('section.v-author[data-sig], section.v-science[data-sig]')) {
+          try { fn(sec); } catch (e) {}
+        }
       }
     },
-    setSavedFilter: (on, map) => { savedOnly = !!on; savedSet = map || null; apply(); }
+    setSavedFilter: (on, map) => { savedOnly = !!on; savedSet = map || null; if (ready) apply(); }
   };
-  window.applyFilter = apply;
+  window.applyFilter = () => { if (ready) apply(); };
 
   try {
     const initQ = new URLSearchParams(location.search).get('q');
     if (initQ) q.value = initQ;
   } catch (e) {}
-  apply();
+
+  function initData(HD) {
+    const P = HD.p || [];
+    AUTHORS = HD.a || [];
+    BOOKS = Object.create(null);
+    SLUGS = new Array(HD.b.length);
+    for (let i = 0; i < HD.b.length; i++) {
+      const row = HD.b[i];
+      const slug = row[0], title = row[1], aIdx = row[2], pages = row[3] || 0, rawU = row[4] || [], nh = row[5] || 0;
+      const urls = new Array(rawU.length);
+      for (let j = 0; j < rawU.length; j++) {
+        const u = rawU[j];
+        urls[j] = Array.isArray(u) ? (P[u[0]] + u[1]) : u;
+      }
+      SLUGS[i] = slug;
+      BOOKS[slug] = [title, aIdx, pages, urls, nh];
+      NORM[slug] = norm(title + ' ' + (AUTHORS[aIdx] || ''));
+    }
+    AV_LIST = HD.av.map(x => [x[0], x[1].map(g => [g[0], g[1].map(idx => SLUGS[idx])])]);
+    SV_LIST = HD.sv.map(x => [x[0], x[1].map(g => [g[0], g[1].map(idx => SLUGS[idx])])]);
+    for (let i = 0; i < AV_LIST.length; i++) AV_MAP.set(AV_LIST[i][0], AV_LIST[i][1]);
+    for (let i = 0; i < SV_LIST.length; i++) SV_MAP.set(SV_LIST[i][0], SV_LIST[i][1]);
+    ready = true;
+    apply();
+    while (pendingEnsure.length) {
+      const s = document.getElementById(pendingEnsure.shift());
+      if (s) renderSection(s);
+    }
+  }
+
+  const dataUrl = rawEl.getAttribute('href');
+  if (dataUrl) {
+    fetch(dataUrl).then(r => {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }).then(initData).catch(() => {});
+  } else {
+    initData(JSON.parse(rawEl.textContent));
+  }
 
   let settleCancel = null;
   function settle(id) {
@@ -1059,8 +1127,56 @@ def start_page():
 start_page()
 write_dev_pages(ROOT, PUB, SUPPORT, data, READING, COMING, INFO, head, THEME_BTN)
 VIEWS = '<div class="views" role="group"><button type="button" data-view="author">حسب المؤلف</button><button type="button" data-view="science">حسب العلم</button></div>'
-_home_dump = json.dumps({'a': HOME_AUTHORS, 'b': HOME_BOOKS, 'av': HOME_AV, 'sv': HOME_SV}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-HOME_JSON = f'<script id="home-data" type="application/json">{_home_dump}</script>\n'
+# Compact and externalize home-data into a content-hashed immutable JSON file under public/data/.
+_slug_list = list(HOME_BOOKS.keys())
+_slug_idx = {s: i for i, s in enumerate(_slug_list)}
+_pf_counts = {}
+for _hb in HOME_BOOKS.values():
+    for _u in _hb[3]:
+        _pm = re.match(r'^https?://[^/]+/(?:[^/]+/)?', _u)
+        if _pm:
+            _p = _pm.group(0)
+            _pf_counts[_p] = _pf_counts.get(_p, 0) + 1
+_pf_list = [p for p, c in sorted(_pf_counts.items(), key=lambda x: (-x[1], x[0])) if c >= 3]
+def _enc_url(u):
+    for idx, p in enumerate(_pf_list):
+        if u.startswith(p):
+            return [idx, u[len(p):]]
+    return u
+_b_comp = []
+for _s in _slug_list:
+    _title, _ai, _pages, _urls, _nh = HOME_BOOKS[_s]
+    _eu = [_enc_url(u) for u in _urls]
+    _row = [_s, _title, _ai]
+    if _nh:
+        _row.extend([_pages, _eu, 1])
+    elif _eu:
+        _row.extend([_pages, _eu])
+    elif _pages:
+        _row.append(_pages)
+    _b_comp.append(_row)
+_av_comp = []
+for _sid, _grps in HOME_AV:
+    _cg = []
+    for _g in _grps:
+        if isinstance(_g, list) and len(_g) == 3:
+            _cg.append([_g[0], [_slug_idx[sl] for sl in _g[2]]])
+    _av_comp.append([_sid, _cg])
+_sv_comp = [[_sid, [[_ai, [_slug_idx[sl] for sl in _sls]] for _ai, _sls in _grps]] for _sid, _grps in HOME_SV]
+_home_bytes = json.dumps(
+    {'p': _pf_list, 'a': HOME_AUTHORS, 'b': _b_comp, 'av': _av_comp, 'sv': _sv_comp},
+    ensure_ascii=False, separators=(',', ':')
+).encode('utf8')
+_home_hash = hashlib.sha256(_home_bytes).hexdigest()[:10]
+_data_dir = os.path.join(PUB, 'data')
+os.makedirs(_data_dir, exist_ok=True)
+_home_name = f'home.{_home_hash}.json'
+for _old in os.listdir(_data_dir):
+    if _old.startswith('home.') and _old.endswith('.json') and _old != _home_name:
+        os.remove(os.path.join(_data_dir, _old))
+open(os.path.join(_data_dir, _home_name), 'wb').write(_home_bytes)
+HOME_DATA_URL = f'/data/{_home_name}'
+HOME_DATA_PRELOAD = f'<link rel="preload" id="home-data-link" href="{HOME_DATA_URL}" as="fetch" crossorigin>\n'
 
 HOME_OG_DESC = 'كُتُبُ السَّلَفِ الصَّالِحِ وَعُلَمَاءِ أَهْلِ السُّنَّةِ بِالشَّكْلِ الْكَامِلِ — قِرَاءَةٌ مَجَّانِيَّةٌ لِطُلَّابِ الْعِلْمِ'
 HOME_META_DESC = f'{NAME}: {HOME_OG_DESC} ({len(data["books"])} كتابًا لـ {len(CAT_AUTHORS)} مؤلفًا).'
@@ -1086,7 +1202,7 @@ HOME_FOOTER = (
     '  </footer>\n'
 )
 page = head(NAME, '', '', HOME_META_DESC, HOME_LD,
-            og_title='كُتُبٌ مَشْكُولَةٌ', og_desc=HOME_OG_DESC) + f'''<body>
+            og_title='كُتُبٌ مَشْكُولَةٌ', og_desc=HOME_OG_DESC, extra_head=HOME_DATA_PRELOAD) + f'''<body>
 <main class="home-page">
   <header class="hero" id="top">
   {THEME_BTN}
@@ -1099,21 +1215,20 @@ page = head(NAME, '', '', HOME_META_DESC, HOME_LD,
 {chr(10).join(sections)}
   <p id="none" hidden>لا توجد نتائج</p>
 {HOME_FOOTER}</main>
-{HOME_JSON}{RECENT}{HOME_SEARCH}
+{RECENT}{HOME_SEARCH}
 </body>
 </html>
 '''
 open(os.path.join(PUB, 'index.html'), 'w', encoding='utf8').write(page)
 
-# Generate public/catalog.json (compact offline catalog for PWA & Android APK) and stamp public/sw.js
-_js_files = sorted(f for f in os.listdir(PUB) if f.endswith('.js') and f not in ('sw.js', 'verbace.js'))
-_font_files = sorted(f for f in os.listdir(os.path.join(PUB, 'fonts')) if f.endswith('.woff2'))
-_icon_files = sorted(f for f in os.listdir(os.path.join(PUB, 'icons')) if f.endswith(('.png', '.svg'))) if os.path.isdir(os.path.join(PUB, 'icons')) else []
+# Generate public/catalog.json (compact offline catalog for PWA & Android APK) and stamp public/sw.js.
+# Only precache the minimal homepage shell on SW install; extra fonts, PNG icons, catalog.json,
+# and book-only JS are runtime-cached on demand by sw.js.
+_core_js = ('account.js', 'i18n.js', 'offline.js', 'theme.js')
 _shell_assets = (
-    ['/', '/catalog.json', '/manifest.webmanifest', asset('', 'site.css')]
-    + [asset('', f) for f in _js_files]
-    + [f'/fonts/{f}?v=3' if f == 'LotusLinotype-Light.woff2' else f'/fonts/{f}' for f in _font_files]
-    + [f'/icons/{f}' for f in _icon_files]
+    ['/', HOME_DATA_URL, '/manifest.webmanifest', asset('', 'site.css')]
+    + [asset('', f) for f in _core_js if os.path.exists(os.path.join(PUB, f))]
+    + ['/fonts/LotusLinotype-Light.woff2?v=3', '/icons/icon.svg']
 )
 _sw_tpl_path = os.path.join(ROOT, 'scripts', 'sw_template.js')
 _sw_tpl = open(_sw_tpl_path, encoding='utf8').read()
