@@ -13265,6 +13265,66 @@
     "https://shrajhi.com.sa/books/71/"
    ],
    "pdf": "rajihi-sharh-al-lumah-fi-al-ajwibah-as-sabah.pdf"
+  },
+  {
+   "slug": "rajihi-fath-ar-rabb-al-hamid-tajrid-at-tawhid",
+   "title": "فتح الرب الحميد بشرح تجريد التوحيد المفيد للمقريزي",
+   "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+   "kind": "book",
+   "harakat": false,
+   "pdf_inline": true,
+   "source": [
+    "https://shrajhi.com.sa/books/116/"
+   ],
+   "pdf": "rajihi-fath-ar-rabb-al-hamid-tajrid-at-tawhid.pdf"
+  },
+  {
+   "slug": "rajihi-sharh-sarih-as-sunnah-at-tabari",
+   "title": "شرح صريح السنة للإمام الطبري",
+   "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+   "kind": "book",
+   "harakat": false,
+   "pdf_inline": true,
+   "source": [
+    "https://shrajhi.com.sa/books/78/"
+   ],
+   "pdf": "rajihi-sharh-sarih-as-sunnah-at-tabari.pdf"
+  },
+  {
+   "slug": "rajihi-awn-al-qari-sharh-as-sunnah-barbahari",
+   "title": "عون القاري بالتعليق على شرح السنة للبربهاري",
+   "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+   "kind": "book",
+   "harakat": false,
+   "pdf_inline": true,
+   "source": [
+    "https://shrajhi.com.sa/books/44/"
+   ],
+   "pdf": "rajihi-awn-al-qari-sharh-as-sunnah-barbahari.pdf"
+  },
+  {
+   "slug": "rajihi-al-hadi-al-hathith-aqidat-as-salaf",
+   "title": "الهادي الحثيث في شرح عقيدة السلف وأصحاب الحديث",
+   "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+   "kind": "book",
+   "harakat": false,
+   "pdf_inline": true,
+   "source": [
+    "https://shrajhi.com.sa/books/35/"
+   ],
+   "pdf": "rajihi-al-hadi-al-hathith-aqidat-as-salaf.pdf"
+  },
+  {
+   "slug": "rajihi-sharh-risalat-ahl-al-qasim",
+   "title": "شرح رسالة الإمام المجدد محمد بن عبد الوهاب لأهل القصيم في بيان عقيدته",
+   "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+   "kind": "book",
+   "harakat": false,
+   "pdf_inline": true,
+   "source": [
+    "https://shrajhi.com.sa/books/113/"
+   ],
+   "pdf": "rajihi-sharh-risalat-ahl-al-qasim.pdf"
   }
  ]
 }
