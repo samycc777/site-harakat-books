@@ -124,7 +124,8 @@
     "د. نفوسة زكريا سعيد",
     "د. عبد الرحمن رأفت الباشا",
     "د. محمد محمد حسين",
-    "الشيخ بكر بن عبد الله أبو زيد"
+    "الشيخ بكر بن عبد الله أبو زيد",
+    "الشيخ محمد بن فلاح المطيري"
   ],
   "author_slugs": {
     "الشيخ ربيع بن هادي المدخلي": "rabee",
@@ -251,7 +252,8 @@
     "د. محمد محمد حسين": "muhammad-muhammad-husayn",
     "الشيخ بكر بن عبد الله أبو زيد": "bakr-abu-zayd",
     "أبو بكر محمد بن خلف بن المرزبان": "ibn-al-marzuban",
-    "الشيخ عبد العزيز بن عبد الله الراجحي": "rajihi"
+    "الشيخ عبد العزيز بن عبد الله الراجحي": "rajihi",
+    "الشيخ محمد بن فلاح المطيري": "mutairi"
   },
   "books": [
     {
@@ -13344,6 +13346,18 @@
         "https://shrajhi.com.sa/books/26/"
       ],
       "pdf": "rajihi-al-bayan-li-risalat-nawat-al-iman.pdf"
+    },
+    {
+      "slug": "mutairi-al-ihkam-fi-dabt-al-jazariyyah-wa-tuhfat-al-atfal",
+      "title": "الإحكام في ضبط المقدمة الجزرية وتحفة الأطفال (تقريظ الشيخ علي بن عبد الرحمن الحذيفي)",
+      "author": "الشيخ محمد بن فلاح المطيري",
+      "kind": "book",
+      "harakat": false,
+      "pdf_inline": true,
+      "source": [
+        "https://archive.org/details/20231025_20231025_0213"
+      ],
+      "pdf": "mutairi-al-ihkam-fi-dabt-al-jazariyyah-wa-tuhfat-al-atfal.pdf"
     }
   ]
 }
