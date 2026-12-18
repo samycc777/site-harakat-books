@@ -13394,6 +13394,30 @@
         "https://archive.org/details/efsbm"
       ],
       "pdf": "rajihi-al-ifham-bulugh-al-maram-2.pdf"
+    },
+    {
+      "slug": "rajihi-taysir-dhi-al-inam-umdat-al-ahkam-1",
+      "title": "تيسير ذي الإنعام بشرح عمدة الأحكام لعبد الغني المقدسي (الجزء الأول)",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "pdf_inline": true,
+      "source": [
+        "https://shrajhi.com.sa/books/102/"
+      ],
+      "pdf": "rajihi-taysir-dhi-al-inam-umdat-al-ahkam-1.pdf"
+    },
+    {
+      "slug": "rajihi-taysir-dhi-al-inam-umdat-al-ahkam-2",
+      "title": "تيسير ذي الإنعام بشرح عمدة الأحكام لعبد الغني المقدسي (الجزء الثاني)",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "pdf_inline": true,
+      "source": [
+        "https://shrajhi.com.sa/books/103/"
+      ],
+      "pdf": "rajihi-taysir-dhi-al-inam-umdat-al-ahkam-2.pdf"
     }
   ]
 }

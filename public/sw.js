@@ -1,5 +1,5 @@
 // Service Worker for mashkula.com (stamped by scripts/sync.py)
-const SHELL_VERSION = '6107e0bfe5';
+const SHELL_VERSION = '6a18070246';
 const SHELL_CACHE = 'km-shell-' + SHELL_VERSION;
 const BOOKS_CACHE = 'km-books-v1';
 // VerbAce dictionary (/verbace.js + /dict/*): runtime-cached on demand, NEVER precached on install
@@ -8,7 +8,7 @@ const ON_DEMAND = (url) => {
   const p = String(url).split('?')[0];
   return p === '/verbace.js' || p.startsWith('/dict/');
 };
-const SHELL_ASSETS = ["/", "/data/home.a635f42e71.json", "/manifest.webmanifest", "/site.css?v=61c764c9", "/account.js?v=55a985bb", "/i18n.js?v=4eb0204d", "/offline.js?v=cc70a556", "/theme.js?v=db7a0148", "/fonts/LotusLinotype-Light.woff2?v=3", "/icons/icon.svg"];
+const SHELL_ASSETS = ["/", "/data/home.6bfb224baf.json", "/manifest.webmanifest", "/site.css?v=61c764c9", "/account.js?v=55a985bb", "/i18n.js?v=4eb0204d", "/offline.js?v=cc70a556", "/theme.js?v=db7a0148", "/fonts/LotusLinotype-Light.woff2?v=3", "/icons/icon.svg"];
 const SHELL_BY_PATH = new Map(
   SHELL_ASSETS.map((u) => [String(u).split('?')[0], u])
 );
