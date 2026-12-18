@@ -125,7 +125,8 @@
     "د. عبد الرحمن رأفت الباشا",
     "د. محمد محمد حسين",
     "الشيخ بكر بن عبد الله أبو زيد",
-    "الشيخ محمد بن فلاح المطيري"
+    "الشيخ محمد بن فلاح المطيري",
+    "الشيخ علي بن محمد الضباع"
   ],
   "author_slugs": {
     "الشيخ ربيع بن هادي المدخلي": "rabee",
@@ -253,7 +254,8 @@
     "الشيخ بكر بن عبد الله أبو زيد": "bakr-abu-zayd",
     "أبو بكر محمد بن خلف بن المرزبان": "ibn-al-marzuban",
     "الشيخ عبد العزيز بن عبد الله الراجحي": "rajihi",
-    "الشيخ محمد بن فلاح المطيري": "mutairi"
+    "الشيخ محمد بن فلاح المطيري": "mutairi",
+    "الشيخ علي بن محمد الضباع": "dabba"
   },
   "books": [
     {
@@ -13358,6 +13360,18 @@
         "https://archive.org/details/20231025_20231025_0213"
       ],
       "pdf": "mutairi-al-ihkam-fi-dabt-al-jazariyyah-wa-tuhfat-al-atfal.pdf"
+    },
+    {
+      "slug": "dabba-minhat-dhi-al-jalal",
+      "title": "منحة ذي الجلال في شرح تحفة الأطفال",
+      "author": "الشيخ علي بن محمد الضباع",
+      "kind": "book",
+      "harakat": false,
+      "pdf_inline": true,
+      "source": [
+        "https://archive.org/details/0-2009_202302"
+      ],
+      "pdf": "dabba-minhat-dhi-al-jalal.pdf"
     }
   ]
 }
