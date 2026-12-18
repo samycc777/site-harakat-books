@@ -104,6 +104,7 @@
   "مركز تفسير للدراسات القرآنية",
   "الشيخ صالح بن فوزان الفوزان",
   "الشيخ عبد المحسن بن حمد العباد البدر",
+  "الشيخ عبد العزيز بن عبد الله الراجحي",
   "الشيخ علي بن حسين الحذيفي العدني",
   "الشيخ عبد الرزاق بن عبد المحسن البدر",
   "الشيخ إبراهيم بن صالح المحيميد",
@@ -249,7 +250,8 @@
   "د. عبد الرحمن رأفت الباشا": "abd-al-rahman-rafat-al-basha",
   "د. محمد محمد حسين": "muhammad-muhammad-husayn",
   "الشيخ بكر بن عبد الله أبو زيد": "bakr-abu-zayd",
-  "أبو بكر محمد بن خلف بن المرزبان": "ibn-al-marzuban"
+  "أبو بكر محمد بن خلف بن المرزبان": "ibn-al-marzuban",
+  "الشيخ عبد العزيز بن عبد الله الراجحي": "rajihi"
  },
  "books": [
   {
@@ -13084,6 +13086,41 @@
     "https://archive.org/details/20201115_20201115_0418"
    ],
    "pdf": "ibn-al-marzuban-al-muruah.pdf"
+  },
+  {
+   "slug": "ibn-ibrahim-sharh-shurut-as-salah",
+   "title": "شرح شروط الصلاة وأركانها وواجباتها",
+   "author": "الشيخ محمد بن إبراهيم بن عبد اللطيف آل الشيخ",
+   "kind": "book",
+   "harakat": false,
+   "pdf_inline": true,
+   "source": [
+    "https://a-alqasim.com/books/sharhshurutassalaah_ibnibraheem/"
+   ],
+   "pdf": "ibn-ibrahim-sharh-shurut-as-salah.pdf"
+  },
+  {
+   "slug": "ibn-ibrahim-sharh-adab-al-mashi-ila-as-salah",
+   "title": "شرح كتاب آداب المشي إلى الصلاة",
+   "author": "الشيخ محمد بن إبراهيم بن عبد اللطيف آل الشيخ",
+   "kind": "book",
+   "harakat": false,
+   "source": [
+    "https://shamela.ws/book/11263"
+   ],
+   "pdf": "شرح كتاب آداب المشي إلى الصلاة.pdf"
+  },
+  {
+   "slug": "rajihi-al-ibhaj-sharh-mansak-al-hajj",
+   "title": "الإبهاج شرح منسك الحاج",
+   "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+   "kind": "book",
+   "harakat": false,
+   "pdf_inline": true,
+   "source": [
+    "https://shrajhi.com.sa/books/121/"
+   ],
+   "pdf": "rajihi-al-ibhaj-sharh-mansak-al-hajj.pdf"
   }
  ]
 }
