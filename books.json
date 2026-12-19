@@ -13061,258 +13061,6 @@
       "pdf": "شرح كتاب آداب المشي إلى الصلاة.pdf"
     },
     {
-      "slug": "rajihi-al-ibhaj-sharh-mansak-al-hajj",
-      "title": "الإبهاج شرح منسك الحاج للإمام محمد بن عبد الوهاب",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "pdf_inline": true,
-      "source": [
-        "https://shrajhi.com.sa/books/121/"
-      ],
-      "pdf": "rajihi-al-ibhaj-sharh-mansak-al-hajj.pdf"
-    },
-    {
-      "slug": "rajihi-sharh-al-qawaid-al-arba",
-      "title": "شرح القواعد الأربع للإمام محمد بن عبد الوهاب",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "pdf_inline": true,
-      "source": [
-        "https://shrajhi.com.sa/books/120/"
-      ],
-      "pdf": "rajihi-sharh-al-qawaid-al-arba.pdf"
-    },
-    {
-      "slug": "rajihi-sharh-al-usul-ath-thalathah",
-      "title": "شرح الأصول الثلاثة للإمام محمد بن عبد الوهاب",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "pdf_inline": true,
-      "source": [
-        "https://shrajhi.com.sa/books/109/"
-      ],
-      "pdf": "rajihi-sharh-al-usul-ath-thalathah.pdf"
-    },
-    {
-      "slug": "rajihi-at-tandid-bi-sharh-kitab-at-tawhid",
-      "title": "التنضيد بشرح كتاب التوحيد للإمام محمد بن عبد الوهاب",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "pdf_inline": true,
-      "source": [
-        "https://shrajhi.com.sa/books/110/"
-      ],
-      "pdf": "rajihi-at-tandid-bi-sharh-kitab-at-tawhid.pdf"
-    },
-    {
-      "slug": "rajihi-sharh-usul-as-sunnah-imam-ahmad",
-      "title": "شرح أصول السنة للإمام أحمد بن حنبل",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "pdf_inline": true,
-      "source": [
-        "https://shrajhi.com.sa/books/75/"
-      ],
-      "pdf": "rajihi-sharh-usul-as-sunnah-imam-ahmad.pdf"
-    },
-    {
-      "slug": "rajihi-sharh-usul-as-sunnah-al-humaydi",
-      "title": "شرح أصول السنة لأبي بكر الحميدي",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "pdf_inline": true,
-      "source": [
-        "https://shrajhi.com.sa/books/74/"
-      ],
-      "pdf": "rajihi-sharh-usul-as-sunnah-al-humaydi.pdf"
-    },
-    {
-      "slug": "rajihi-al-irshad-bi-sharh-al-iqtisad",
-      "title": "الإرشاد بشرح الاقتصاد في الاعتقاد للحافظ عبد الغني المقدسي",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "pdf_inline": true,
-      "source": [
-        "https://shrajhi.com.sa/books/125/"
-      ],
-      "pdf": "rajihi-al-irshad-bi-sharh-al-iqtisad.pdf"
-    },
-    {
-      "slug": "rajihi-at-taliqat-ala-al-qaidah-al-marrakushiyyah",
-      "title": "التعليقات الإيضاحية على القاعدة المراكشية لشيخ الإسلام ابن تيمية",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "pdf_inline": true,
-      "source": [
-        "https://shrajhi.com.sa/books/41/"
-      ],
-      "pdf": "rajihi-at-taliqat-ala-al-qaidah-al-marrakushiyyah.pdf"
-    },
-    {
-      "slug": "rajihi-sharh-al-aqidah-al-wasitiyyah",
-      "title": "شرح العقيدة الواسطية لشيخ الإسلام ابن تيمية",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "pdf_inline": true,
-      "source": [
-        "https://archive.org/details/Mbujjdi20fdg_di"
-      ],
-      "pdf": "rajihi-sharh-al-aqidah-al-wasitiyyah.pdf"
-    },
-    {
-      "slug": "rajihi-an-nafahat-al-miskiyyah-al-hamawiyyah",
-      "title": "النفحات المسكية في التعليق على الفتوى الحموية لشيخ الإسلام ابن تيمية",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "pdf_inline": true,
-      "source": [
-        "https://archive.org/details/VnuLs371_9hngd"
-      ],
-      "pdf": "rajihi-an-nafahat-al-miskiyyah-al-hamawiyyah.pdf"
-    },
-    {
-      "slug": "rajihi-sharh-risalat-al-ubudiyyah",
-      "title": "شرح رسالة العبودية لشيخ الإسلام ابن تيمية",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "pdf_inline": true,
-      "source": [
-        "https://archive.org/details/Su_ejAR38uj_Gjmg5205520"
-      ],
-      "pdf": "rajihi-sharh-risalat-al-ubudiyyah.pdf"
-    },
-    {
-      "slug": "rajihi-at-taliq-ala-masail-aqadiyyah-ibn-taymiyyah",
-      "title": "التعليق على مسائل عقدية من مجموع فتاوى شيخ الإسلام ابن تيمية",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "pdf_inline": true,
-      "source": [
-        "https://shrajhi.com.sa/books/40/"
-      ],
-      "pdf": "rajihi-at-taliq-ala-masail-aqadiyyah-ibn-taymiyyah.pdf"
-    },
-    {
-      "slug": "rajihi-sharh-al-lumah-fi-al-ajwibah-as-sabah",
-      "title": "شرح اللمعة في الأجوبة السبعة لشيخ الإسلام ابن تيمية",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "pdf_inline": true,
-      "source": [
-        "https://shrajhi.com.sa/books/71/"
-      ],
-      "pdf": "rajihi-sharh-al-lumah-fi-al-ajwibah-as-sabah.pdf"
-    },
-    {
-      "slug": "rajihi-fath-ar-rabb-al-hamid-tajrid-at-tawhid",
-      "title": "فتح الرب الحميد بشرح تجريد التوحيد المفيد للمقريزي",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "pdf_inline": true,
-      "source": [
-        "https://shrajhi.com.sa/books/116/"
-      ],
-      "pdf": "rajihi-fath-ar-rabb-al-hamid-tajrid-at-tawhid.pdf"
-    },
-    {
-      "slug": "rajihi-sharh-sarih-as-sunnah-at-tabari",
-      "title": "شرح صريح السنة للإمام الطبري",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "pdf_inline": true,
-      "source": [
-        "https://shrajhi.com.sa/books/78/"
-      ],
-      "pdf": "rajihi-sharh-sarih-as-sunnah-at-tabari.pdf"
-    },
-    {
-      "slug": "rajihi-awn-al-qari-sharh-as-sunnah-barbahari",
-      "title": "عون القاري بالتعليق على شرح السنة للبربهاري",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "pdf_inline": true,
-      "source": [
-        "https://shrajhi.com.sa/books/44/"
-      ],
-      "pdf": "rajihi-awn-al-qari-sharh-as-sunnah-barbahari.pdf"
-    },
-    {
-      "slug": "rajihi-al-hadi-al-hathith-aqidat-as-salaf",
-      "title": "الهادي الحثيث في شرح عقيدة السلف وأصحاب الحديث للإمام أبي عثمان الصابوني",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "pdf_inline": true,
-      "source": [
-        "https://shrajhi.com.sa/books/35/"
-      ],
-      "pdf": "rajihi-al-hadi-al-hathith-aqidat-as-salaf.pdf"
-    },
-    {
-      "slug": "rajihi-sharh-risalat-ahl-al-qasim",
-      "title": "شرح رسالة الإمام المجدد محمد بن عبد الوهاب لأهل القصيم في بيان عقيدته",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "pdf_inline": true,
-      "source": [
-        "https://shrajhi.com.sa/books/113/"
-      ],
-      "pdf": "rajihi-sharh-risalat-ahl-al-qasim.pdf"
-    },
-    {
-      "slug": "rajihi-at-taliqat-al-milah-muqaddimat-ibn-as-salah",
-      "title": "التعليقات الملاح على تهذيب مقدمة ابن الصلاح",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "pdf_inline": true,
-      "source": [
-        "https://shrajhi.com.sa/books/42/"
-      ],
-      "pdf": "rajihi-at-taliqat-al-milah-muqaddimat-ibn-as-salah.pdf"
-    },
-    {
-      "slug": "rajihi-sharh-shurut-as-salah",
-      "title": "شرح رسالة شروط الصلاة وواجباتها وأركانها للإمام محمد بن عبد الوهاب",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "pdf_inline": true,
-      "source": [
-        "https://shrajhi.com.sa/books/76/"
-      ],
-      "pdf": "rajihi-sharh-shurut-as-salah.pdf"
-    },
-    {
-      "slug": "rajihi-al-bayan-li-risalat-nawat-al-iman",
-      "title": "البيان لرسالة نواة الإيمان للإمام عبد اللطيف بن عبد الرحمن آل الشيخ",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "pdf_inline": true,
-      "source": [
-        "https://shrajhi.com.sa/books/26/"
-      ],
-      "pdf": "rajihi-al-bayan-li-risalat-nawat-al-iman.pdf"
-    },
-    {
       "slug": "mutairi-al-ihkam-fi-dabt-al-jazariyyah-wa-tuhfat-al-atfal",
       "title": "الإحكام في ضبط المقدمة الجزرية وتحفة الأطفال (تقريظ الشيخ علي بن عبد الرحمن الحذيفي)",
       "author": "الشيخ محمد بن فلاح المطيري",
@@ -13337,28 +13085,152 @@
       "pdf": "dabba-minhat-dhi-al-jalal.pdf"
     },
     {
-      "slug": "rajihi-at-taliqat-at-tabyiniyyah-usul-al-aqaid",
-      "title": "التعليقات التبيينية على أصول العقائد الدينية للعلامة عبد الرحمن بن ناصر السعدي",
+      "slug": "rajihi-sharh-usul-as-sunnah-al-humaydi",
+      "title": "شرح أصول السنة لأبي بكر الحميدي",
       "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
       "kind": "book",
       "harakat": false,
       "pdf_inline": true,
       "source": [
-        "https://shrajhi.com.sa/books/122/"
+        "https://shrajhi.com.sa/books/74/"
       ],
-      "pdf": "rajihi-at-taliqat-at-tabyiniyyah-usul-al-aqaid.pdf"
+      "pdf": "rajihi-sharh-usul-as-sunnah-al-humaydi.pdf"
     },
     {
-      "slug": "rajihi-at-taliqat-al-milah-at-tahqiq-wal-idah",
-      "title": "التعليقات الملاح على التحقيق والإيضاح لكثير من مسائل الحج والعمرة والزيارة لابن باز",
+      "slug": "rajihi-sharh-kitab-al-iman-abi-ubayd",
+      "title": "شرح كتاب الإيمان لأبي عبيد القاسم بن سلام",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/37"
+      ]
+    },
+    {
+      "slug": "rajihi-sharh-usul-as-sunnah-imam-ahmad",
+      "title": "شرح أصول السنة للإمام أحمد بن حنبل",
       "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
       "kind": "book",
       "harakat": false,
       "pdf_inline": true,
       "source": [
-        "https://shrajhi.com.sa/books/126/"
+        "https://shrajhi.com.sa/books/75/"
       ],
-      "pdf": "rajihi-at-taliqat-al-milah-at-tahqiq-wal-idah.pdf"
+      "pdf": "rajihi-sharh-usul-as-sunnah-imam-ahmad.pdf"
+    },
+    {
+      "slug": "rajihi-sharh-itiqad-al-imam-ahmad",
+      "title": "شرح كتاب اعتقاد الإمام أحمد بن حنبل",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/621"
+      ]
+    },
+    {
+      "slug": "rajihi-sharh-ar-radd-ala-al-jahmiyyah-waz-zanadiqah",
+      "title": "شرح كتاب الرد على الجهمية والزنادقة للإمام أحمد",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/226"
+      ]
+    },
+    {
+      "slug": "rajihi-sharh-al-itiqad-lil-bukhari",
+      "title": "شرح كتاب الاعتقاد للإمام البخاري",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/257"
+      ]
+    },
+    {
+      "slug": "rajihi-sharh-asl-as-sunnah-ar-raziyyayn",
+      "title": "شرح أصل السنة واعتقاد الدين لأبي حاتم وأبي زرعة الرازيين",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/26"
+      ]
+    },
+    {
+      "slug": "rajihi-sharh-sarih-as-sunnah-at-tabari",
+      "title": "شرح صريح السنة للإمام الطبري",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "pdf_inline": true,
+      "source": [
+        "https://shrajhi.com.sa/books/78/"
+      ],
+      "pdf": "rajihi-sharh-sarih-as-sunnah-at-tabari.pdf"
+    },
+    {
+      "slug": "rajihi-sharh-al-haiyyah-ibn-abi-dawud",
+      "title": "شرح الحائية منظومة ابن أبي داود",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/680"
+      ]
+    },
+    {
+      "slug": "rajihi-sharh-al-aqidah-at-tahawiyyah",
+      "title": "شرح العقيدة الطحاوية",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/19"
+      ]
+    },
+    {
+      "slug": "rajihi-awn-al-qari-sharh-as-sunnah-barbahari",
+      "title": "عون القاري بالتعليق على شرح السنة للبربهاري",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "pdf_inline": true,
+      "source": [
+        "https://shrajhi.com.sa/books/44/"
+      ],
+      "pdf": "rajihi-awn-al-qari-sharh-as-sunnah-barbahari.pdf"
+    },
+    {
+      "slug": "rajihi-sharh-at-tasdiq-bin-nazar-ila-allah",
+      "title": "شرح كتاب التصديق بالنظر إلى الله تعالى",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/31"
+      ]
+    },
+    {
+      "slug": "rajihi-sharh-itiqad-ahl-as-sunnah-al-ismaili",
+      "title": "شرح كتاب اعتقاد أهل السنة للإسماعيلي",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/30"
+      ]
+    },
+    {
+      "slug": "rajihi-sharh-aqidat-ibn-abi-zayd-al-qayrawani",
+      "title": "شرح عقيدة ابن أبي زيد القيرواني",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/229"
+      ]
     },
     {
       "slug": "rajihi-al-ianah-ala-taqrib-ash-sharh-wal-ibanah",
@@ -13384,27 +13256,78 @@
       ]
     },
     {
-      "slug": "rajihi-al-ifham-bulugh-al-maram",
-      "title": "الإفهام في شرح بلوغ المرام من أدلة الأحكام لابن حجر العسقلاني",
+      "slug": "rajihi-sharh-al-ibanah-as-sughra-ibn-battah",
+      "title": "شرح الإبانة الصغرى لابن بطة",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/46"
+      ]
+    },
+    {
+      "slug": "rajihi-sharh-usul-as-sunnah-ibn-abi-zamanin",
+      "title": "شرح كتاب أصول السنة لابن أبي زمنين",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/27"
+      ]
+    },
+    {
+      "slug": "rajihi-al-hadi-al-hathith-aqidat-as-salaf",
+      "title": "الهادي الحثيث في شرح عقيدة السلف وأصحاب الحديث للإمام أبي عثمان الصابوني",
       "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
       "kind": "book",
       "harakat": false,
       "pdf_inline": true,
       "source": [
-        "https://archive.org/details/efsbm"
+        "https://shrajhi.com.sa/books/35/"
       ],
-      "parts": [
-        {
-          "label": "الجزء الأول",
-          "pdf": "rajihi-al-ifham-bulugh-al-maram-1.pdf",
-          "pages": 423
-        },
-        {
-          "label": "الجزء الثاني",
-          "pdf": "rajihi-al-ifham-bulugh-al-maram-2.pdf",
-          "pages": 542
-        }
+      "pdf": "rajihi-al-hadi-al-hathith-aqidat-as-salaf.pdf"
+    },
+    {
+      "slug": "rajihi-sharh-al-mukhtar-fi-usul-as-sunnah-ibn-al-banna",
+      "title": "شرح كتاب المختار في أصول السنة لابن البناء",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/259"
       ]
+    },
+    {
+      "slug": "rajihi-sharh-al-arbaun-fi-dalail-at-tawhid",
+      "title": "شرح كتاب الأربعون في دلائل التوحيد للهروي",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/17"
+      ]
+    },
+    {
+      "slug": "rajihi-sharh-risalat-itiqad-ash-shafii",
+      "title": "شرح رسالة في اعتقاد الإمام الشافعي",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/35"
+      ]
+    },
+    {
+      "slug": "rajihi-al-irshad-bi-sharh-al-iqtisad",
+      "title": "الإرشاد بشرح الاقتصاد في الاعتقاد للحافظ عبد الغني المقدسي",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "pdf_inline": true,
+      "source": [
+        "https://shrajhi.com.sa/books/125/"
+      ],
+      "pdf": "rajihi-al-irshad-bi-sharh-al-iqtisad.pdf"
     },
     {
       "slug": "rajihi-taysir-dhi-al-inam-umdat-al-ahkam",
@@ -13461,6 +13384,64 @@
       ]
     },
     {
+      "slug": "rajihi-sharh-lumah-al-itiqad",
+      "title": "شرح التعليق على لمعة الاعتقاد",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/206"
+      ]
+    },
+    {
+      "slug": "rajihi-at-taliqat-al-milah-muqaddimat-ibn-as-salah",
+      "title": "التعليقات الملاح على تهذيب مقدمة ابن الصلاح",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "pdf_inline": true,
+      "source": [
+        "https://shrajhi.com.sa/books/42/"
+      ],
+      "pdf": "rajihi-at-taliqat-al-milah-muqaddimat-ibn-as-salah.pdf"
+    },
+    {
+      "slug": "rajihi-at-taliq-ala-masail-aqadiyyah-ibn-taymiyyah",
+      "title": "التعليق على مسائل عقدية من مجموع فتاوى شيخ الإسلام ابن تيمية",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "pdf_inline": true,
+      "source": [
+        "https://shrajhi.com.sa/books/40/"
+      ],
+      "pdf": "rajihi-at-taliq-ala-masail-aqadiyyah-ibn-taymiyyah.pdf"
+    },
+    {
+      "slug": "rajihi-at-taliqat-ala-al-qaidah-al-marrakushiyyah",
+      "title": "التعليقات الإيضاحية على القاعدة المراكشية لشيخ الإسلام ابن تيمية",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "pdf_inline": true,
+      "source": [
+        "https://shrajhi.com.sa/books/41/"
+      ],
+      "pdf": "rajihi-at-taliqat-ala-al-qaidah-al-marrakushiyyah.pdf"
+    },
+    {
+      "slug": "rajihi-an-nafahat-al-miskiyyah-al-hamawiyyah",
+      "title": "النفحات المسكية في التعليق على الفتوى الحموية لشيخ الإسلام ابن تيمية",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "pdf_inline": true,
+      "source": [
+        "https://archive.org/details/VnuLs371_9hngd"
+      ],
+      "pdf": "rajihi-an-nafahat-al-miskiyyah-al-hamawiyyah.pdf"
+    },
+    {
       "slug": "rajihi-sharh-at-tadmuriyyah",
       "title": "شرح الرسالة التدمرية لشيخ الإسلام ابن تيمية",
       "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
@@ -13471,94 +13452,50 @@
       ]
     },
     {
-      "slug": "rajihi-sharh-asl-as-sunnah-ar-raziyyayn",
-      "title": "شرح أصل السنة واعتقاد الدين لأبي حاتم وأبي زرعة الرازيين",
+      "slug": "rajihi-sharh-al-aqidah-al-wasitiyyah",
+      "title": "شرح العقيدة الواسطية لشيخ الإسلام ابن تيمية",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "pdf_inline": true,
+      "source": [
+        "https://archive.org/details/Mbujjdi20fdg_di"
+      ],
+      "pdf": "rajihi-sharh-al-aqidah-al-wasitiyyah.pdf"
+    },
+    {
+      "slug": "rajihi-sharh-al-lumah-fi-al-ajwibah-as-sabah",
+      "title": "شرح اللمعة في الأجوبة السبعة لشيخ الإسلام ابن تيمية",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "pdf_inline": true,
+      "source": [
+        "https://shrajhi.com.sa/books/71/"
+      ],
+      "pdf": "rajihi-sharh-al-lumah-fi-al-ajwibah-as-sabah.pdf"
+    },
+    {
+      "slug": "rajihi-sharh-bayan-talbis-al-jahmiyyah",
+      "title": "شرح بيان تلبيس الجهمية",
       "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
       "kind": "book",
       "harakat": false,
       "source": [
-        "https://shrajhi.com.sa/lessons/category/26"
+        "https://shrajhi.com.sa/lessons/category/684"
       ]
     },
     {
-      "slug": "rajihi-sharh-nawaqid-al-islam",
-      "title": "شرح نواقض الإسلام للإمام محمد بن عبد الوهاب",
+      "slug": "rajihi-sharh-risalat-al-ubudiyyah",
+      "title": "شرح رسالة العبودية لشيخ الإسلام ابن تيمية",
       "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
       "kind": "book",
       "harakat": false,
+      "pdf_inline": true,
       "source": [
-        "https://shrajhi.com.sa/lessons/category/42"
-      ]
-    },
-    {
-      "slug": "rajihi-sharh-al-usul-as-sittah",
-      "title": "شرح الأصول الستة للإمام محمد بن عبد الوهاب",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "source": [
-        "https://shrajhi.com.sa/lessons/category/205"
-      ]
-    },
-    {
-      "slug": "rajihi-sharh-al-aqidah-at-tahawiyyah",
-      "title": "شرح العقيدة الطحاوية",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "source": [
-        "https://shrajhi.com.sa/lessons/category/19"
-      ]
-    },
-    {
-      "slug": "rajihi-sharh-al-manar-al-munif",
-      "title": "شرح كتاب المنار المنيف في الصحيح والضعيف لابن القيم",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "source": [
-        "https://shrajhi.com.sa/lessons/category/330"
-      ]
-    },
-    {
-      "slug": "rajihi-tafsir-surat-al-fatihah",
-      "title": "شرح تفسير سورة الفاتحة للإمام محمد بن عبد الوهاب",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "source": [
-        "https://shrajhi.com.sa/lessons/category/666"
-      ]
-    },
-    {
-      "slug": "rajihi-at-taliq-ala-al-muawwidhatayn",
-      "title": "التعليق على المسائل العقدية والفقهية والتربوية بسورتي المعوذتين",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "source": [
-        "https://shrajhi.com.sa/lessons/category/735"
-      ]
-    },
-    {
-      "slug": "rajihi-sharh-fadail-al-quran",
-      "title": "شرح كتاب فضائل القرآن للإمام محمد بن عبد الوهاب",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "source": [
-        "https://shrajhi.com.sa/lessons/category/326"
-      ]
-    },
-    {
-      "slug": "rajihi-sharh-al-qawaid-al-hisan",
-      "title": "شرح كتاب القواعد الحسان في تفسير القرآن للعلامة عبد الرحمن السعدي",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "source": [
-        "https://shrajhi.com.sa/lessons/category/163"
-      ]
+        "https://archive.org/details/Su_ejAR38uj_Gjmg5205520"
+      ],
+      "pdf": "rajihi-sharh-risalat-al-ubudiyyah.pdf"
     },
     {
       "slug": "rajihi-sharh-risalat-ziyarat-al-qubur",
@@ -13568,36 +13505,6 @@
       "harakat": false,
       "source": [
         "https://shrajhi.com.sa/lessons/category/34"
-      ]
-    },
-    {
-      "slug": "rajihi-sharh-risalat-itiqad-ash-shafii",
-      "title": "شرح رسالة في اعتقاد الإمام الشافعي",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "source": [
-        "https://shrajhi.com.sa/lessons/category/35"
-      ]
-    },
-    {
-      "slug": "rajihi-sharh-risalat-miftah-al-jannah",
-      "title": "شرح رسالة مفتاح الجنة في الاحتجاج بالسنة",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "source": [
-        "https://shrajhi.com.sa/lessons/category/40"
-      ]
-    },
-    {
-      "slug": "rajihi-sharh-fadl-al-islam",
-      "title": "شرح كتاب فضل الإسلام للإمام محمد بن عبد الوهاب",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "source": [
-        "https://shrajhi.com.sa/lessons/category/43"
       ]
     },
     {
@@ -13611,36 +13518,6 @@
       ]
     },
     {
-      "slug": "rajihi-sharh-al-mawrid-al-adhb-az-zulal",
-      "title": "شرح كتاب المورد العذب الزلال",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "source": [
-        "https://shrajhi.com.sa/lessons/category/49"
-      ]
-    },
-    {
-      "slug": "rajihi-sharh-durrat-al-bayan",
-      "title": "شرح درة البيان في أصول أهل الإيمان",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "source": [
-        "https://shrajhi.com.sa/lessons/category/52"
-      ]
-    },
-    {
-      "slug": "rajihi-sharh-sual-wa-jawab-fi-ahamm-al-muhimmat",
-      "title": "شرح سؤال وجواب في أهم المهمات",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "source": [
-        "https://shrajhi.com.sa/lessons/category/54"
-      ]
-    },
-    {
       "slug": "rajihi-sharh-al-ikhna-iyyah",
       "title": "شرح كتاب الإخنائية لشيخ الإسلام ابن تيمية",
       "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
@@ -13651,143 +13528,13 @@
       ]
     },
     {
-      "slug": "rajihi-sharh-sullam-al-wusul",
-      "title": "شرح منظومة سلم الوصول إلى علم الأصول",
+      "slug": "rajihi-sharh-al-furqan-bayna-awliya-ar-rahman",
+      "title": "شرح كتاب الفرقان بين أولياء الرحمن وأولياء الشيطان",
       "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
       "kind": "book",
       "harakat": false,
       "source": [
-        "https://shrajhi.com.sa/lessons/category/161"
-      ]
-    },
-    {
-      "slug": "rajihi-sharh-lumah-al-itiqad",
-      "title": "شرح التعليق على لمعة الاعتقاد",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "source": [
-        "https://shrajhi.com.sa/lessons/category/206"
-      ]
-    },
-    {
-      "slug": "rajihi-risalat-mana-la-ilaha-illa-allah",
-      "title": "رسالة معنى لا إله إلا الله",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "source": [
-        "https://shrajhi.com.sa/lessons/category/211"
-      ]
-    },
-    {
-      "slug": "rajihi-sharh-aqidat-ibn-abi-zayd-al-qayrawani",
-      "title": "شرح عقيدة ابن أبي زيد القيرواني",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "source": [
-        "https://shrajhi.com.sa/lessons/category/229"
-      ]
-    },
-    {
-      "slug": "rajihi-sharh-ad-dalail-fi-hukm-muwalat-ahl-al-ishrak",
-      "title": "شرح الدلائل في حكم موالاة أهل الإشراك",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "source": [
-        "https://shrajhi.com.sa/lessons/category/234"
-      ]
-    },
-    {
-      "slug": "rajihi-ar-risalah-al-muhimmah-fi-anwa-at-tawhid",
-      "title": "الرسالة المهمة المفيدة في أنواع التوحيد وأنواع الشرك",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "source": [
-        "https://shrajhi.com.sa/lessons/category/260"
-      ]
-    },
-    {
-      "slug": "rajihi-sharh-al-arbaun-fi-dalail-at-tawhid",
-      "title": "شرح كتاب الأربعون في دلائل التوحيد للهروي",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "source": [
-        "https://shrajhi.com.sa/lessons/category/17"
-      ]
-    },
-    {
-      "slug": "rajihi-sharh-masail-ahl-al-jahiliyyah",
-      "title": "شرح كتاب مسائل أهل الجاهلية للإمام محمد بن عبد الوهاب",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "source": [
-        "https://shrajhi.com.sa/lessons/category/22"
-      ]
-    },
-    {
-      "slug": "rajihi-sharh-miftah-dar-as-salam",
-      "title": "شرح كتاب مفتاح دار السلام",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "source": [
-        "https://shrajhi.com.sa/lessons/category/23"
-      ]
-    },
-    {
-      "slug": "rajihi-sharh-itiqad-ahl-as-sunnah-al-ismaili",
-      "title": "شرح كتاب اعتقاد أهل السنة للإسماعيلي",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "source": [
-        "https://shrajhi.com.sa/lessons/category/30"
-      ]
-    },
-    {
-      "slug": "rajihi-sharh-at-tasdiq-bin-nazar-ila-allah",
-      "title": "شرح كتاب التصديق بالنظر إلى الله تعالى",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "source": [
-        "https://shrajhi.com.sa/lessons/category/31"
-      ]
-    },
-    {
-      "slug": "rajihi-sharh-ar-risalah-ad-diniyyah-fi-mana-al-uluhiyyah",
-      "title": "شرح كتاب الرسالة الدينية في معنى الألوهية",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "source": [
-        "https://shrajhi.com.sa/lessons/category/32"
-      ]
-    },
-    {
-      "slug": "rajihi-sharh-kitab-al-iman-abi-ubayd",
-      "title": "شرح كتاب الإيمان لأبي عبيد القاسم بن سلام",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "source": [
-        "https://shrajhi.com.sa/lessons/category/37"
-      ]
-    },
-    {
-      "slug": "rajihi-sharh-ar-radd-ala-al-jahmiyyah-waz-zanadiqah",
-      "title": "شرح كتاب الرد على الجهمية والزنادقة للإمام أحمد",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "source": [
-        "https://shrajhi.com.sa/lessons/category/226"
+        "https://shrajhi.com.sa/lessons/category/233"
       ]
     },
     {
@@ -13801,43 +13548,78 @@
       ]
     },
     {
-      "slug": "rajihi-sharh-al-itiqad-lil-bukhari",
-      "title": "شرح كتاب الاعتقاد للإمام البخاري",
+      "slug": "rajihi-qaidat-ahl-as-sunnah-fi-rahmat-ahl-al-bida",
+      "title": "قاعدة أهل السنة والجماعة في رحمة أهل البدع",
       "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
       "kind": "book",
       "harakat": false,
       "source": [
-        "https://shrajhi.com.sa/lessons/category/257"
+        "https://shrajhi.com.sa/lessons/category/615"
       ]
     },
     {
-      "slug": "rajihi-sharh-al-aqidah-as-safariniyyah",
-      "title": "شرح العقيدة السفارينية",
+      "slug": "rajihi-sharh-al-manar-al-munif",
+      "title": "شرح كتاب المنار المنيف في الصحيح والضعيف لابن القيم",
       "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
       "kind": "book",
       "harakat": false,
       "source": [
-        "https://shrajhi.com.sa/lessons/category/767"
+        "https://shrajhi.com.sa/lessons/category/330"
       ]
     },
     {
-      "slug": "rajihi-at-tawhid-al-haqq-wat-tawhid-al-batil",
-      "title": "التوحيد الحق والتوحيد الباطل",
+      "slug": "rajihi-sharh-miftah-dar-as-salam",
+      "title": "شرح كتاب مفتاح دار السلام",
       "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
       "kind": "book",
       "harakat": false,
       "source": [
-        "https://shrajhi.com.sa/lessons/category/715"
+        "https://shrajhi.com.sa/lessons/category/23"
       ]
     },
     {
-      "slug": "rajihi-al-masail-al-aqadiyyah-min-surat-al-fatihah",
-      "title": "المسائل العقدية والفقهية والتربوية من سورة الفاتحة",
+      "slug": "rajihi-fath-ar-rabb-al-hamid-tajrid-at-tawhid",
+      "title": "فتح الرب الحميد بشرح تجريد التوحيد المفيد للمقريزي",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "pdf_inline": true,
+      "source": [
+        "https://shrajhi.com.sa/books/116/"
+      ],
+      "pdf": "rajihi-fath-ar-rabb-al-hamid-tajrid-at-tawhid.pdf"
+    },
+    {
+      "slug": "rajihi-al-ifham-bulugh-al-maram",
+      "title": "الإفهام في شرح بلوغ المرام من أدلة الأحكام لابن حجر العسقلاني",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "pdf_inline": true,
+      "source": [
+        "https://archive.org/details/efsbm"
+      ],
+      "parts": [
+        {
+          "label": "الجزء الأول",
+          "pdf": "rajihi-al-ifham-bulugh-al-maram-1.pdf",
+          "pages": 423
+        },
+        {
+          "label": "الجزء الثاني",
+          "pdf": "rajihi-al-ifham-bulugh-al-maram-2.pdf",
+          "pages": 542
+        }
+      ]
+    },
+    {
+      "slug": "rajihi-sharh-risalat-miftah-al-jannah",
+      "title": "شرح رسالة مفتاح الجنة في الاحتجاج بالسنة",
       "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
       "kind": "book",
       "harakat": false,
       "source": [
-        "https://shrajhi.com.sa/lessons/category/685"
+        "https://shrajhi.com.sa/lessons/category/40"
       ]
     },
     {
@@ -13851,33 +13633,391 @@
       ]
     },
     {
-      "slug": "rajihi-sharh-al-haiyyah-ibn-abi-dawud",
-      "title": "شرح الحائية منظومة ابن أبي داود",
+      "slug": "rajihi-sharh-al-aqidah-as-safariniyyah",
+      "title": "شرح العقيدة السفارينية",
       "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
       "kind": "book",
       "harakat": false,
       "source": [
-        "https://shrajhi.com.sa/lessons/category/680"
+        "https://shrajhi.com.sa/lessons/category/767"
       ]
     },
     {
-      "slug": "rajihi-an-nida-al-amm-lil-balad-al-haram",
-      "title": "النداء العام للبلد الحرام",
+      "slug": "rajihi-al-ibhaj-sharh-mansak-al-hajj",
+      "title": "الإبهاج شرح منسك الحاج للإمام محمد بن عبد الوهاب",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "pdf_inline": true,
+      "source": [
+        "https://shrajhi.com.sa/books/121/"
+      ],
+      "pdf": "rajihi-al-ibhaj-sharh-mansak-al-hajj.pdf"
+    },
+    {
+      "slug": "rajihi-at-tandid-bi-sharh-kitab-at-tawhid",
+      "title": "التنضيد بشرح كتاب التوحيد للإمام محمد بن عبد الوهاب",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "pdf_inline": true,
+      "source": [
+        "https://shrajhi.com.sa/books/110/"
+      ],
+      "pdf": "rajihi-at-tandid-bi-sharh-kitab-at-tawhid.pdf"
+    },
+    {
+      "slug": "rajihi-risalat-mana-la-ilaha-illa-allah",
+      "title": "رسالة معنى لا إله إلا الله",
       "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
       "kind": "book",
       "harakat": false,
       "source": [
-        "https://shrajhi.com.sa/lessons/category/679"
+        "https://shrajhi.com.sa/lessons/category/211"
       ]
     },
     {
-      "slug": "rajihi-sharh-bayan-talbis-al-jahmiyyah",
-      "title": "شرح بيان تلبيس الجهمية",
+      "slug": "rajihi-sharh-al-usul-ath-thalathah",
+      "title": "شرح الأصول الثلاثة للإمام محمد بن عبد الوهاب",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "pdf_inline": true,
+      "source": [
+        "https://shrajhi.com.sa/books/109/"
+      ],
+      "pdf": "rajihi-sharh-al-usul-ath-thalathah.pdf"
+    },
+    {
+      "slug": "rajihi-sharh-al-usul-as-sittah",
+      "title": "شرح الأصول الستة للإمام محمد بن عبد الوهاب",
       "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
       "kind": "book",
       "harakat": false,
       "source": [
-        "https://shrajhi.com.sa/lessons/category/684"
+        "https://shrajhi.com.sa/lessons/category/205"
+      ]
+    },
+    {
+      "slug": "rajihi-sharh-al-qawaid-al-arba",
+      "title": "شرح القواعد الأربع للإمام محمد بن عبد الوهاب",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "pdf_inline": true,
+      "source": [
+        "https://shrajhi.com.sa/books/120/"
+      ],
+      "pdf": "rajihi-sharh-al-qawaid-al-arba.pdf"
+    },
+    {
+      "slug": "rajihi-tafsir-surat-al-fatihah",
+      "title": "شرح تفسير سورة الفاتحة للإمام محمد بن عبد الوهاب",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/666"
+      ]
+    },
+    {
+      "slug": "rajihi-sharh-risalat-ahl-al-qasim",
+      "title": "شرح رسالة الإمام المجدد محمد بن عبد الوهاب لأهل القصيم في بيان عقيدته",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "pdf_inline": true,
+      "source": [
+        "https://shrajhi.com.sa/books/113/"
+      ],
+      "pdf": "rajihi-sharh-risalat-ahl-al-qasim.pdf"
+    },
+    {
+      "slug": "rajihi-sharh-shurut-as-salah",
+      "title": "شرح رسالة شروط الصلاة وواجباتها وأركانها للإمام محمد بن عبد الوهاب",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "pdf_inline": true,
+      "source": [
+        "https://shrajhi.com.sa/books/76/"
+      ],
+      "pdf": "rajihi-sharh-shurut-as-salah.pdf"
+    },
+    {
+      "slug": "rajihi-sharh-usul-al-iman-ibn-abd-al-wahhab",
+      "title": "شرح كتاب أصول الإيمان لمحمد بن عبد الوهاب",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/620"
+      ]
+    },
+    {
+      "slug": "rajihi-sharh-fadail-al-quran",
+      "title": "شرح كتاب فضائل القرآن للإمام محمد بن عبد الوهاب",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/326"
+      ]
+    },
+    {
+      "slug": "rajihi-sharh-fadl-al-islam",
+      "title": "شرح كتاب فضل الإسلام للإمام محمد بن عبد الوهاب",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/43"
+      ]
+    },
+    {
+      "slug": "rajihi-sharh-kashf-ash-shubuhat-durus",
+      "title": "شرح كتاب كشف الشبهات",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/479"
+      ]
+    },
+    {
+      "slug": "rajihi-sharh-masail-ahl-al-jahiliyyah",
+      "title": "شرح كتاب مسائل أهل الجاهلية للإمام محمد بن عبد الوهاب",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/22"
+      ]
+    },
+    {
+      "slug": "rajihi-sharh-mufid-al-mustafid",
+      "title": "شرح كتاب مفيد المستفيد في كفر تارك التوحيد",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/592"
+      ]
+    },
+    {
+      "slug": "rajihi-sharh-nawaqid-al-islam",
+      "title": "شرح نواقض الإسلام للإمام محمد بن عبد الوهاب",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/42"
+      ]
+    },
+    {
+      "slug": "rajihi-sharh-ar-risalah-al-muhimmah-ibn-saud",
+      "title": "شرح الرسالة المهمة للإمام عبد العزيز بن محمد بن سعود",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/581"
+      ]
+    },
+    {
+      "slug": "rajihi-sharh-ad-dalail-fi-hukm-muwalat-ahl-al-ishrak",
+      "title": "شرح الدلائل في حكم موالاة أهل الإشراك",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/234"
+      ]
+    },
+    {
+      "slug": "rajihi-sharh-at-tuhaf-fi-madhahib-as-salaf",
+      "title": "شرح كتاب التحف في مذاهب السلف",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/589"
+      ]
+    },
+    {
+      "slug": "rajihi-al-bayan-li-risalat-nawat-al-iman",
+      "title": "البيان لرسالة نواة الإيمان للإمام عبد اللطيف بن عبد الرحمن آل الشيخ",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "pdf_inline": true,
+      "source": [
+        "https://shrajhi.com.sa/books/26/"
+      ],
+      "pdf": "rajihi-al-bayan-li-risalat-nawat-al-iman.pdf"
+    },
+    {
+      "slug": "rajihi-sharh-aqidat-at-taifah-an-najdiyyah",
+      "title": "شرح عقيدة الطائفة النجدية في توحيد الألوهية للشيخ ابن عتيق",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/613"
+      ]
+    },
+    {
+      "slug": "rajihi-sharh-durrat-al-bayan",
+      "title": "شرح درة البيان في أصول أهل الإيمان",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/52"
+      ]
+    },
+    {
+      "slug": "rajihi-at-taliqat-at-tabyiniyyah-usul-al-aqaid",
+      "title": "التعليقات التبيينية على أصول العقائد الدينية للعلامة عبد الرحمن بن ناصر السعدي",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "pdf_inline": true,
+      "source": [
+        "https://shrajhi.com.sa/books/122/"
+      ],
+      "pdf": "rajihi-at-taliqat-at-tabyiniyyah-usul-al-aqaid.pdf"
+    },
+    {
+      "slug": "rajihi-sharh-at-tawdih-al-mubin-ibn-sadi",
+      "title": "شرح التوضيح المبين لابن سعدي",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/401"
+      ]
+    },
+    {
+      "slug": "rajihi-sharh-at-tawdih-wal-bayan-li-shajarat-al-iman",
+      "title": "شرح كتاب التوضيح والبيان لشجرة الإيمان",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/614"
+      ]
+    },
+    {
+      "slug": "rajihi-sharh-al-qawaid-al-hisan",
+      "title": "شرح كتاب القواعد الحسان في تفسير القرآن للعلامة عبد الرحمن السعدي",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/163"
+      ]
+    },
+    {
+      "slug": "rajihi-sharh-sual-wa-jawab-fi-ahamm-al-muhimmat",
+      "title": "شرح سؤال وجواب في أهم المهمات",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/54"
+      ]
+    },
+    {
+      "slug": "rajihi-sharh-sullam-al-wusul",
+      "title": "شرح منظومة سلم الوصول إلى علم الأصول",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/161"
+      ]
+    },
+    {
+      "slug": "rajihi-sharh-risalat-at-tawhid-ibn-humayd",
+      "title": "شرح رسالة التوحيد لعبد الله بن حميد",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/601"
+      ]
+    },
+    {
+      "slug": "rajihi-at-taliqat-al-milah-at-tahqiq-wal-idah",
+      "title": "التعليقات الملاح على التحقيق والإيضاح لكثير من مسائل الحج والعمرة والزيارة لابن باز",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "pdf_inline": true,
+      "source": [
+        "https://shrajhi.com.sa/books/126/"
+      ],
+      "pdf": "rajihi-at-taliqat-al-milah-at-tahqiq-wal-idah.pdf"
+    },
+    {
+      "slug": "rajihi-sharh-manhaj-wa-dirasat-li-ayat-al-asma-was-sifat",
+      "title": "شرح كتاب منهج ودراسات لآيات الأسماء والصفات",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/619"
+      ]
+    },
+    {
+      "slug": "rajihi-sharh-al-mawrid-al-adhb-az-zulal",
+      "title": "شرح كتاب المورد العذب الزلال",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/49"
+      ]
+    },
+    {
+      "slug": "rajihi-sharh-al-qawadih-fi-al-aqidah",
+      "title": "شرح كتاب القوادح في العقيدة",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/546"
+      ]
+    },
+    {
+      "slug": "rajihi-sharh-risalah-fi-at-tawhid-wal-iman",
+      "title": "شرح رسالة في التوحيد والإيمان",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/599"
+      ]
+    },
+    {
+      "slug": "rajihi-sharh-ar-risalah-ad-diniyyah-fi-mana-al-uluhiyyah",
+      "title": "شرح كتاب الرسالة الدينية في معنى الألوهية",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/32"
+      ]
+    },
+    {
+      "slug": "rajihi-sharh-al-farq-al-mubin",
+      "title": "شرح كتاب الفرق المبين",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/540"
       ]
     },
     {
@@ -13901,36 +14041,6 @@
       ]
     },
     {
-      "slug": "rajihi-sharh-mufid-al-mustafid",
-      "title": "شرح كتاب مفيد المستفيد في كفر تارك التوحيد",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "source": [
-        "https://shrajhi.com.sa/lessons/category/592"
-      ]
-    },
-    {
-      "slug": "rajihi-sharh-at-tuhaf-fi-madhahib-as-salaf",
-      "title": "شرح كتاب التحف في مذاهب السلف",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "source": [
-        "https://shrajhi.com.sa/lessons/category/589"
-      ]
-    },
-    {
-      "slug": "rajihi-sharh-ar-risalah-al-muhimmah-ibn-saud",
-      "title": "شرح الرسالة المهمة للإمام عبد العزيز بن محمد بن سعود",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "source": [
-        "https://shrajhi.com.sa/lessons/category/581"
-      ]
-    },
-    {
       "slug": "rajihi-sharh-hadhihi-aqidati",
       "title": "شرح رسالة هذه عقيدتي",
       "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
@@ -13941,63 +14051,23 @@
       ]
     },
     {
-      "slug": "rajihi-sharh-al-qawadih-fi-al-aqidah",
-      "title": "شرح كتاب القوادح في العقيدة",
+      "slug": "rajihi-ar-risalah-al-muhimmah-fi-anwa-at-tawhid",
+      "title": "الرسالة المهمة المفيدة في أنواع التوحيد وأنواع الشرك",
       "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
       "kind": "book",
       "harakat": false,
       "source": [
-        "https://shrajhi.com.sa/lessons/category/546"
+        "https://shrajhi.com.sa/lessons/category/260"
       ]
     },
     {
-      "slug": "rajihi-sharh-al-farq-al-mubin",
-      "title": "شرح كتاب الفرق المبين",
+      "slug": "rajihi-at-tawhid-al-haqq-wat-tawhid-al-batil",
+      "title": "التوحيد الحق والتوحيد الباطل",
       "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
       "kind": "book",
       "harakat": false,
       "source": [
-        "https://shrajhi.com.sa/lessons/category/540"
-      ]
-    },
-    {
-      "slug": "rajihi-sharh-at-tawdih-al-mubin-ibn-sadi",
-      "title": "شرح التوضيح المبين لابن سعدي",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "source": [
-        "https://shrajhi.com.sa/lessons/category/401"
-      ]
-    },
-    {
-      "slug": "rajihi-sharh-al-mukhtar-fi-usul-as-sunnah-ibn-al-banna",
-      "title": "شرح كتاب المختار في أصول السنة لابن البناء",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "source": [
-        "https://shrajhi.com.sa/lessons/category/259"
-      ]
-    },
-    {
-      "slug": "rajihi-sharh-al-furqan-bayna-awliya-ar-rahman",
-      "title": "شرح كتاب الفرقان بين أولياء الرحمن وأولياء الشيطان",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "source": [
-        "https://shrajhi.com.sa/lessons/category/233"
-      ]
-    },
-    {
-      "slug": "rajihi-qaidat-ahl-as-sunnah-fi-rahmat-ahl-al-bida",
-      "title": "قاعدة أهل السنة والجماعة في رحمة أهل البدع",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "source": [
-        "https://shrajhi.com.sa/lessons/category/615"
+        "https://shrajhi.com.sa/lessons/category/715"
       ]
     },
     {
@@ -14011,143 +14081,33 @@
       ]
     },
     {
-      "slug": "rajihi-sharh-aqidat-at-taifah-an-najdiyyah",
-      "title": "شرح عقيدة الطائفة النجدية في توحيد الألوهية للشيخ ابن عتيق",
+      "slug": "rajihi-an-nida-al-amm-lil-balad-al-haram",
+      "title": "النداء العام للبلد الحرام",
       "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
       "kind": "book",
       "harakat": false,
       "source": [
-        "https://shrajhi.com.sa/lessons/category/613"
+        "https://shrajhi.com.sa/lessons/category/679"
       ]
     },
     {
-      "slug": "rajihi-sharh-risalat-at-tawhid-ibn-humayd",
-      "title": "شرح رسالة التوحيد لعبد الله بن حميد",
+      "slug": "rajihi-al-masail-al-aqadiyyah-min-surat-al-fatihah",
+      "title": "المسائل العقدية والفقهية والتربوية من سورة الفاتحة",
       "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
       "kind": "book",
       "harakat": false,
       "source": [
-        "https://shrajhi.com.sa/lessons/category/601"
+        "https://shrajhi.com.sa/lessons/category/685"
       ]
     },
     {
-      "slug": "rajihi-sharh-risalah-fi-at-tawhid-wal-iman",
-      "title": "شرح رسالة في التوحيد والإيمان",
+      "slug": "rajihi-at-taliq-ala-al-muawwidhatayn",
+      "title": "التعليق على المسائل العقدية والفقهية والتربوية بسورتي المعوذتين",
       "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
       "kind": "book",
       "harakat": false,
       "source": [
-        "https://shrajhi.com.sa/lessons/category/599"
-      ]
-    },
-    {
-      "slug": "rajihi-sharh-sarih-as-sunnah-lit-tabari",
-      "title": "شرح كتاب صريح السنة للطبري",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "source": [
-        "https://shrajhi.com.sa/lessons/category/577"
-      ]
-    },
-    {
-      "slug": "rajihi-sharh-at-tawdih-wal-bayan-li-shajarat-al-iman",
-      "title": "شرح كتاب التوضيح والبيان لشجرة الإيمان",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "source": [
-        "https://shrajhi.com.sa/lessons/category/614"
-      ]
-    },
-    {
-      "slug": "rajihi-sharh-usul-al-iman-ibn-abd-al-wahhab",
-      "title": "شرح كتاب أصول الإيمان لمحمد بن عبد الوهاب",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "source": [
-        "https://shrajhi.com.sa/lessons/category/620"
-      ]
-    },
-    {
-      "slug": "rajihi-sharh-aqidat-as-salaf-wa-ashab-al-hadith",
-      "title": "شرح كتاب عقيدة السلف وأصحاب الحديث للإمام الصابوني",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "source": [
-        "https://shrajhi.com.sa/lessons/category/56"
-      ]
-    },
-    {
-      "slug": "rajihi-sharh-manhaj-wa-dirasat-li-ayat-al-asma-was-sifat",
-      "title": "شرح كتاب منهج ودراسات لآيات الأسماء والصفات",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "source": [
-        "https://shrajhi.com.sa/lessons/category/619"
-      ]
-    },
-    {
-      "slug": "rajihi-sharh-kashf-ash-shubuhat-durus",
-      "title": "شرح كتاب كشف الشبهات",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "source": [
-        "https://shrajhi.com.sa/lessons/category/479"
-      ]
-    },
-    {
-      "slug": "rajihi-sharh-al-usul-ath-thalathah-durus",
-      "title": "شرح كتاب الأصول الثلاثة (الدروس)",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "source": [
-        "https://shrajhi.com.sa/lessons/category/541"
-      ]
-    },
-    {
-      "slug": "rajihi-sharh-usul-al-aqaid-ad-diniyyah-durus",
-      "title": "شرح كتاب أصول العقائد الدينية (الدروس)",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "source": [
-        "https://shrajhi.com.sa/lessons/category/55"
-      ]
-    },
-    {
-      "slug": "rajihi-sharh-usul-as-sunnah-lil-imam-ahmad-durus",
-      "title": "شرح كتاب أصول السنة للإمام أحمد (الدروس)",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "source": [
-        "https://shrajhi.com.sa/lessons/category/41"
-      ]
-    },
-    {
-      "slug": "rajihi-sharh-usul-as-sunnah-lil-humaydi-durus",
-      "title": "شرح كتاب أصول السنة للحميدي (الدروس)",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "source": [
-        "https://shrajhi.com.sa/lessons/category/29"
-      ]
-    },
-    {
-      "slug": "rajihi-sharh-nawat-al-iman-durus",
-      "title": "شرح كتاب نواة الإيمان (الدروس)",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "source": [
-        "https://shrajhi.com.sa/lessons/category/36"
+        "https://shrajhi.com.sa/lessons/category/735"
       ]
     }
   ]
