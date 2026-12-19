@@ -13608,6 +13608,16 @@
       ]
     },
     {
+      "slug": "rajihi-sharh-tariq-al-hijratayn",
+      "title": "شرح كتاب طريق الهجرتين وباب السعادتين لابن القيم",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/712"
+      ]
+    },
+    {
       "slug": "rajihi-sharh-miftah-dar-as-salam",
       "title": "شرح كتاب مفتاح دار السلام",
       "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
@@ -13746,6 +13756,16 @@
       "harakat": false,
       "source": [
         "https://shrajhi.com.sa/lessons/category/205"
+      ]
+    },
+    {
+      "slug": "rajihi-sharh-ar-rasail-ash-shakhsiyyah-ibn-abd-al-wahhab",
+      "title": "شرح الرسائل الشخصية للإمام محمد بن عبد الوهاب",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/535"
       ]
     },
     {
@@ -13892,6 +13912,26 @@
       "harakat": false,
       "source": [
         "https://shrajhi.com.sa/lessons/category/589"
+      ]
+    },
+    {
+      "slug": "rajihi-sharh-fath-al-majid",
+      "title": "شرح كتاب فتح المجيد في شرح كتاب التوحيد",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/231"
+      ]
+    },
+    {
+      "slug": "rajihi-sharh-qurrat-uyun-al-muwahhidin",
+      "title": "شرح كتاب قرة عيون الموحدين",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/329"
       ]
     },
     {
