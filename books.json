@@ -13171,6 +13171,16 @@
       "pdf": "rajihi-sharh-sarih-as-sunnah-at-tabari.pdf"
     },
     {
+      "slug": "rajihi-sharh-kitab-at-tawhid-ibn-khuzaymah",
+      "title": "شرح كتاب التوحيد لابن خزيمة",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/618"
+      ]
+    },
+    {
       "slug": "rajihi-sharh-al-haiyyah-ibn-abi-dawud",
       "title": "شرح الحائية منظومة ابن أبي داود",
       "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
@@ -13452,6 +13462,16 @@
       ]
     },
     {
+      "slug": "rajihi-sharh-ar-risalah-al-madaniyyah-ibn-taymiyyah",
+      "title": "شرح الرسالة المدنية لشيخ الإسلام ابن تيمية",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/48"
+      ]
+    },
+    {
       "slug": "rajihi-sharh-al-aqidah-al-wasitiyyah",
       "title": "شرح العقيدة الواسطية لشيخ الإسلام ابن تيمية",
       "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
@@ -13528,6 +13548,26 @@
       ]
     },
     {
+      "slug": "rajihi-sharh-al-iman-al-awsat-ibn-taymiyyah",
+      "title": "شرح كتاب الإيمان الأوسط لشيخ الإسلام ابن تيمية",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/236"
+      ]
+    },
+    {
+      "slug": "rajihi-sharh-al-iman-al-kabir-ibn-taymiyyah",
+      "title": "شرح كتاب الإيمان الكبير لشيخ الإسلام ابن تيمية",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/235"
+      ]
+    },
+    {
       "slug": "rajihi-sharh-al-furqan-bayna-awliya-ar-rahman",
       "title": "شرح كتاب الفرقان بين أولياء الرحمن وأولياء الشيطان",
       "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
@@ -13575,6 +13615,16 @@
       "harakat": false,
       "source": [
         "https://shrajhi.com.sa/lessons/category/23"
+      ]
+    },
+    {
+      "slug": "rajihi-sharh-mukhtasar-as-sawaiq-al-mursalah",
+      "title": "شرح مختصر الصواعق المرسلة لابن القيم",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/603"
       ]
     },
     {
