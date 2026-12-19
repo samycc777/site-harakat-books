@@ -129,7 +129,7 @@ THEME_INIT = (
     'try{var dm=location.search.match(/[?&]dev=(1|0)\\b/);'
     'if(dm){if(dm[1]==="1")l.setItem("dev","1");else l.removeItem("dev");var u=new URLSearchParams(location.search);u.delete("dev");var qs=u.toString();history.replaceState(null,"",location.pathname+(qs?"?"+qs:"")+location.hash)}'
     'if(l.getItem("dev")==="1")r.dataset.dev="1"}catch(e){}'
-    'var F={amiri:1,zar:1,uthman:1,kitab:1,scheherazade:1};try{'
+    'var F={amiri:1,zar:1,uthman:1,kitab:1,scheherazade:1,sfarabic:1};try{'
     'var fs=parseFloat(l.getItem("fs"));if(fs>=.8&&fs<=2.25)r.style.setProperty("--fs",String(fs));'
     'var uf=parseFloat(l.getItem("uifs"));if(uf>=.8&&uf<=1.6)r.style.setProperty("--uifs",String(uf));'
     'var sf=l.getItem("font");if(sf&&F[sf])r.dataset.font=sf}catch(e){}'

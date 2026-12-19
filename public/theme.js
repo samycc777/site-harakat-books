@@ -24,7 +24,7 @@
     if (localStorage.getItem('dev') === '1') root.dataset.dev = '1';
   } catch (e) {}
   // Saved reading font scale (reader.js), site-wide font scale (#fsize), and reading font: applied before paint so there is no layout jump.
-  var FONTS = { amiri: 1, zar: 1, uthman: 1, kitab: 1, scheherazade: 1 };
+  var FONTS = { amiri: 1, zar: 1, uthman: 1, kitab: 1, scheherazade: 1, sfarabic: 1 };
   try {
     var fs = parseFloat(localStorage.getItem('fs'));
     if (fs >= 0.8 && fs <= 2.25) root.style.setProperty('--fs', String(fs));
@@ -127,7 +127,8 @@
         ['zar', 'طِرَازُ لُوتُس (زَرّ)', 'طَبَعَاتُ الْكُتُبِ الْعِلْمِيَّةِ', 'font_zar', 'font_zar_sub'],
         ['uthman', 'نَسْخُ عُثْمَانَ طَهَ', 'مَجْمَعُ الْمَلِكِ فَهْدٍ', 'font_uthman', 'font_uthman_sub'],
         ['kitab', 'خَطُّ كِتَاب', 'نَسْخُ الْكُتُبِ الشَّرْعِيَّةِ', 'font_kitab', 'font_kitab_sub'],
-        ['scheherazade', 'النَّسْخُ التَّقْلِيدِيُّ', 'طِرَازُ شَهْرَزَادَ التُّرَاثِيُّ', 'font_scheherazade', 'font_scheherazade_sub']
+        ['scheherazade', 'النَّسْخُ التَّقْلِيدِيُّ', 'طِرَازُ شَهْرَزَادَ التُّرَاثِيُّ', 'font_scheherazade', 'font_scheherazade_sub'],
+        ['sfarabic', 'خَطُّ SF Arabic', 'عَصْرِيٌّ عَلَى أَجْهِزَةِ Apple', 'font_sfarabic', 'font_sfarabic_sub']
       ];
       var SAMPLE = 'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ';
       var curFont = function () { return root.dataset.font || 'lotus'; };

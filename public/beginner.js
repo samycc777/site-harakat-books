@@ -329,7 +329,7 @@
       en: ['Reading settings','Font','Text size','Line spacing','Compact','Normal','Wide','Theme','Light','Dark','Vowels','Full','Partial','Endings','Hidden','Done','Tap a word to reveal its full vowels.','Hide final vowels and keep shadda','Show only final marks','Only marks present in the book are shown.'],
       fr: ['Réglages de lecture','Police','Taille du texte','Interligne','Serré','Normal','Large','Thème','Clair','Sombre','Vocalisation','Totale','Partielle','Finales','Masquée','Terminé','Touchez un mot pour révéler ses voyelles.','Masquer les voyelles finales en gardant la chadda','Afficher les signes finaux uniquement','Seuls les signes présents dans le livre sont affichés.']
     };
-    var fonts = ['lotus','amiri','zar','uthman','kitab','scheherazade'];
+    var fonts = ['lotus','amiri','zar','uthman','kitab','scheherazade','sfarabic'];
     var spacing = ['compact','normal','wide'];
     var modes = ['full','partial','endings','hidden'];
     var line = 'normal';
