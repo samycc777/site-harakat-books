@@ -13418,6 +13418,42 @@
         "https://shrajhi.com.sa/books/103/"
       ],
       "pdf": "rajihi-taysir-dhi-al-inam-umdat-al-ahkam-2.pdf"
+    },
+    {
+      "slug": "rajihi-hall-al-uqdah-1",
+      "title": "حل العقدة في شرح العمدة لابن قدامة المقدسي (الجزء الأول)",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "pdf_inline": true,
+      "source": [
+        "https://shrajhi.com.sa/books/127/"
+      ],
+      "pdf": "rajihi-hall-al-uqdah-1.pdf"
+    },
+    {
+      "slug": "rajihi-hall-al-uqdah-2",
+      "title": "حل العقدة في شرح العمدة لابن قدامة المقدسي (الجزء الثاني)",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "pdf_inline": true,
+      "source": [
+        "https://shrajhi.com.sa/books/128/"
+      ],
+      "pdf": "rajihi-hall-al-uqdah-2.pdf"
+    },
+    {
+      "slug": "rajihi-hall-al-uqdah-3",
+      "title": "حل العقدة في شرح العمدة لابن قدامة المقدسي (الجزء الثالث)",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "pdf_inline": true,
+      "source": [
+        "https://shrajhi.com.sa/books/129/"
+      ],
+      "pdf": "rajihi-hall-al-uqdah-3.pdf"
     }
   ]
 }
