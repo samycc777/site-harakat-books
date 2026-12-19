@@ -493,7 +493,9 @@ if (location.hash) addEventListener('load', () => {
 
 HOME_SEARCH = """<script>
 (function () {
-  const norm = t => t.replace(/[\\u064B-\\u065F\\u0670\\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').toLowerCase();
+  const norm = t => t.replace(/[\\u064B-\\u065F\\u0670\\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').toLowerCase()
+    .replace(/[^a-z0-9\\u0621-\\u063a\\u0641-\\u064a\\u0660-\\u0669]+/g, ' ')
+    .replace(/الاربعون/g, 'الاربعين').replace(/عبد +ال/g, 'عبدال').trim();
   const arDig = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
   const arN = n => '(' + arDig(n) + ')';
   const count = (el, n) => { const s = el && el.querySelector(':scope > span'); if (s) s.textContent = arN(n); };
@@ -509,8 +511,8 @@ HOME_SEARCH = """<script>
   const decorators = [];
   let savedOnly = false, savedSet = null;
   const q = document.getElementById('q'), clr = document.getElementById('q-clear'), hb = [...document.querySelectorAll('.harakat button')];
-  let hv = 'all';
-  try { if (hb.length) hv = localStorage.getItem('harakat') || 'all'; } catch (e) {}
+  let preference = null, hv = '1';
+  try { preference = localStorage.getItem('harakat'); } catch (e) {}
 
   let curWords = [], curSearching = false, curSig = '';
   const okSlug = slug => {
@@ -551,6 +553,12 @@ HOME_SEARCH = """<script>
     const meta = document.createElement('span');
     meta.className = 'meta';
     const parts = [];
+    const status = document.createElement('span');
+    status.className = 'vowel-status';
+    const lang = document.documentElement.lang;
+    const labels = {ar:['مشكول','غير مشكول'], en:['Vowelled','Unvowelled'], fr:['Vocalisé','Non vocalisé']};
+    status.textContent = (labels[lang] || labels.ar)[nh ? 1 : 0];
+    parts.push(status);
     if (opts && opts.who && AUTHORS[aIdx]) parts.push(document.createTextNode(AUTHORS[aIdx]));
     if (pages) parts.push(document.createTextNode(arDig(pages) + '\\u00A0صفحة'));
     if (urls && urls.length) {
@@ -670,6 +678,12 @@ HOME_SEARCH = """<script>
     const raw = q.value;
     curWords = norm(raw).split(/\\s+/).filter(Boolean);
     curSearching = curWords.length > 0;
+    const hint = {ar:'ابحث عن كتاب أو مؤلف أو موضوع', en:'Search by book, author or subject', fr:'Rechercher un livre, un auteur ou un sujet'};
+    q.placeholder = hint[document.documentElement.lang] || hint.ar;
+    q.setAttribute('aria-label', q.placeholder);
+    hv = preference || (curSearching || savedOnly ? 'all' : '1');
+    document.getElementById('picks').hidden = curSearching || savedOnly || hv === '0';
+    document.getElementById('overview').hidden = curSearching || savedOnly;
     if (clr) clr.hidden = !raw;
     const sciMode = document.documentElement.dataset.view === 'science';
     curSig = (sciMode ? 's' : 'a') + '|' + hv + '|' + (savedOnly ? '1' : '0') + '|' + curWords.join(' ');
@@ -681,7 +695,7 @@ HOME_SEARCH = """<script>
       let n = 0;
       for (const li of sec.querySelectorAll('li.book')) {
         const slug = li.dataset.slug || (li.querySelector('.info .book-title a, .info h3 a')?.getAttribute('href') || '').replace(/^\\.\\.\\//, '').replace(/^\\/|\\/$/g, '');
-        const show = slug && BOOKS[slug] ? okSlug(slug) : ((!savedOnly || li.dataset.offlineSaved === '1') && (hv === 'all' || (hv === '1') !== li.classList.contains('nh')) && (!curSearching || curWords.every(w => rtx(li).includes(w))));
+        const show = slug && BOOKS[slug] ? (sec.id === 'reading' && !preference && !curSearching && !savedOnly || okSlug(slug)) : ((!savedOnly || li.dataset.offlineSaved === '1') && (hv === 'all' || (hv === '1') !== li.classList.contains('nh')) && (!curSearching || curWords.every(w => rtx(li).includes(w))));
         li.hidden = !show;
         if (show) n++;
       }
@@ -770,8 +784,8 @@ HOME_SEARCH = """<script>
     }
   });
   for (const b of hb) b.addEventListener('click', () => {
-    hv = b.dataset.h;
-    try { if (hv === 'all') localStorage.removeItem('harakat'); else localStorage.setItem('harakat', hv); } catch (e) {}
+    preference = b.dataset.h;
+    try { localStorage.setItem('harakat', preference); } catch (e) {}
     apply();
   });
   document.addEventListener('km:view', () => apply());
@@ -821,9 +835,15 @@ HOME_SEARCH = """<script>
     AV_LIST = HD.av.map(x => [x[0], x[1].map(g => [g[0], g[1].map(idx => SLUGS[idx])])]);
     SV_LIST = HD.sv.map(x => [x[0], x[1].map(g => [g[0], g[1].map(idx => SLUGS[idx])])]);
     for (let i = 0; i < AV_LIST.length; i++) AV_MAP.set(AV_LIST[i][0], AV_LIST[i][1]);
-    for (let i = 0; i < SV_LIST.length; i++) SV_MAP.set(SV_LIST[i][0], SV_LIST[i][1]);
+    for (const [id, groups] of SV_LIST) {
+      SV_MAP.set(id, groups);
+      const subject = norm(document.getElementById(id)?.querySelector('h2')?.textContent || '');
+      for (const [, slugs] of groups) for (const slug of slugs) NORM[slug] += ' ' + subject;
+    }
     ready = true;
-    apply();
+    // Deferred account.js may have looked up reading history before the catalog arrived.
+    if (window.KM?.render) window.KM.render();
+    else apply();
     while (pendingEnsure.length) {
       const s = document.getElementById(pendingEnsure.shift());
       if (s) renderSection(s);
@@ -1194,24 +1214,52 @@ HOME_LD = {
         'query-input': 'required name=search_term_string',
     },
 }
+PICKS = ('ibn-taymiyyah-al-aqidah-al-wasitiyyah', 'ibn-uthaymeen-usul-fit-tafsir', 'albani-sahih-al-adab-al-mufrad')
+PICK_LINKS = ''.join(
+    f'<a href="{slug}/" dir="rtl"><strong>{esc(HOME_BOOKS[slug][0].split(":")[0])}</strong>'
+    f'<small>{esc(HOME_AUTHORS[HOME_BOOKS[slug][1]])}</small></a>'
+    for slug in PICKS if slug in HOME_BOOKS and not HOME_BOOKS[slug][4]
+)
+HOME_STYLE = """<style>
+#overview{display:flex;flex-wrap:wrap;gap:.2rem 1rem;justify-content:space-between;align-items:center;margin:.6rem 0;color:var(--muted);font-size:1.05rem}
+#overview[hidden],#picks[hidden]{display:none}
+#overview b,#picks strong,.vowel-status{color:var(--accent)}
+#picks{margin:1rem 0}
+#picks>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin-top:.35rem}
+#picks a{display:flex;flex-direction:column;justify-content:center;text-decoration:none;background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--accent);border-radius:7px;padding:.8rem 1rem;line-height:1.65}
+#picks a:hover{border-color:var(--accent)}
+#picks small,.nh .vowel-status{color:var(--muted)}
+@media(max-width:680px){
+ #overview{justify-content:center;line-height:1.5;font-size:1rem}
+ #picks>div{grid-template-columns:1fr;gap:.4rem}
+ #picks a{padding:.4rem .75rem;font-size:1.1rem}
+}
+</style>"""
 HOME_FOOTER = (
     '  <footer class="site-footer">\n'
     '    <p class="sf-note" data-i18n="footer_note">كُتُبٌ مَشْكُولَةٌ — مَكْتَبَةٌ مَجَّانِيَّةٌ لِكُتُبِ السَّلَفِ الصَّالِحِ وَعُلَمَاءِ أَهْلِ السُّنَّةِ بِالشَّكْلِ الْكَامِلِ</p>\n'
-    f'    <p class="sf-meta"><span class="sf-counts" data-books="{len(data["books"])}" data-authors="{len(CAT_AUTHORS)}">{ar(len(data["books"]))} كِتَابًا · {ar(len(CAT_AUTHORS))} مُؤَلِّفًا</span>'
-    ' · <a href="#top" class="sf-top" data-i18n="to_top">أعلى الصفحة</a></p>\n'
+    '    <p class="sf-meta"><a href="#top" class="sf-top" data-i18n="to_top">أعلى الصفحة</a></p>\n'
     '  </footer>\n'
 )
 page = head(NAME, '', '', HOME_META_DESC, HOME_LD,
-            og_title='كُتُبٌ مَشْكُولَةٌ', og_desc=HOME_OG_DESC, extra_head=HOME_DATA_PRELOAD) + f'''<body>
+            og_title='كُتُبٌ مَشْكُولَةٌ', og_desc=HOME_OG_DESC, extra_head=HOME_DATA_PRELOAD + HOME_STYLE) + f'''<body>
 <main class="home-page">
   <header class="hero" id="top">
   {THEME_BTN}
   <h1>كتب مشكولة</h1>
   {START_LINK}
   </header>
+  <div id="overview">
+    <b><span class="lang-ar">مكتبة مجانية للقراءة والتحميل</span><span class="lang-en" hidden>Read and download for free</span><span class="lang-fr" hidden>Lecture et téléchargement gratuits</span></b>
+    <span class="sf-counts" data-books="{len(data["books"])}" data-authors="{len(CAT_AUTHORS)}">{ar(len(data["books"]))} كِتَابًا · {ar(len(CAT_AUTHORS))} مُؤَلِّفًا</span>
+  </div>
   <div class="controls">{VIEWS}{FILTER}</div>
   {BAR}
-{RECENTS_HTML}  <nav class="authors">{''.join(nav)}</nav>
+{RECENTS_HTML}  <aside id="picks">
+    <b><span class="lang-ar">مختارات مشكولة</span><span class="lang-en" hidden>Vowelled selections</span><span class="lang-fr" hidden>Livres vocalisés à découvrir</span></b>
+    <div>{PICK_LINKS}</div>
+  </aside>
+  <nav class="authors">{''.join(nav)}</nav>
 {chr(10).join(sections)}
   <p id="none" hidden>لا توجد نتائج</p>
 {HOME_FOOTER}</main>
