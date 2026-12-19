@@ -1,183 +1,184 @@
 {
- "_": "Sections inside an author's list (Zaid's order): each book listed here shows under its group's heading instead of «كتب»/«مقالات»/«فتاوى وفوائد». \"first\": true = shown before them, at the top of the list (\"title\": \"\" = no heading).",
- "groups": [
-  {
-   "key": "rabee-first",
-   "author": "الشيخ ربيع بن هادي المدخلي",
-   "title": "",
-   "first": true,
-   "books": [
-    "rabee-ilm-al-kitab-was-sunnah",
-    "rabee-al-kitab-was-sunnah-fit-talim",
-    "rabee-makanat-ar-rasul-wa-huququhu",
-    "rabee-makanat-as-sahabah-fil-islam",
-    "rabee-makanat-as-sahabah-fil-quran-was-sunnah-1",
-    "rabee-makanat-as-sahabah-fil-quran-was-sunnah-2",
-    "rabee-makanat-ahl-al-hadith",
-    "rabee-makanat-as-sunnah-wat-tahdhir-min-al-ghuluw",
-    "rabee-makanat-as-salah",
-    "rabee-al-istiqamah-wa-atharuha",
-    "rabee-at-taqwa-wa-atharuha",
-    "rabee-al-masiyah-wa-atharuha",
-    "rabee-al-kadhib-wa-atharuhu"
-   ]
-  },
-  {
-   "key": "qutb",
-   "author": "الشيخ ربيع بن هادي المدخلي",
-   "title": "الرد على سيد قطب",
-   "books": [
-    "rabee-dalalat-sayyid-qutb",
-    "rabee-adwa-islamiyyah-ala-aqidat-sayyid-qutb",
-    "rabee-mataain-sayyid-qutb",
-    "rabee-al-hadd-al-fasil",
-    "rabee-al-awasim-mimma-fi-kutub-sayyid-qutb",
-    "rabee-nazarat-fi-at-taswir-al-fanni",
-    "rabee-nazrat-sayyid-qutb-ilas-sahabah",
-    "rabee-at-tawdih-lima-fi-khitab-muhammad-qutb",
-    "rabee-min-usul-sayyid-qutb-al-batilah",
-    "rabee-takid-maqal-atwar-sayyid-qutb"
-   ]
-  },
-  {
-   "key": "abul-hasan",
-   "author": "الشيخ ربيع بن هادي المدخلي",
-   "title": "الرد على أبي الحسن المأربي",
-   "books": [
-    "rabee-abul-hasan-yudafi-an-al-ikhwan",
-    "rabee-at-tankil-bima-fi-lijaj-abil-hasan",
-    "rabee-at-tathabbut-fish-shariah",
-    "rabee-baraat-ash-shariah-min-dalalat-abil-hasan",
-    "rabee-iaanat-abil-hasan",
-    "rabee-ibtal-mazaim-abil-hasan",
-    "rabee-intiqad-as-siraj-al-wahhaj",
-    "rabee-mawqif-abil-hasan-min-akhbar-al-ahad",
-    "rabee-tanbih-abil-hasan-ilal-qawl",
-    "rabee-tanbih-al-maghrur-abul-hasan",
-    "rabee-ala-ma-yadullu-al-ittifaq",
-    "rabee-talawwun-abil-hasan",
-    "rabee-qaidat-nusahhih-wa-la-nahdim",
-    "rabee-abul-hasan-yunafih-an-ahl-al-ahwa",
-    "rabee-marahil-fitnat-abil-hasan",
-    "rabee-jinayat-abil-hasan",
-    "rabee-marahil-abil-hasan-al-ghuthaiyyah",
-    "rabee-idanat-abil-hasan",
-    "rabee-niqmat-abil-hasan",
-    "rabee-haqiqat-al-manhaj-al-wasi"
-   ]
-  },
-  {
-   "key": "halabi",
-   "author": "الشيخ ربيع بن هادي المدخلي",
-   "title": "الرد على علي الحلبي",
-   "books": [
-    "rabee-al-halabi-manhaj-al-jibal",
-    "rabee-al-halabi-shahadat-az-zur",
-    "rabee-al-halabi-usul-al-jahmiyyah",
-    "rabee-al-halabi-usul-dud-manhaj-as-salaf",
-    "rabee-al-halabi-yudammir-nafsah",
-    "rabee-jinayat-al-halabi-alal-bukhari"
-   ]
-  },
-  {
-   "key": "falih",
-   "author": "الشيخ ربيع بن هادي المدخلي",
-   "title": "الرد على فالح الحربي",
-   "books": [
-    "rabee-an-nahj-ath-thabit-ar-rashid",
-    "rabee-asilah-ila-falih",
-    "rabee-munaqashat-falih-fit-taqlid",
-    "rabee-usul-falih-al-khatirah",
-    "rabee-asilah-wa-ajwibah-ala-mushkilat-falih",
-    "rabee-nasihah-ukhawiyyah-ila-falih"
-   ]
-  },
-  {
-   "key": "haddadiyyah",
-   "author": "الشيخ ربيع بن هادي المدخلي",
-   "title": "الرد على الحدادية",
-   "books": [
-    "rabee-haddadiyyun-takfiriyyun",
-    "rabee-ahadith-ash-shafaah-wal-haddadiyyah",
-    "rabee-al-haddadiyyah-al-athar-al-wahiyah",
-    "rabee-al-manhaj-al-haddadi-al-ahadith-al-wahiyah",
-    "rabee-imad-farraj",
-    "rabee-madamin-al-maqalat-al-athariyyah",
-    "rabee-radd-abdallah-sawwan",
-    "rabee-manhaj-al-haddadiyyah",
-    "rabee-khuturat-al-haddadiyyah-al-jadidah",
-    "rabee-tan-al-haddad-fi-ulama-as-sunnah",
-    "rabee-kalimah-fit-tawhid-ummatan-wasatan"
-   ]
-  },
-  {
-   "key": "malibari",
-   "author": "الشيخ ربيع بن هادي المدخلي",
-   "title": "الرد على المليباري",
-   "books": [
-    "rabee-at-tankil-ala-al-malibari",
-    "rabee-aqidat-al-malibari",
-    "rabee-al-malibari-yahdim-misran"
-   ]
-  },
-  {
-   "key": "juhani",
-   "author": "الشيخ ربيع بن هادي المدخلي",
-   "title": "الرد على عبد الحميد الجهني",
-   "books": [
-    "rabee-al-juhani-ahadith-ash-shafaah",
-    "rabee-dahd-abatil-al-juhani",
-    "rabee-radd-ala-maqal-al-juhani"
-   ]
-  },
-  {
-   "key": "arur",
-   "author": "الشيخ ربيع بن هادي المدخلي",
-   "title": "الرد على عدنان عرعور",
-   "books": [
-    "rabee-al-arur-wahdat-al-adyan",
-    "rabee-daf-baghy-adnan",
-    "rabee-inqidad-ash-shuhub"
-   ]
-  },
-  {
-   "key": "shariah",
-   "author": "الشيخ ربيع بن هادي المدخلي",
-   "title": "التعليق على كتاب الشريعة للإمام الآجري",
-   "books": [
-    "rabee-taliq-ash-shariah-al-iman",
-    "rabee-taliq-ash-shariah-al-khawarij"
-   ]
-  },
-  {
-   "key": "rajihi-first",
-   "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-   "title": "",
-   "first": true,
-   "books": [
-    "rajihi-sharh-usul-as-sunnah-al-humaydi",
-    "rajihi-sharh-usul-as-sunnah-imam-ahmad",
-    "rajihi-sharh-sarih-as-sunnah-at-tabari",
-    "rajihi-awn-al-qari-sharh-as-sunnah-barbahari",
-    "rajihi-al-ianah-ala-taqrib-ash-sharh-wal-ibanah-1",
-    "rajihi-al-ianah-ala-taqrib-ash-sharh-wal-ibanah-2",
-    "rajihi-al-hadi-al-hathith-aqidat-as-salaf",
-    "rajihi-al-irshad-bi-sharh-al-iqtisad",
-    "rajihi-sharh-al-lumah-fi-al-ajwibah-as-sabah",
-    "rajihi-sharh-risalat-al-ubudiyyah",
-    "rajihi-sharh-al-aqidah-al-wasitiyyah",
-    "rajihi-at-taliqat-ala-al-qaidah-al-marrakushiyyah",
-    "rajihi-an-nafahat-al-miskiyyah-al-hamawiyyah",
-    "rajihi-at-taliq-ala-masail-aqadiyyah-ibn-taymiyyah",
-    "rajihi-fath-ar-rabb-al-hamid-tajrid-at-tawhid",
-    "rajihi-sharh-al-qawaid-al-arba",
-    "rajihi-sharh-risalat-ahl-al-qasim",
-    "rajihi-sharh-al-usul-ath-thalathah",
-    "rajihi-at-tandid-bi-sharh-kitab-at-tawhid",
-    "rajihi-sharh-shurut-as-salah",
-    "rajihi-al-bayan-li-risalat-nawat-al-iman",
-    "rajihi-al-ibhaj-sharh-mansak-al-hajj"
-   ]
-  }
- ]
+  "_": "Sections inside an author's list (Zaid's order): each book listed here shows under its group's heading instead of «كتب»/«مقالات»/«فتاوى وفوائد». \"first\": true = shown before them, at the top of the list (\"title\": \"\" = no heading).",
+  "groups": [
+    {
+      "key": "rabee-first",
+      "author": "الشيخ ربيع بن هادي المدخلي",
+      "title": "",
+      "first": true,
+      "books": [
+        "rabee-ilm-al-kitab-was-sunnah",
+        "rabee-al-kitab-was-sunnah-fit-talim",
+        "rabee-makanat-ar-rasul-wa-huququhu",
+        "rabee-makanat-as-sahabah-fil-islam",
+        "rabee-makanat-as-sahabah-fil-quran-was-sunnah-1",
+        "rabee-makanat-as-sahabah-fil-quran-was-sunnah-2",
+        "rabee-makanat-ahl-al-hadith",
+        "rabee-makanat-as-sunnah-wat-tahdhir-min-al-ghuluw",
+        "rabee-makanat-as-salah",
+        "rabee-al-istiqamah-wa-atharuha",
+        "rabee-at-taqwa-wa-atharuha",
+        "rabee-al-masiyah-wa-atharuha",
+        "rabee-al-kadhib-wa-atharuhu"
+      ]
+    },
+    {
+      "key": "qutb",
+      "author": "الشيخ ربيع بن هادي المدخلي",
+      "title": "الرد على سيد قطب",
+      "books": [
+        "rabee-dalalat-sayyid-qutb",
+        "rabee-adwa-islamiyyah-ala-aqidat-sayyid-qutb",
+        "rabee-mataain-sayyid-qutb",
+        "rabee-al-hadd-al-fasil",
+        "rabee-al-awasim-mimma-fi-kutub-sayyid-qutb",
+        "rabee-nazarat-fi-at-taswir-al-fanni",
+        "rabee-nazrat-sayyid-qutb-ilas-sahabah",
+        "rabee-at-tawdih-lima-fi-khitab-muhammad-qutb",
+        "rabee-min-usul-sayyid-qutb-al-batilah",
+        "rabee-takid-maqal-atwar-sayyid-qutb"
+      ]
+    },
+    {
+      "key": "abul-hasan",
+      "author": "الشيخ ربيع بن هادي المدخلي",
+      "title": "الرد على أبي الحسن المأربي",
+      "books": [
+        "rabee-abul-hasan-yudafi-an-al-ikhwan",
+        "rabee-at-tankil-bima-fi-lijaj-abil-hasan",
+        "rabee-at-tathabbut-fish-shariah",
+        "rabee-baraat-ash-shariah-min-dalalat-abil-hasan",
+        "rabee-iaanat-abil-hasan",
+        "rabee-ibtal-mazaim-abil-hasan",
+        "rabee-intiqad-as-siraj-al-wahhaj",
+        "rabee-mawqif-abil-hasan-min-akhbar-al-ahad",
+        "rabee-tanbih-abil-hasan-ilal-qawl",
+        "rabee-tanbih-al-maghrur-abul-hasan",
+        "rabee-ala-ma-yadullu-al-ittifaq",
+        "rabee-talawwun-abil-hasan",
+        "rabee-qaidat-nusahhih-wa-la-nahdim",
+        "rabee-abul-hasan-yunafih-an-ahl-al-ahwa",
+        "rabee-marahil-fitnat-abil-hasan",
+        "rabee-jinayat-abil-hasan",
+        "rabee-marahil-abil-hasan-al-ghuthaiyyah",
+        "rabee-idanat-abil-hasan",
+        "rabee-niqmat-abil-hasan",
+        "rabee-haqiqat-al-manhaj-al-wasi"
+      ]
+    },
+    {
+      "key": "halabi",
+      "author": "الشيخ ربيع بن هادي المدخلي",
+      "title": "الرد على علي الحلبي",
+      "books": [
+        "rabee-al-halabi-manhaj-al-jibal",
+        "rabee-al-halabi-shahadat-az-zur",
+        "rabee-al-halabi-usul-al-jahmiyyah",
+        "rabee-al-halabi-usul-dud-manhaj-as-salaf",
+        "rabee-al-halabi-yudammir-nafsah",
+        "rabee-jinayat-al-halabi-alal-bukhari"
+      ]
+    },
+    {
+      "key": "falih",
+      "author": "الشيخ ربيع بن هادي المدخلي",
+      "title": "الرد على فالح الحربي",
+      "books": [
+        "rabee-an-nahj-ath-thabit-ar-rashid",
+        "rabee-asilah-ila-falih",
+        "rabee-munaqashat-falih-fit-taqlid",
+        "rabee-usul-falih-al-khatirah",
+        "rabee-asilah-wa-ajwibah-ala-mushkilat-falih",
+        "rabee-nasihah-ukhawiyyah-ila-falih"
+      ]
+    },
+    {
+      "key": "haddadiyyah",
+      "author": "الشيخ ربيع بن هادي المدخلي",
+      "title": "الرد على الحدادية",
+      "books": [
+        "rabee-haddadiyyun-takfiriyyun",
+        "rabee-ahadith-ash-shafaah-wal-haddadiyyah",
+        "rabee-al-haddadiyyah-al-athar-al-wahiyah",
+        "rabee-al-manhaj-al-haddadi-al-ahadith-al-wahiyah",
+        "rabee-imad-farraj",
+        "rabee-madamin-al-maqalat-al-athariyyah",
+        "rabee-radd-abdallah-sawwan",
+        "rabee-manhaj-al-haddadiyyah",
+        "rabee-khuturat-al-haddadiyyah-al-jadidah",
+        "rabee-tan-al-haddad-fi-ulama-as-sunnah",
+        "rabee-kalimah-fit-tawhid-ummatan-wasatan"
+      ]
+    },
+    {
+      "key": "malibari",
+      "author": "الشيخ ربيع بن هادي المدخلي",
+      "title": "الرد على المليباري",
+      "books": [
+        "rabee-at-tankil-ala-al-malibari",
+        "rabee-aqidat-al-malibari",
+        "rabee-al-malibari-yahdim-misran"
+      ]
+    },
+    {
+      "key": "juhani",
+      "author": "الشيخ ربيع بن هادي المدخلي",
+      "title": "الرد على عبد الحميد الجهني",
+      "books": [
+        "rabee-al-juhani-ahadith-ash-shafaah",
+        "rabee-dahd-abatil-al-juhani",
+        "rabee-radd-ala-maqal-al-juhani"
+      ]
+    },
+    {
+      "key": "arur",
+      "author": "الشيخ ربيع بن هادي المدخلي",
+      "title": "الرد على عدنان عرعور",
+      "books": [
+        "rabee-al-arur-wahdat-al-adyan",
+        "rabee-daf-baghy-adnan",
+        "rabee-inqidad-ash-shuhub"
+      ]
+    },
+    {
+      "key": "shariah",
+      "author": "الشيخ ربيع بن هادي المدخلي",
+      "title": "التعليق على كتاب الشريعة للإمام الآجري",
+      "books": [
+        "rabee-taliq-ash-shariah-al-iman",
+        "rabee-taliq-ash-shariah-al-khawarij"
+      ]
+    },
+    {
+      "key": "rajihi-first",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "title": "",
+      "first": true,
+      "books": [
+        "rajihi-sharh-usul-as-sunnah-al-humaydi",
+        "rajihi-sharh-usul-as-sunnah-imam-ahmad",
+        "rajihi-sharh-sarih-as-sunnah-at-tabari",
+        "rajihi-awn-al-qari-sharh-as-sunnah-barbahari",
+        "rajihi-al-ianah-ala-taqrib-ash-sharh-wal-ibanah-1",
+        "rajihi-al-ianah-ala-taqrib-ash-sharh-wal-ibanah-2",
+        "rajihi-al-hadi-al-hathith-aqidat-as-salaf",
+        "rajihi-al-irshad-bi-sharh-al-iqtisad",
+        "rajihi-sharh-al-lumah-fi-al-ajwibah-as-sabah",
+        "rajihi-sharh-risalat-al-ubudiyyah",
+        "rajihi-sharh-al-aqidah-al-wasitiyyah",
+        "rajihi-at-taliqat-ala-al-qaidah-al-marrakushiyyah",
+        "rajihi-an-nafahat-al-miskiyyah-al-hamawiyyah",
+        "rajihi-sharh-at-tadmuriyyah",
+        "rajihi-at-taliq-ala-masail-aqadiyyah-ibn-taymiyyah",
+        "rajihi-fath-ar-rabb-al-hamid-tajrid-at-tawhid",
+        "rajihi-sharh-al-qawaid-al-arba",
+        "rajihi-sharh-risalat-ahl-al-qasim",
+        "rajihi-sharh-al-usul-ath-thalathah",
+        "rajihi-at-tandid-bi-sharh-kitab-at-tawhid",
+        "rajihi-sharh-shurut-as-salah",
+        "rajihi-al-bayan-li-risalat-nawat-al-iman",
+        "rajihi-al-ibhaj-sharh-mansak-al-hajj"
+      ]
+    }
+  ]
 }
