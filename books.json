@@ -13638,6 +13638,16 @@
       ]
     },
     {
+      "slug": "rajihi-sharh-al-itisam-ash-shatibi",
+      "title": "شرح كتاب الاعتصام للشاطبي",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/706"
+      ]
+    },
+    {
       "slug": "rajihi-fath-ar-rabb-al-hamid-tajrid-at-tawhid",
       "title": "فتح الرب الحميد بشرح تجريد التوحيد المفيد للمقريزي",
       "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
@@ -14009,6 +14019,16 @@
       ]
     },
     {
+      "slug": "rajihi-sharh-fath-ar-rahim-al-malik-al-allam",
+      "title": "شرح كتاب فتح الرحيم الملك العلام في علم العقائد والتوحيد والأخلاق والأحكام",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/791"
+      ]
+    },
+    {
       "slug": "rajihi-sharh-sual-wa-jawab-fi-ahamm-al-muhimmat",
       "title": "شرح سؤال وجواب في أهم المهمات",
       "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
@@ -14029,6 +14049,16 @@
       ]
     },
     {
+      "slug": "rajihi-sharh-al-aqidah-al-wasitiyyah-lil-harras",
+      "title": "شرح كتاب العقيدة الواسطية للهراس",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/476"
+      ]
+    },
+    {
       "slug": "rajihi-sharh-risalat-at-tawhid-ibn-humayd",
       "title": "شرح رسالة التوحيد لعبد الله بن حميد",
       "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
@@ -14036,6 +14066,16 @@
       "harakat": false,
       "source": [
         "https://shrajhi.com.sa/lessons/category/601"
+      ]
+    },
+    {
+      "slug": "rajihi-sharh-at-tanbihat-as-saniyyah",
+      "title": "شرح كتاب التنبيهات السنية على العقيدة الواسطية",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/693"
       ]
     },
     {
@@ -14198,26 +14238,6 @@
       "harakat": false,
       "source": [
         "https://shrajhi.com.sa/lessons/category/735"
-      ]
-    },
-    {
-      "slug": "rajihi-sharh-al-itisam-ash-shatibi",
-      "title": "شرح كتاب الاعتصام للشاطبي",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "source": [
-        "https://shrajhi.com.sa/lessons/category/706"
-      ]
-    },
-    {
-      "slug": "rajihi-sharh-fath-ar-rahim-al-malik-al-allam",
-      "title": "شرح كتاب فتح الرحيم الملك العلام في علم العقائد والتوحيد والأخلاق والأحكام",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "source": [
-        "https://shrajhi.com.sa/lessons/category/791"
       ]
     }
   ]
