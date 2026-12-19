@@ -1,5 +1,5 @@
 // Beginner reading superpowers on book pages (loaded defer after reader.js):
-// 1. Harakat Practice Toggle (hide harakat on prose, tap any word to peek its vowels; Quran ﴿...﴾ always stays vocalized).
+// 1. Reading settings and selective harakat. Preserve source words for tap-to-reveal and skip marked Quran passages.
 // 2. Tap-a-Word Arabic Dictionary & Personal Vocabulary Saver (Almaany AR/EN/FR + Ejtaal/Hans Wehr + Anki TSV export).
 // 3. Selection Mini-Toolbar: Copy Passage Deep-Link (#pN) + Shareable Vocalized Quote Card PNG (canvas, double frame).
 (function () {
@@ -15,7 +15,6 @@
   function lang() { return (window.KM_I18N && window.KM_I18N.lang()) || 'ar'; }
   function stripHarakat(s) { return s.replace(DIAC_G, ''); }
 
-  var hasHarakat = DIAC.test(art.textContent.slice(0, 6000));
   var slug = location.pathname.split('/').filter(Boolean)[0] || '';
   var bookTitle = (document.querySelector('h1') && document.querySelector('h1').textContent.trim()) || '';
   var authorEl = document.querySelector('.actions .meta a.src');
@@ -31,56 +30,66 @@
     if (meta) actions.insertBefore(tools, meta); else actions.appendChild(tools);
   }
 
-  // ---- Word-wrapping helper (runs lazily on first practice or dict activation) ----
-  var wrapped = false;
-  function wrapWords() {
-    if (wrapped) return;
-    wrapped = true;
-    var els = art.querySelectorAll('p, h2, h3, td, th, .tree .node');
-    for (var i = 0; i < els.length; i++) {
-      var el = els[i];
-      if (el.closest('.fn') || el.closest('.ex-ans-panel')) continue;
-      if (el.querySelector('p, h2, h3')) continue;
-      var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-      var nodes = [];
-      while (walker.nextNode()) {
-        var n = walker.currentNode;
-        var p = n.parentNode;
-        if (!p) continue;
-        if (p.closest && p.closest('.quran, .nref, button, input, textarea, .ex-word, .hw')) continue;
-        if (AR_WORD.test(n.nodeValue)) nodes.push(n);
-        AR_WORD.lastIndex = 0;
-      }
-      for (var j = 0; j < nodes.length; j++) {
-        var tn = nodes[j], str = tn.nodeValue, frag = document.createDocumentFragment(), last = 0, m;
-        AR_WORD.lastIndex = 0;
-        while ((m = AR_WORD.exec(str))) {
-          if (m.index > last) frag.appendChild(document.createTextNode(str.slice(last, m.index)));
-          var sp = document.createElement('span');
-          sp.className = 'hw';
-          sp.dataset.v = m[0];
-          sp.dataset.b = stripHarakat(m[0]);
-          sp.textContent = m[0];
-          frag.appendChild(sp);
-          last = m.index + m[0].length;
-        }
-        if (last < str.length) frag.appendChild(document.createTextNode(str.slice(last)));
-        tn.parentNode.replaceChild(frag, tn);
-      }
-    }
+  // Work from the source each time. A final tanwin can precede its supporting alif.
+  var mode = 'full', banner = null, observer;
+  function displayWord(word) {
+    if (mode === 'full') return word;
+    if (mode === 'hidden') return word.replace(/[\u064B-\u0652\u0670]/g, '');
+    var tail = word.match(/(?:[ً-ْٰ]*ً[ً-ْٰ]*[اى]|[ً-ْٰ]+)$/);
+    var split = tail ? tail.index : word.length;
+    if (mode === 'partial') return word.slice(0, split) + word.slice(split).replace(/[ً-ِْ]/g, '');
+    return word.slice(0, split).replace(/[ً-ْٰ]/g, '') + word.slice(split);
   }
 
-  // ---- 1. Harakat Practice Mode (Hide Harakat + Tap-to-Peek) ----
-  var practiceOn = false;
-  var bHarakat = null, banner = null;
-
+  // Only expand nearby blocks into tappable words, even in multi-volume works.
+  function wrapBlock(el) {
+    if (el.closest('.fn,.ex-ans-panel,.quran') || el.querySelector('p,h2,h3')) return;
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
+    while (walker.nextNode()) {
+      var n = walker.currentNode;
+      if (!n.parentElement.closest('.quran,.nref,button,input,textarea,.ex-word,.hw') && DIAC.test(n.data)) nodes.push(n);
+    }
+    nodes.forEach(function (node) {
+      var frag = document.createDocumentFragment(), last = 0;
+      var source = node.data, hasBrackets = source.includes('﴿');
+      source.replace(AR_WORD, function (word, _, i) {
+        if (hasBrackets && source.lastIndexOf('﴿', i) > source.lastIndexOf('﴾', i)) return word;
+        if (!DIAC.test(word)) return word;
+        frag.append(source.slice(last, i));
+        var sp = document.createElement('span');
+        sp.className = 'hw';
+        sp.dataset.v = word;
+        sp.textContent = displayWord(word);
+        frag.append(sp);
+        last = i + word.length;
+        return word;
+      });
+      if (last) {
+        frag.append(source.slice(last));
+        node.replaceWith(frag);
+      }
+    });
+  }
+  function observeBlocks() {
+    if (observer) return;
+    var blocks = art.querySelectorAll('p,h2,h3,td,th,.tree .node');
+    if (!window.IntersectionObserver) { blocks.forEach(wrapBlock); return; }
+    observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting || mode === 'full') return;
+        observer.unobserve(entry.target);
+        wrapBlock(entry.target);
+      });
+    }, {rootMargin:'1000px 0px'});
+    blocks.forEach(function (block) { observer.observe(block); });
+  }
   function updateBanner() {
     if (!banner) return;
     var L = lang();
-    var msg = practiceOn
-      ? (L === 'en' ? 'Practice Mode: harakat hidden — tap any word to peek its vowels.'
-        : L === 'fr' ? 'Mode pratique : harakat masquées — touchez un mot pour révéler ses voyelles.'
-        : 'وَضْعُ التَّدْرِيبِ: التَّشْكِيلُ مَخْفِيٌّ — انْقُرْ عَلَى أَيِّ كَلِمَةٍ لِإِظْهَارِ تَشْكِيلِهَا.')
+    var msg = !dictOn
+      ? (L === 'en' ? 'Tap a word to reveal its full vowels.'
+        : L === 'fr' ? 'Touchez un mot pour révéler ses voyelles.'
+        : 'اضغط على الكلمة لرؤية تشكيلها الكامل.')
       : (L === 'en' ? 'Dictionary Mode: tap any Arabic word to look it up or save it to My Vocab.'
         : L === 'fr' ? 'Mode dictionnaire : touchez un mot arabe pour le chercher ou l’enregistrer.'
         : 'وَضْعُ الْمُعْجَمِ: انْقُرْ عَلَى أَيِّ كَلِمَةٍ لِلْبَحْثِ عَنْ مَعْنَاهَا أَوْ حِفْظِهَا فِي مُفْرَدَاتِكَ.');
@@ -94,30 +103,25 @@
     banner.hidden = true;
     banner.innerHTML = '<span class="m"></span><button type="button" class="x" aria-label="إغلاق">×</button>';
     banner.querySelector('.x').onclick = function () {
-      if (practiceOn) setPractice(false);
-      if (dictOn) setDict(false);
+      if (dictOn) setDict(false); else setMode('full');
     };
     art.parentNode.insertBefore(banner, art);
   }
 
-  function setPractice(on) {
-    if (on && !wrapped) wrapWords();
-    practiceOn = on;
-    if (on && dictOn) setDict(false);
-    art.classList.toggle('practice-on', on);
-    var spans = art.querySelectorAll('span.hw');
-    for (var i = 0; i < spans.length; i++) {
-      var sp = spans[i];
+  function setMode(value) {
+    mode = value;
+    try { localStorage.setItem('reader-vowels',mode); } catch (_) {}
+    if (mode !== 'full') observeBlocks();
+    else if (observer) { observer.disconnect(); observer = null; }
+    art.classList.toggle('practice-on',mode !== 'full');
+    art.querySelectorAll('span.hw').forEach(function (sp) {
       sp.classList.remove('peek');
-      sp.textContent = on ? sp.dataset.b : sp.dataset.v;
-    }
-    if (bHarakat) {
-      bHarakat.setAttribute('aria-pressed', String(on));
-      syncToolLabels();
-    }
+      sp.textContent = displayWord(sp.dataset.v);
+    });
     ensureBanner();
-    banner.hidden = !(practiceOn || dictOn);
+    banner.hidden = mode === 'full' && !dictOn;
     if (!banner.hidden) updateBanner();
+    document.dispatchEvent(new CustomEvent('km:vowels'));
   }
 
   // ---- 2. Tap-a-Word Dictionary & Vocabulary Saver ----
@@ -137,12 +141,11 @@
 
   function setDict(on) {
     dictOn = on;
-    if (on && practiceOn) setPractice(false);
     art.classList.toggle('dict-on', on);
     if (!on) closeDictPop();
     if (bDict) bDict.setAttribute('aria-pressed', String(on));
     ensureBanner();
-    banner.hidden = !(practiceOn || dictOn);
+    banner.hidden = mode === 'full' && !dictOn;
     if (!banner.hidden) updateBanner();
   }
 
@@ -299,12 +302,12 @@
 
   // Click delegation on article words
   art.addEventListener('click', function (e) {
-    if (!practiceOn && !dictOn) return;
+    if (mode === 'full' && !dictOn) return;
     var sp = e.target.closest('span.hw');
-    if (practiceOn) {
+    if (!dictOn) {
       if (!sp || !art.contains(sp)) return;
       var peeked = sp.classList.toggle('peek');
-      sp.textContent = peeked ? sp.dataset.v : sp.dataset.b;
+      sp.textContent = peeked ? sp.dataset.v : displayWord(sp.dataset.v);
     } else if (dictOn) {
       var hit = null;
       if (sp && art.contains(sp)) {
@@ -319,14 +322,176 @@
     }
   });
 
+  function setupReading() {
+    var root = document.documentElement;
+    var text = {
+      ar: ['إعدادات القراءة','الخط','حجم النص','تباعد الأسطر','متقارب','عادي','واسع','المظهر','نهاري','ليلي','التشكيل','كامل','جزئي','الأواخر','مخفي','تم','اضغط على الكلمة لرؤية تشكيلها الكامل.','إخفاء حركات الأواخر مع إبقاء الشدّة','إظهار تشكيل آخر حرف فقط','يعرض التشكيل الموجود في الكتاب فقط.'],
+      en: ['Reading settings','Font','Text size','Line spacing','Compact','Normal','Wide','Theme','Light','Dark','Vowels','Full','Partial','Endings','Hidden','Done','Tap a word to reveal its full vowels.','Hide final vowels and keep shadda','Show only final marks','Only marks present in the book are shown.'],
+      fr: ['Réglages de lecture','Police','Taille du texte','Interligne','Serré','Normal','Large','Thème','Clair','Sombre','Vocalisation','Totale','Partielle','Finales','Masquée','Terminé','Touchez un mot pour révéler ses voyelles.','Masquer les voyelles finales en gardant la chadda','Afficher les signes finaux uniquement','Seuls les signes présents dans le livre sont affichés.']
+    };
+    var fonts = ['lotus','amiri','zar','uthman','kitab','scheherazade'];
+    var spacing = ['compact','normal','wide'];
+    var modes = ['full','partial','endings','hidden'];
+    var line = 'normal';
+    try {
+      var saved = localStorage.getItem('reader-line');
+      if (spacing.includes(saved)) line = saved;
+      saved = localStorage.getItem('reader-vowels');
+      if (modes.includes(saved)) mode = saved;
+    } catch (_) {}
+    function save(key, value) { try { localStorage.setItem(key, value); } catch (_) {} }
+    var style = document.createElement('style');
+    style.textContent = `
+      .top-actions #theme,.top-actions #font,.top-actions #fsize{display:none!important}
+      #reading-options{box-sizing:border-box;width:min(26rem,94vw);max-height:90dvh;overflow:auto;overscroll-behavior:contain;padding:1.15rem;background:var(--bg);color:var(--ink);border:1px solid var(--edge);border-radius:18px;font:1rem/1.55 var(--font);box-shadow:0 16px 80px #0003}
+      #reading-options::backdrop{background:#18151166}
+      #reading-options b{font-size:1.25rem}
+      #reading-options label,#reading-options .caption{display:block;margin:.65rem 0 .25rem;color:var(--muted);font-weight:bold}
+      #reading-options .choices{display:flex;gap:.28rem;align-items:center}
+      #reading-options button,#reading-options select,#reading-options output{flex:1;min-width:0;min-height:42px;font:inherit;text-align:center;color:inherit;padding:.25rem;border:1px solid var(--edge);border-radius:9px;background:var(--card);cursor:pointer}
+      #reading-options select,#reading-options .done{width:100%}
+      #reading-options output{border:0;background:none;cursor:default;min-height:0}
+      #reading-options button[aria-pressed=true],#reading-options .done{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+      #reading-options .done{margin-top:.85rem}
+      #reading-options button:disabled{opacity:.4}
+      #reading-options .sample{font-size:calc(1.1rem * var(--fs,1.5));margin:.5rem 0;text-align:center;color:var(--accent);overflow-wrap:anywhere}
+      #reading-options small{display:block;color:var(--muted);margin-top:.4rem;font-size:.92rem}
+      @media(max-height:740px){
+        #reading-options{padding:.7rem}
+        #reading-options label,#reading-options .caption{margin:.25rem 0 .1rem}
+        #reading-options .sample{margin:0}
+        #reading-options .done{margin-top:.35rem}
+      }
+      @media(max-width:410px){#reading-options .marks{display:grid;grid-template-columns:1fr 1fr}}
+    `;
+    document.head.appendChild(style);
+    var dialog = document.createElement('dialog');
+    dialog.id = 'reading-options';
+    dialog.setAttribute('aria-labelledby','reading-title');
+    dialog.innerHTML = '<b id="reading-title"></b><div class="sample" dir="rtl"></div><label for="reading-font"></label><select id="reading-font"></select>';
+    document.body.appendChild(dialog);
+    var select = dialog.querySelector('select'), sample = dialog.querySelector('.sample');
+    var opener = document.createElement('button');
+    opener.type = 'button';
+    opener.className = 'tool-btn txt';
+    opener.setAttribute('aria-haspopup','dialog');
+    // Move reader.js's existing scale controls so its size limits and scroll anchoring still apply.
+    var inc = tools.children[0], dec = tools.children[1];
+    tools.prepend(opener);
+    var labels = [[opener,0],[dialog.querySelector('b'),0],[dialog.querySelector('label'),1]];
+    function group(index, options, choose) {
+      var title = document.createElement('div'), row = document.createElement('div');
+      title.className = 'caption';
+      title.id = 'reading-label-' + index;
+      labels.push([title,index]);
+      row.className = 'choices';
+      row.setAttribute('role','group');
+      row.setAttribute('aria-labelledby',title.id);
+      dialog.append(title,row);
+      options.forEach(function (value,i) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.value = value;
+        labels.push([btn,index+1+i]);
+        btn.onclick = function () { change(function () { choose(value); }); };
+        row.append(btn);
+      });
+      return row;
+    }
+    var size = group(2,[]), percent = document.createElement('output');
+    size.append(dec,percent,inc);
+    size.addEventListener('click', refresh);
+    var lines = group(3,spacing,function (value) { line = value; save('reader-line',line); });
+    var themes = group(7,['light','dark'],function (value) {
+      if (value !== (root.dataset.theme || 'light')) document.getElementById('theme').click();
+    });
+    var marks = group(10,modes,function (value) { setMode(value); });
+    marks.classList.add('marks');
+    var note = document.createElement('small');
+    var done = document.createElement('button');
+    done.className = 'done';
+    done.onclick = function () { dialog.close(); };
+    dialog.addEventListener('click',function (e) {
+      if (e.target !== dialog) return;
+      var rect = dialog.getBoundingClientRect();
+      if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) dialog.close();
+    });
+    labels.push([done,15]);
+    dialog.append(note,done);
+    function change(fn) {
+      // A modal covers the article, so locate the top paragraph by its position.
+      var blocks = art.children, lo = 0, hi = blocks.length;
+      while (lo < hi) {
+        var mid = (lo + hi) >> 1;
+        if (blocks[mid].getBoundingClientRect().bottom > 0) hi = mid; else lo = mid + 1;
+      }
+      var el = blocks[lo];
+      var box = el && el.getBoundingClientRect();
+      fn(); refresh();
+      if (!box || box.top >= 0 || !box.height) return;
+      function restore() {
+        var r = el.getBoundingClientRect();
+        window.scrollBy({top:r.top - box.top * r.height / box.height,behavior:'instant'});
+      }
+      restore();
+      if (document.fonts) document.fonts.ready.then(restore);
+    }
+    select.onchange = function () {
+      change(function () {
+        if (select.value === 'lotus') delete root.dataset.font;
+        else root.dataset.font = select.value;
+        save('font',select.value);
+        document.dispatchEvent(new CustomEvent('km:font',{detail:select.value}));
+      });
+    };
+    function pressed(row, value) {
+      for (var btn of row.children) btn.setAttribute('aria-pressed',String(btn.dataset.value === value));
+    }
+    function refresh() {
+      var words = text[lang()] || text.ar;
+      var height = line === 'compact' ? '1.75' : line === 'wide' ? '2.55' : '';
+      art.style.lineHeight = height;
+      sample.style.lineHeight = height || '2.1';
+      sample.textContent = 'الْعِلْمُ نُورٌ'.replace(AR_WORD,displayWord);
+      percent.textContent = Math.round((parseFloat(root.style.getPropertyValue('--fs')) || 1.5)*100/1.5) + '%';
+      select.value = root.dataset.font || 'lotus';
+      pressed(lines,line);
+      pressed(themes,root.dataset.theme || 'light');
+      pressed(marks,mode);
+      note.textContent = words[mode === 'partial' ? 17 : mode === 'endings' ? 18 : 19] + (mode === 'full' ? '' : ' · ' + words[16]);
+    }
+    function open() {
+      document.dispatchEvent(new CustomEvent('km:pop',{detail:'reading'}));
+      refresh();
+      dialog.showModal();
+    }
+    opener.onclick = open;
+    var floating = document.createElement('button');
+    floating.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg>';
+    floating.onclick = open;
+    var fab = document.getElementById('fab');
+    if (fab) {
+      fab.prepend(floating);
+      function visibility() { floating.classList.toggle('on',scrollY > innerHeight*.6); }
+      addEventListener('scroll',visibility,{passive:true});
+      visibility();
+    }
+    function translate() {
+      var words = text[lang()] || text.ar;
+      labels.forEach(function (pair) { pair[0].textContent = words[pair[1]]; });
+      floating.setAttribute('aria-label',words[0]);
+      select.replaceChildren();
+      fonts.forEach(function (id) { select.add(new Option(t('font_'+id),id)); });
+      refresh();
+    }
+    document.addEventListener('km:lang',translate);
+    document.addEventListener('km:vowels',refresh);
+    translate();
+    if (mode !== 'full') setMode(mode);
+  }
+
   // Add buttons to .read-tools
   function syncToolLabels() {
-    if (bHarakat) {
-      bHarakat.textContent = practiceOn ? t('harakat_short_off') : t('harakat_short_on');
-      var lbl = practiceOn ? t('harakat_off') : t('harakat_on');
-      bHarakat.title = lbl;
-      bHarakat.setAttribute('aria-label', lbl);
-    }
     if (bDict) {
       bDict.textContent = t('dict_btn');
       bDict.title = t('dict_title');
@@ -336,14 +501,7 @@
   }
 
   if (tools) {
-    if (hasHarakat) {
-      bHarakat = document.createElement('button');
-      bHarakat.type = 'button';
-      bHarakat.className = 'tool-btn txt';
-      bHarakat.setAttribute('aria-pressed', 'false');
-      bHarakat.onclick = function () { setPractice(!practiceOn); };
-      tools.appendChild(bHarakat);
-    }
+    setupReading();
     bDict = document.createElement('button');
     bDict.type = 'button';
     bDict.className = 'tool-btn txt';
