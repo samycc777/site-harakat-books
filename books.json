@@ -13085,6 +13085,16 @@
       "pdf": "dabba-minhat-dhi-al-jalal.pdf"
     },
     {
+      "slug": "rajihi-sharh-muwatta-al-imam-malik",
+      "title": "شرح كتاب موطأ الإمام مالك",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/457"
+      ]
+    },
+    {
       "slug": "rajihi-sharh-usul-as-sunnah-al-humaydi",
       "title": "شرح أصول السنة لأبي بكر الحميدي",
       "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
@@ -13139,6 +13149,16 @@
       ]
     },
     {
+      "slug": "rajihi-at-tibb-an-nabawi-fi-as-sahihayn",
+      "title": "الطب النبوي في الصحيحين",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/534"
+      ]
+    },
+    {
       "slug": "rajihi-sharh-al-itiqad-lil-bukhari",
       "title": "شرح كتاب الاعتقاد للإمام البخاري",
       "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
@@ -13146,6 +13166,16 @@
       "harakat": false,
       "source": [
         "https://shrajhi.com.sa/lessons/category/257"
+      ]
+    },
+    {
+      "slug": "rajihi-sharh-kitab-as-siyam-sahih-al-bukhari",
+      "title": "شرح كتاب الصيام من صحيح البخاري",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/587"
       ]
     },
     {
@@ -13414,6 +13444,16 @@
         "https://shrajhi.com.sa/books/42/"
       ],
       "pdf": "rajihi-at-taliqat-al-milah-muqaddimat-ibn-as-salah.pdf"
+    },
+    {
+      "slug": "rajihi-tafsir-al-qurtubi",
+      "title": "تفسير القرطبي",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "source": [
+        "https://shrajhi.com.sa/lessons/category/733"
+      ]
     },
     {
       "slug": "rajihi-at-taliq-ala-masail-aqadiyyah-ibn-taymiyyah",
