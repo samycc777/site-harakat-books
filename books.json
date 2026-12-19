@@ -13277,30 +13277,6 @@
       "pdf": "rajihi-sharh-risalat-ahl-al-qasim.pdf"
     },
     {
-      "slug": "rajihi-al-ianah-ala-taqrib-ash-sharh-wal-ibanah-1",
-      "title": "الإعانة على تقريب الشرح والإبانة لابن بطة (الجزء الأول)",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "pdf_inline": true,
-      "source": [
-        "https://shrajhi.com.sa/books/91/"
-      ],
-      "pdf": "rajihi-al-ianah-ala-taqrib-ash-sharh-wal-ibanah-1.pdf"
-    },
-    {
-      "slug": "rajihi-al-ianah-ala-taqrib-ash-sharh-wal-ibanah-2",
-      "title": "الإعانة على تقريب الشرح والإبانة لابن بطة (الجزء الثاني)",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "pdf_inline": true,
-      "source": [
-        "https://shrajhi.com.sa/books/91/"
-      ],
-      "pdf": "rajihi-al-ianah-ala-taqrib-ash-sharh-wal-ibanah-2.pdf"
-    },
-    {
       "slug": "rajihi-at-taliqat-al-milah-muqaddimat-ibn-as-salah",
       "title": "التعليقات الملاح على تهذيب مقدمة ابن الصلاح",
       "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
@@ -13372,8 +13348,55 @@
       "pdf": "dabba-minhat-dhi-al-jalal.pdf"
     },
     {
-      "slug": "rajihi-al-ifham-bulugh-al-maram-1",
-      "title": "الإفهام في شرح بلوغ المرام من أدلة الأحكام لابن حجر العسقلاني (الجزء الأول)",
+      "slug": "rajihi-at-taliqat-at-tabyiniyyah-usul-al-aqaid",
+      "title": "التعليقات التبيينية على أصول العقائد الدينية للعلامة عبد الرحمن بن ناصر السعدي",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "pdf_inline": true,
+      "source": [
+        "https://shrajhi.com.sa/books/122/"
+      ],
+      "pdf": "rajihi-at-taliqat-at-tabyiniyyah-usul-al-aqaid.pdf"
+    },
+    {
+      "slug": "rajihi-at-taliqat-al-milah-at-tahqiq-wal-idah",
+      "title": "التعليقات الملاح على التحقيق والإيضاح لكثير من مسائل الحج والعمرة والزيارة لابن باز",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "pdf_inline": true,
+      "source": [
+        "https://shrajhi.com.sa/books/126/"
+      ],
+      "pdf": "rajihi-at-taliqat-al-milah-at-tahqiq-wal-idah.pdf"
+    },
+    {
+      "slug": "rajihi-al-ianah-ala-taqrib-ash-sharh-wal-ibanah",
+      "title": "الإعانة على تقريب الشرح والإبانة لابن بطة",
+      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
+      "kind": "book",
+      "harakat": false,
+      "pdf_inline": true,
+      "source": [
+        "https://shrajhi.com.sa/books/91/"
+      ],
+      "parts": [
+        {
+          "label": "الجزء الأول",
+          "pdf": "rajihi-al-ianah-ala-taqrib-ash-sharh-wal-ibanah-1.pdf",
+          "pages": 457
+        },
+        {
+          "label": "الجزء الثاني",
+          "pdf": "rajihi-al-ianah-ala-taqrib-ash-sharh-wal-ibanah-2.pdf",
+          "pages": 443
+        }
+      ]
+    },
+    {
+      "slug": "rajihi-al-ifham-bulugh-al-maram",
+      "title": "الإفهام في شرح بلوغ المرام من أدلة الأحكام لابن حجر العسقلاني",
       "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
       "kind": "book",
       "harakat": false,
@@ -13381,79 +13404,72 @@
       "source": [
         "https://archive.org/details/efsbm"
       ],
-      "pdf": "rajihi-al-ifham-bulugh-al-maram-1.pdf"
+      "parts": [
+        {
+          "label": "الجزء الأول",
+          "pdf": "rajihi-al-ifham-bulugh-al-maram-1.pdf",
+          "pages": 423
+        },
+        {
+          "label": "الجزء الثاني",
+          "pdf": "rajihi-al-ifham-bulugh-al-maram-2.pdf",
+          "pages": 542
+        }
+      ]
     },
     {
-      "slug": "rajihi-al-ifham-bulugh-al-maram-2",
-      "title": "الإفهام في شرح بلوغ المرام من أدلة الأحكام لابن حجر العسقلاني (الجزء الثاني)",
+      "slug": "rajihi-taysir-dhi-al-inam-umdat-al-ahkam",
+      "title": "تيسير ذي الإنعام بشرح عمدة الأحكام لعبد الغني المقدسي",
       "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
       "kind": "book",
       "harakat": false,
       "pdf_inline": true,
       "source": [
-        "https://archive.org/details/efsbm"
-      ],
-      "pdf": "rajihi-al-ifham-bulugh-al-maram-2.pdf"
-    },
-    {
-      "slug": "rajihi-taysir-dhi-al-inam-umdat-al-ahkam-1",
-      "title": "تيسير ذي الإنعام بشرح عمدة الأحكام لعبد الغني المقدسي (الجزء الأول)",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "pdf_inline": true,
-      "source": [
-        "https://shrajhi.com.sa/books/102/"
-      ],
-      "pdf": "rajihi-taysir-dhi-al-inam-umdat-al-ahkam-1.pdf"
-    },
-    {
-      "slug": "rajihi-taysir-dhi-al-inam-umdat-al-ahkam-2",
-      "title": "تيسير ذي الإنعام بشرح عمدة الأحكام لعبد الغني المقدسي (الجزء الثاني)",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "pdf_inline": true,
-      "source": [
+        "https://shrajhi.com.sa/books/102/",
         "https://shrajhi.com.sa/books/103/"
       ],
-      "pdf": "rajihi-taysir-dhi-al-inam-umdat-al-ahkam-2.pdf"
+      "parts": [
+        {
+          "label": "الجزء الأول",
+          "pdf": "rajihi-taysir-dhi-al-inam-umdat-al-ahkam-1.pdf",
+          "pages": 595
+        },
+        {
+          "label": "الجزء الثاني",
+          "pdf": "rajihi-taysir-dhi-al-inam-umdat-al-ahkam-2.pdf",
+          "pages": 475
+        }
+      ]
     },
     {
-      "slug": "rajihi-hall-al-uqdah-1",
-      "title": "حل العقدة في شرح العمدة لابن قدامة المقدسي (الجزء الأول)",
+      "slug": "rajihi-hall-al-uqdah",
+      "title": "حل العقدة في شرح العمدة لابن قدامة المقدسي",
       "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
       "kind": "book",
       "harakat": false,
       "pdf_inline": true,
       "source": [
-        "https://shrajhi.com.sa/books/127/"
-      ],
-      "pdf": "rajihi-hall-al-uqdah-1.pdf"
-    },
-    {
-      "slug": "rajihi-hall-al-uqdah-2",
-      "title": "حل العقدة في شرح العمدة لابن قدامة المقدسي (الجزء الثاني)",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "pdf_inline": true,
-      "source": [
-        "https://shrajhi.com.sa/books/128/"
-      ],
-      "pdf": "rajihi-hall-al-uqdah-2.pdf"
-    },
-    {
-      "slug": "rajihi-hall-al-uqdah-3",
-      "title": "حل العقدة في شرح العمدة لابن قدامة المقدسي (الجزء الثالث)",
-      "author": "الشيخ عبد العزيز بن عبد الله الراجحي",
-      "kind": "book",
-      "harakat": false,
-      "pdf_inline": true,
-      "source": [
+        "https://shrajhi.com.sa/books/127/",
+        "https://shrajhi.com.sa/books/128/",
         "https://shrajhi.com.sa/books/129/"
       ],
-      "pdf": "rajihi-hall-al-uqdah-3.pdf"
+      "parts": [
+        {
+          "label": "الجزء الأول",
+          "pdf": "rajihi-hall-al-uqdah-1.pdf",
+          "pages": 769
+        },
+        {
+          "label": "الجزء الثاني",
+          "pdf": "rajihi-hall-al-uqdah-2.pdf",
+          "pages": 698
+        },
+        {
+          "label": "الجزء الثالث",
+          "pdf": "rajihi-hall-al-uqdah-3.pdf",
+          "pages": 498
+        }
+      ]
     }
   ]
 }
