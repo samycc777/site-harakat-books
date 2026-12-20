@@ -289,6 +289,10 @@ REPORT = '''  <div class="report" hidden>
 
 def write_book_page(b, pages, urls, fname, aslug, og_img=''):
     sub, body = book_text(b)
+    # Keep imported note numbers visible when the source omits the target.
+    if b['slug'] in ('rajihi-qaidat-ahl-as-sunnah-fi-rahmat-ahl-al-bida', 'rajihi-sharh-ar-risalah-al-muhimmah-ibn-saud'):
+        anchors = set(re.findall(r'(?:name|id)="(_ftn[0-9]+)"', body))
+        body = re.sub(r' href="#(_ftn[0-9]+)"', lambda m: m[0] if m[1] in anchors else '', body)
     if b.get('harakat') is not False:  # years in words (vowelled), website only; never in an unvowelled book
         sub, body = years_to_words(sub), years_to_words(body)
     src_links = ' '.join(f'<a class="btn light" href="{esc(u.strip())}" target="_blank" rel="noopener">المصدر{"" if len(urls) == 1 else " " + ar(n)}</a>'
