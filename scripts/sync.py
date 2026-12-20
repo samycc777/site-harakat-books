@@ -199,6 +199,8 @@ def head(title, up='', path='', desc='', ld=None, noindex=False, og_title='', og
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preload" href="/fonts/LotusLinotype-Light.woff2?v=3" as="font" type="font/woff2" crossorigin>
 {extra_head}<link rel="stylesheet" href="{asset(up, 'site.css')}">
+<link rel="stylesheet" href="/archive-study.css">
+<script defer src="/archive-study.js"></script>
 </head>
 '''
 

@@ -1,0 +1,213 @@
+#archive-study,
+#archive-launch,
+#archive-quick,
+.archive-audio-tools {
+  font:
+    normal 16px/1.65 system-ui,
+    sans-serif;
+  letter-spacing: normal;
+}
+#archive-study {
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0 1.2em 1.3em;
+  width: min(94vw, 39em);
+  max-height: 85dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: #183d37;
+  background: #fffcf5;
+  border: 1px solid #b6bead;
+  border-radius: 16px;
+  text-align: start;
+  box-shadow: 0 16px 60px #0003;
+}
+#archive-study::backdrop {
+  background: #13262588;
+}
+#archive-study header,
+#archive-study nav,
+.archive-audio-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  position: static;
+  width: auto;
+  height: auto;
+  color: inherit;
+  background: transparent;
+  padding: 0.6em 0;
+  margin: 0;
+}
+#archive-study header {
+  justify-content: space-between;
+  font-size: 1.2em;
+  border-bottom: 1px solid #b6bead;
+}
+#archive-study :is(button, input, textarea),
+#archive-launch,
+#archive-quick,
+.archive-audio-tools :is(button, select, a) {
+  font: inherit;
+  cursor: pointer;
+  display: inline-block;
+  padding: 6px 12px;
+  margin: 3px;
+  min-height: 38px;
+  height: auto;
+  width: auto;
+  max-width: 100%;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 9px;
+  box-sizing: border-box;
+  position: static;
+}
+#archive-study :is(button:hover, button:focus-visible),
+#archive-launch:hover,
+#archive-quick,
+.archive-audio-tools button:hover {
+  background: #19564b;
+  color: white;
+}
+#archive-study label {
+  display: block;
+  margin: 0.5em 0;
+}
+#archive-study :is(input:not([type="checkbox"]), textarea) {
+  display: block;
+  width: 98%;
+  cursor: auto;
+}
+#archive-study :is(p, article, blockquote, h3, a, summary) {
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  text-align: start;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0.5em 0;
+}
+#archive-study article {
+  border-top: 1px solid #b6bead;
+  padding: 0.5em;
+}
+#archive-study blockquote {
+  border-inline-start: 3px solid #b08845;
+  padding-inline-start: 1em;
+}
+#archive-study a {
+  text-decoration: underline;
+}
+#archive-study textarea {
+  min-height: 6em;
+}
+#archive-launch {
+  display: block;
+  margin: 1em auto;
+}
+#archive-quick {
+  position: fixed;
+  bottom: 15vh;
+  inset-inline-end: 1em;
+  z-index: 9999;
+}
+.archive-audio-tools {
+  grid-column: 1/-1;
+  flex: 1 0 100%;
+  width: 100%;
+  min-width: 0;
+  font-size: 14px;
+}
+.archive-audio-actions {
+  gap: 2px;
+}
+.archive-audio-tools :is(button, a, select) {
+  padding: 4px 8px;
+}
+.archive-audio-tools input {
+  width: 95%;
+}
+#archive-quick[hidden],
+.archive-audio-tools [hidden] {
+  display: none !important;
+}
+@media (prefers-color-scheme: dark) {
+  #archive-study {
+    background: #192f2b;
+    color: #faf3df;
+    color-scheme: dark;
+  }
+}
+@media print {
+  #archive-launch,
+  #archive-quick,
+  .archive-audio-tools,
+  body.archive-print > :not(#archive-study),
+  #archive-study :is(header, nav, button, label) {
+    display: none !important;
+  }
+  body.archive-print #archive-study {
+    display: block;
+    position: static;
+    overflow: visible;
+    max-height: none;
+    width: 100%;
+    border: 0;
+    box-shadow: none;
+    color: black;
+    background: white;
+  }
+}
+#archive-study .study-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1em;
+}
+#archive-study .study-columns section {
+  max-height: 52dvh;
+  overflow: auto;
+}
+#archive-study audio,
+#archive-study select {
+  max-width: 100%;
+  font: inherit;
+}
+#archive-study [hidden] {
+  display: none !important;
+}
+#archive-study button {
+  overflow-wrap: anywhere;
+}
+#archive-read {
+  font: inherit;
+  padding: 0.45em 0.9em;
+  display: block;
+  margin: 0.75em auto;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 1em;
+  cursor: pointer;
+}
+#archive-study:has(.study-columns) {
+  width: min(94vw, 65em);
+}
+#archive-study .study-columns iframe {
+  width: 100%;
+  height: 52dvh;
+  border: 0;
+}
+@media (max-width: 560px) {
+  #archive-study .study-columns {
+    grid-template-columns: 1fr;
+  }
+  #archive-study .study-columns section,
+  #archive-study .study-columns iframe {
+    max-height: 28dvh;
+  }
+}
