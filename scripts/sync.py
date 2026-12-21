@@ -207,7 +207,7 @@ def head(title, up='', path='', desc='', ld=None, noindex=False, og_title='', og
 
 def sources(b):
     """Original source links: books.json "source", else the rabee.net posts in the book's src/sources.tsv."""
-    if b.get('source'): return b['source']
+    if 'source' in b: return b['source']
     tsv = os.path.join(BOOKS, b['slug'], 'src/sources.tsv')
     if os.path.exists(tsv):
         return [f[2] for f in (l.split('\t') for l in open(tsv, encoding='utf8')) if len(f) > 2 and f[2].startswith('http')]  # titles may span lines
@@ -229,7 +229,7 @@ def kind(b, urls):
     other rabee.net posts and Facebook posts = article, everything else (rabee.net/book PDFs, Shamela,
     printed scans, tafsirs) = book."""
     if b.get('kind'): return b['kind']
-    u = urls[0]
+    u = urls[0] if urls else ''
     if '/alfatawi/' in u or '/benefits/' in u or 'فتاوى' in b['title'].replace('ٰ', '').translate({c: None for c in range(0x64B, 0x653)}): return 'fatwa'
     if ('rabee.net' in u and '/book/' not in u) or 'facebook.com' in u: return 'article'
     return 'book'
