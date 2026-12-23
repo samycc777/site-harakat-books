@@ -14647,6 +14647,20 @@
    "slug": "ibn-faris-maqayis-al-lughah-6",
    "title": "مُعْجَمُ مَقَايِيسِ اللُّغَةِ - الْجُزْءُ السَّادِسُ (مِنَ الْهَاءِ إِلَى الْيَاءِ)",
    "author": "الإمام ابن فارس"
+  },
+  {
+   "slug": "rabee-darurat-al-inaya-bi-fiqh-as-salaf",
+   "title": "ضرورة العناية بفقه السلف",
+   "author": "الشيخ ربيع بن هادي المدخلي",
+   "harakat": false,
+   "kind": "book"
+  },
+  {
+   "slug": "fawzan-al-fiqh-fi-ad-din-isma-min-al-fitan",
+   "title": "الفقه في الدين عصمة من الفتن",
+   "author": "الشيخ صالح بن فوزان الفوزان",
+   "harakat": false,
+   "kind": "book"
   }
  ]
 }
